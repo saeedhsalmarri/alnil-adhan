@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Remove
@@ -45,7 +46,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.alnil.adhan.R
 import com.alnil.adhan.data.UserPreferences
@@ -157,15 +158,25 @@ fun SettingsScreen(
                         ThemeMode.DARK to R.string.theme_dark
                     )
                     themes.forEachIndexed { index, (mode, labelRes) ->
+                        val selected = prefs.themeMode == mode
                         SegmentedButton(
-                            selected = prefs.themeMode == mode,
+                            selected = selected,
                             onClick = { onThemeChange(mode) },
-                            shape = SegmentedButtonDefaults.itemShape(index, themes.size)
+                            shape = SegmentedButtonDefaults.itemShape(index, themes.size),
+                            icon = {
+                                if (selected) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Check,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(15.dp)
+                                    )
+                                }
+                            }
                         ) {
                             Text(
                                 text = stringResource(labelRes),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
+                                maxLines = 2,
+                                textAlign = TextAlign.Center
                             )
                         }
                     }
@@ -201,22 +212,24 @@ fun SettingsScreen(
                     ) {
                         FilledTonalButton(
                             onClick = onRefreshGps,
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                             modifier = Modifier.weight(1f)
                         ) {
                             Text(
                                 text = stringResource(R.string.action_gps),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
+                                maxLines = 2,
+                                textAlign = TextAlign.Center
                             )
                         }
                         OutlinedButton(
                             onClick = onOpenCityPicker,
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                             modifier = Modifier.weight(1f)
                         ) {
                             Text(
                                 text = stringResource(R.string.action_city),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
+                                maxLines = 2,
+                                textAlign = TextAlign.Center
                             )
                         }
                     }
@@ -288,17 +301,18 @@ fun SettingsScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 4.dp)
+                            .padding(vertical = 6.dp)
                     ) {
                         Text(
                             text = stringResource(prayerNameRes(prayer)),
                             style = MaterialTheme.typography.bodyLarge,
+                            maxLines = 2,
                             modifier = Modifier.weight(1f)
                         )
                         FilledTonalIconButton(
                             onClick = { onAdjustOffset(prayer, -1) },
                             enabled = offset > UserPreferences.MIN_OFFSET_MINUTES,
-                            modifier = Modifier.size(36.dp)
+                            modifier = Modifier.size(34.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Remove,
@@ -309,12 +323,12 @@ fun SettingsScreen(
                         Text(
                             text = stringResource(R.string.offset_minutes_value, formattedOffset),
                             style = MaterialTheme.typography.titleMedium,
-                            modifier = Modifier.padding(horizontal = 10.dp)
+                            modifier = Modifier.padding(horizontal = 8.dp)
                         )
                         FilledTonalIconButton(
                             onClick = { onAdjustOffset(prayer, +1) },
                             enabled = offset < UserPreferences.MAX_OFFSET_MINUTES,
-                            modifier = Modifier.size(36.dp)
+                            modifier = Modifier.size(34.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Add,
@@ -367,7 +381,7 @@ fun SettingsScreen(
                         .wrapContentHeight()
                 ) {
                     Column(
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.padding(12.dp)
                     ) {
                         Text(
@@ -384,26 +398,28 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(top = 4.dp)
+                                .padding(top = 2.dp)
                         ) {
                             FilledTonalButton(
                                 onClick = onRequestBatteryUnrestricted,
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Text(
                                     text = stringResource(R.string.action_disable_battery_opt),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                                    maxLines = 2,
+                                    textAlign = TextAlign.Center
                                 )
                             }
                             OutlinedButton(
                                 onClick = onOpenAppInfo,
+                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Text(
                                     text = stringResource(R.string.action_app_info),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                                    maxLines = 2,
+                                    textAlign = TextAlign.Center
                                 )
                             }
                         }
@@ -415,7 +431,10 @@ fun SettingsScreen(
                     onClick = onReopenOnboarding,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(text = stringResource(R.string.settings_open_onboarding))
+                    Text(
+                        text = stringResource(R.string.settings_open_onboarding),
+                        textAlign = TextAlign.Center
+                    )
                 }
             }
         }
@@ -479,8 +498,10 @@ private fun PermissionStatusRow(
         Text(
             text = label,
             style = MaterialTheme.typography.bodyLarge,
+            maxLines = 2,
             modifier = Modifier.weight(1f)
         )
+        Spacer(modifier = Modifier.width(6.dp))
         if (granted) {
             Text(
                 text = stringResource(R.string.status_granted),

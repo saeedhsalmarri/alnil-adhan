@@ -67,14 +67,14 @@
 
     <string name="settings_audio_title">فایل‌های صدا و کانال</string>
     <string name="settings_audio_channel_label">کانال صدا</string>
-    <string name="audio_channel_alarm">کانال زنگ</string>
-    <string name="audio_channel_media">کانال رسانه</string>
+    <string name="audio_channel_alarm">زنگ</string>
+    <string name="audio_channel_media">رسانه</string>
     <string name="audio_channel_alarm_desc">حالت بی‌صدا را نادیده می‌گیرد و با صدای زنگ گوشی پخش می‌شود.</string>
     <string name="audio_channel_media_desc">به حالت بی‌صدا و لرزش احترام می‌گذارد و از صدای رسانه استفاده می‌کند.</string>
     <string name="audio_standard_title">ظهر، عصر، مغرب و عشاء</string>
     <string name="audio_fajr_title">اذان صبح</string>
-    <string name="audio_bundled_afasy">پیش‌فرض: مشاری العفاسی (adhan_afasy.mp3)</string>
-    <string name="audio_bundled_fajr_afasy">پیش‌فرض: اذان صبح العفاسی (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_bundled_afasy">پیش‌فرض: مشاری العفاسی</string>
+    <string name="audio_bundled_fajr_afasy">پیش‌فرض: اذان صبح العفاسی</string>
     <string name="audio_source_bundled">العفاسی داخلی</string>
     <string name="audio_source_custom">فایل MP3 دلخواه</string>
 

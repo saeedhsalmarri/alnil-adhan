@@ -172,8 +172,8 @@ fun OnboardingScreen(
                     ) {
                         Text(
                             text = stringResource(R.string.action_disable_battery_opt),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            maxLines = 2,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
                         )
                     }
                     OutlinedButton(
@@ -182,8 +182,8 @@ fun OnboardingScreen(
                     ) {
                         Text(
                             text = stringResource(R.string.action_app_info),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            maxLines = 2,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
                         )
                     }
                 }

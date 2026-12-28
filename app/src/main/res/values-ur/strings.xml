@@ -67,14 +67,14 @@
 
     <string name="settings_audio_title">ریکارڈنگز اور آواز چینل</string>
     <string name="settings_audio_channel_label">آواز کا چینل</string>
-    <string name="audio_channel_alarm">الارم چینل</string>
-    <string name="audio_channel_media">میڈیا چینل</string>
+    <string name="audio_channel_alarm">الارم</string>
+    <string name="audio_channel_media">میڈیا</string>
     <string name="audio_channel_alarm_desc">سائلنٹ موڈ کو نظر انداز کرتا ہے اور فون کے الارم والیوم پر چلتا ہے۔</string>
     <string name="audio_channel_media_desc">سائلنٹ اور وائبریٹ موڈ کا احترام کرتا ہے اور میڈیا والیوم پر چلتا ہے۔</string>
     <string name="audio_standard_title">ظہر، عصر، مغرب اور عشاء</string>
     <string name="audio_fajr_title">فجر کی اذان</string>
-    <string name="audio_bundled_afasy">شامل شدہ: مشاری العفاسی (adhan_afasy.mp3)</string>
-    <string name="audio_bundled_fajr_afasy">شامل شدہ: فجر العفاسی (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_bundled_afasy">شامل شدہ: مشاری العفاسی</string>
+    <string name="audio_bundled_fajr_afasy">شامل شدہ: فجر العفاسی</string>
     <string name="audio_source_bundled">العفاسی (پہلے سے موجود)</string>
     <string name="audio_source_custom">اپنی MP3 فائل</string>
 

@@ -4,12 +4,24 @@ import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AccessTimeFilled
 import androidx.compose.material.icons.rounded.Explore
@@ -17,11 +29,11 @@ import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,11 +43,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.alnil.adhan.R
 import com.alnil.adhan.ui.AdhanUiState
@@ -46,6 +65,12 @@ import com.alnil.adhan.ui.components.CityPickerDialog
 import com.alnil.adhan.ui.components.LanguageSelectorSheet
 import com.alnil.adhan.util.PermissionUtils
 import java.util.Locale
+
+private data class BottomTabSpec(
+    val index: Int,
+    val icon: ImageVector,
+    val labelRes: Int
+)
 
 @Composable
 fun MainScreen(
@@ -162,36 +187,24 @@ fun MainScreen(
         return
     }
 
+    val tabs = remember {
+        listOf(
+            BottomTabSpec(0, Icons.Rounded.AccessTimeFilled, R.string.nav_prayers),
+            BottomTabSpec(1, Icons.Rounded.Explore, R.string.nav_qibla),
+            BottomTabSpec(2, Icons.Rounded.GraphicEq, R.string.nav_audio),
+            BottomTabSpec(3, Icons.Rounded.Settings, R.string.nav_settings)
+        )
+    }
+
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
-            NavigationBar {
-                NavigationBarItem(
-                    selected = selectedTab == 0,
-                    onClick = { selectedTab = 0 },
-                    icon = { Icon(Icons.Rounded.AccessTimeFilled, contentDescription = null) },
-                    label = { NavTabLabel(stringResource(R.string.nav_prayers)) }
-                )
-                NavigationBarItem(
-                    selected = selectedTab == 1,
-                    onClick = { selectedTab = 1 },
-                    icon = { Icon(Icons.Rounded.Explore, contentDescription = null) },
-                    label = { NavTabLabel(stringResource(R.string.nav_qibla)) }
-                )
-                NavigationBarItem(
-                    selected = selectedTab == 2,
-                    onClick = { selectedTab = 2 },
-                    icon = { Icon(Icons.Rounded.GraphicEq, contentDescription = null) },
-                    label = { NavTabLabel(stringResource(R.string.nav_audio)) }
-                )
-                NavigationBarItem(
-                    selected = selectedTab == 3,
-                    onClick = { selectedTab = 3 },
-                    icon = { Icon(Icons.Rounded.Settings, contentDescription = null) },
-                    label = { NavTabLabel(stringResource(R.string.nav_settings)) }
-                )
-            }
+            AlNilBottomNavigationBar(
+                tabs = tabs,
+                selectedTab = selectedTab,
+                onSelectTab = { selectedTab = it }
+            )
         }
     ) { innerPadding ->
         Column(
@@ -278,13 +291,113 @@ fun MainScreen(
     }
 }
 
+/**
+ * Custom Material 3 bottom navigation bar with generous horizontal label width and
+ * automatic font-size fitting so all 4 localized labels (including Arabic "الإعدادات",
+ * German "Optionen", French "Réglages", etc.) render without ellipsis even at large
+ * Samsung system font scales.
+ */
 @Composable
-private fun NavTabLabel(text: String) {
+private fun AlNilBottomNavigationBar(
+    tabs: List<BottomTabSpec>,
+    selectedTab: Int,
+    onSelectTab: (Int) -> Unit
+) {
+    Surface(
+        color = NavigationBarDefaults.containerColor,
+        tonalElevation = NavigationBarDefaults.Elevation,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(horizontal = 4.dp, vertical = 6.dp)
+        ) {
+            tabs.forEach { tab ->
+                val selected = selectedTab == tab.index
+                val label = stringResource(tab.labelRes)
+                val interactionSource = remember { MutableInteractionSource() }
+
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(14.dp))
+                        .clickable(
+                            interactionSource = interactionSource,
+                            indication = null,
+                            role = Role.Tab,
+                            onClick = { onSelectTab(tab.index) }
+                        )
+                        .padding(horizontal = 2.dp, vertical = 4.dp)
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .width(56.dp)
+                            .height(30.dp)
+                            .clip(RoundedCornerShape(15.dp))
+                            .background(
+                                if (selected) {
+                                    MaterialTheme.colorScheme.secondaryContainer
+                                } else {
+                                    Color.Transparent
+                                }
+                            )
+                    ) {
+                        Icon(
+                            imageVector = tab.icon,
+                            contentDescription = label,
+                            tint = if (selected) {
+                                MaterialTheme.colorScheme.onSecondaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                            modifier = Modifier.size(22.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(3.dp))
+                    AutoFitNavLabel(
+                        text = label,
+                        selected = selected
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AutoFitNavLabel(
+    text: String,
+    selected: Boolean
+) {
+    var fontSizeSp by remember(text) { mutableStateOf(11.5f) }
+    val color = if (selected) {
+        MaterialTheme.colorScheme.onSurface
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
     Text(
         text = text,
-        style = MaterialTheme.typography.labelMedium.copy(fontSize = 11.5.sp),
+        color = color,
+        style = MaterialTheme.typography.labelMedium.copy(
+            fontSize = fontSizeSp.sp,
+            lineHeight = (fontSizeSp + 2f).sp,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
+        ),
         maxLines = 1,
         softWrap = false,
-        overflow = TextOverflow.Ellipsis
+        textAlign = TextAlign.Center,
+        onTextLayout = { result ->
+            if (result.didOverflowWidth && fontSizeSp > 8.0f) {
+                fontSizeSp = (fontSizeSp - 0.5f).coerceAtLeast(8.0f)
+            }
+        }
     )
 }

@@ -159,7 +159,9 @@ fun QiblaScreen(
                         else -> stringResource(R.string.qibla_turn_left, abs(signedDelta).roundToInt())
                     },
                     style = MaterialTheme.typography.labelLarge,
-                    color = if (isAligned) SuccessGreen else MaterialTheme.colorScheme.onSurfaceVariant
+                    color = if (isAligned) SuccessGreen else MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    textAlign = TextAlign.Center
                 )
             }
         }

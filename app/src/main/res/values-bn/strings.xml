@@ -67,14 +67,14 @@
 
     <string name="settings_audio_title">রেকর্ডিং ও চ্যানেল</string>
     <string name="settings_audio_channel_label">ভলিউম চ্যানেল</string>
-    <string name="audio_channel_alarm">অ্যালার্ম চ্যানেল</string>
-    <string name="audio_channel_media">মিডিয়া চ্যানেল</string>
+    <string name="audio_channel_alarm">অ্যালার্ম</string>
+    <string name="audio_channel_media">মিডিয়া</string>
     <string name="audio_channel_alarm_desc">সাইলেন্ট মোড উপেক্ষা করে এবং ফোনের অ্যালার্ম ভলিউমে বাজে।</string>
     <string name="audio_channel_media_desc">সাইলেন্ট ও ভাইব্রেট মোড মেনে চলে এবং মিডিয়া ভলিউমে বাজে।</string>
     <string name="audio_standard_title">যোহর, আসর, মাগরিব ও এশা</string>
     <string name="audio_fajr_title">ফজরের আজান</string>
-    <string name="audio_bundled_afasy">সংযুক্ত: মিশারি আলাফাসি (adhan_afasy.mp3)</string>
-    <string name="audio_bundled_fajr_afasy">সংযুক্ত: ফজর আলাফাসি (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_bundled_afasy">সংযুক্ত: মিশারি আলাফাসি</string>
+    <string name="audio_bundled_fajr_afasy">সংযুক্ত: ফজর আলাফাসি</string>
     <string name="audio_source_bundled">সংযুক্ত আলাফাসি</string>
     <string name="audio_source_custom">কাস্টম MP3</string>
 

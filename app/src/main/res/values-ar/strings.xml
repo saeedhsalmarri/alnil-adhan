@@ -67,14 +67,14 @@
 
     <string name="settings_audio_title">التسجيلات وقناة الصوت</string>
     <string name="settings_audio_channel_label">قناة مستوى الصوت</string>
-    <string name="audio_channel_alarm">قناة المنبه</string>
-    <string name="audio_channel_media">قناة الوسائط</string>
+    <string name="audio_channel_alarm">المنبه</string>
+    <string name="audio_channel_media">الوسائط</string>
     <string name="audio_channel_alarm_desc">يتجاوز الوضع الصامت ويعمل بمستوى صوت المنبه في الهاتف.</string>
     <string name="audio_channel_media_desc">يحترم الوضع الصامت والاهتزاز ويعمل بمستوى صوت الوسائط.</string>
     <string name="audio_standard_title">الظهر والعصر والمغرب والعشاء</string>
     <string name="audio_fajr_title">أذان الفجر</string>
-    <string name="audio_bundled_afasy">الافتراضي: مشاري العفاسي (adhan_afasy.mp3)</string>
-    <string name="audio_bundled_fajr_afasy">الافتراضي: أذان الفجر العفاسي (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_bundled_afasy">الافتراضي: مشاري العفاسي</string>
+    <string name="audio_bundled_fajr_afasy">الافتراضي: أذان الفجر — العفاسي</string>
     <string name="audio_source_bundled">تسجيل العفاسي المدمج</string>
     <string name="audio_source_custom">ملف MP3 مخصص</string>
 

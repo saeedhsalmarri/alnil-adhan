@@ -67,14 +67,14 @@
 
     <string name="settings_audio_title">Kayıtlar ve Ses Kanalı</string>
     <string name="settings_audio_channel_label">Ses Kanalı</string>
-    <string name="audio_channel_alarm">Alarm Kanalı</string>
-    <string name="audio_channel_media">Medya Kanalı</string>
+    <string name="audio_channel_alarm">Alarm</string>
+    <string name="audio_channel_media">Medya</string>
     <string name="audio_channel_alarm_desc">Sessiz modu aşar ve telefonun Alarm ses düzeyini kullanır.</string>
     <string name="audio_channel_media_desc">Sessiz ve titreşim moduna uyar ve Medya ses düzeyini kullanır.</string>
     <string name="audio_standard_title">Öğle, İkindi, Akşam ve Yatsı</string>
     <string name="audio_fajr_title">Sabah (İmsak) Ezanı</string>
-    <string name="audio_bundled_afasy">Yerleşik: Mishary Alafasy (adhan_afasy.mp3)</string>
-    <string name="audio_bundled_fajr_afasy">Yerleşik: Sabah Alafasy (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_bundled_afasy">Yerleşik: Mishary Alafasy</string>
+    <string name="audio_bundled_fajr_afasy">Yerleşik: Sabah Alafasy</string>
     <string name="audio_source_bundled">Yerleşik Alafasy</string>
     <string name="audio_source_custom">Özel MP3</string>
 

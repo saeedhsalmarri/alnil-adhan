@@ -2,6 +2,8 @@ package com.alnil.adhan.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.AudioFile
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -39,11 +42,15 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.alnil.adhan.R
 import com.alnil.adhan.model.AudioChannelMode
@@ -108,7 +115,8 @@ fun AudioScreen(
                         Text(
                             text = stringResource(R.string.settings_test_section_title),
                             style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.weight(1f)
                         )
                     }
 
@@ -133,6 +141,7 @@ fun AudioScreen(
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = stringResource(R.string.settings_test_countdown, countdown),
+                                    textAlign = TextAlign.Center,
                                     modifier = Modifier.padding(vertical = 4.dp)
                                 )
                             }
@@ -157,6 +166,7 @@ fun AudioScreen(
                             Text(
                                 text = stringResource(R.string.settings_test_adhan_10s),
                                 style = MaterialTheme.typography.titleMedium,
+                                textAlign = TextAlign.Center,
                                 modifier = Modifier.padding(vertical = 6.dp)
                             )
                         }
@@ -181,6 +191,7 @@ fun AudioScreen(
                             FilledTonalButton(
                                 onClick = { onPreviewAdhan(PrayerType.DHUHR) },
                                 shape = RoundedCornerShape(12.dp),
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                                 modifier = Modifier
                                     .weight(1f)
                                     .wrapContentHeight()
@@ -193,13 +204,14 @@ fun AudioScreen(
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
                                     text = stringResource(R.string.settings_preview_standard),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                                    maxLines = 2,
+                                    textAlign = TextAlign.Center
                                 )
                             }
                             FilledTonalButton(
                                 onClick = { onPreviewAdhan(PrayerType.FAJR) },
                                 shape = RoundedCornerShape(12.dp),
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                                 modifier = Modifier
                                     .weight(1f)
                                     .wrapContentHeight()
@@ -212,8 +224,8 @@ fun AudioScreen(
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
                                     text = stringResource(R.string.settings_preview_fajr),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
+                                    maxLines = 2,
+                                    textAlign = TextAlign.Center
                                 )
                             }
                         }
@@ -222,12 +234,14 @@ fun AudioScreen(
             }
         }
 
-        // Volume Channel Toggle (Alarm vs Media)
+        // Volume Channel Toggle (Alarm vs Media) — concise labels + zero truncation
         item {
             Card(
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .wrapContentHeight()
             ) {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -245,31 +259,51 @@ fun AudioScreen(
                         Text(
                             text = stringResource(R.string.settings_audio_channel_label),
                             style = MaterialTheme.typography.titleLarge,
-                            color = MaterialTheme.colorScheme.primary
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.weight(1f)
                         )
                     }
 
                     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                        val isAlarm = prefs.audioChannelMode == AudioChannelMode.ALARM
                         SegmentedButton(
-                            selected = prefs.audioChannelMode == AudioChannelMode.ALARM,
+                            selected = isAlarm,
                             onClick = { onAudioChannelChange(AudioChannelMode.ALARM) },
-                            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2)
+                            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                            icon = {
+                                if (isAlarm) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Check,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                            }
                         ) {
                             Text(
                                 text = stringResource(R.string.audio_channel_alarm),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
+                                maxLines = 2,
+                                textAlign = TextAlign.Center
                             )
                         }
                         SegmentedButton(
-                            selected = prefs.audioChannelMode == AudioChannelMode.MEDIA,
+                            selected = !isAlarm,
                             onClick = { onAudioChannelChange(AudioChannelMode.MEDIA) },
-                            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2)
+                            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                            icon = {
+                                if (!isAlarm) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Check,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                            }
                         ) {
                             Text(
                                 text = stringResource(R.string.audio_channel_media),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
+                                maxLines = 2,
+                                textAlign = TextAlign.Center
                             )
                         }
                     }
@@ -287,15 +321,17 @@ fun AudioScreen(
             }
         }
 
-        // Bundled Alafasy vs Custom MP3 Selector
+        // Bundled Alafasy vs Custom MP3 Selector (vertical stacking, explicit LTR filenames)
         item {
             Card(
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .wrapContentHeight()
             ) {
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
                     modifier = Modifier.padding(16.dp)
                 ) {
                     Text(
@@ -306,8 +342,12 @@ fun AudioScreen(
 
                     AudioSourceBlock(
                         title = stringResource(R.string.audio_standard_title),
-                        activeFileName = prefs.customStandardAudioName
-                            ?: stringResource(R.string.audio_bundled_afasy),
+                        description = if (prefs.customStandardAudioPath != null) {
+                            stringResource(R.string.audio_source_custom)
+                        } else {
+                            stringResource(R.string.audio_bundled_afasy)
+                        },
+                        rawFileName = prefs.customStandardAudioName ?: "adhan_afasy.mp3",
                         hasCustomFile = prefs.customStandardAudioPath != null,
                         onPickClick = onPickStandardMp3,
                         onClearClick = onClearStandardMp3
@@ -317,8 +357,12 @@ fun AudioScreen(
 
                     AudioSourceBlock(
                         title = stringResource(R.string.audio_fajr_title),
-                        activeFileName = prefs.customFajrAudioName
-                            ?: stringResource(R.string.audio_bundled_fajr_afasy),
+                        description = if (prefs.customFajrAudioPath != null) {
+                            stringResource(R.string.audio_source_custom)
+                        } else {
+                            stringResource(R.string.audio_bundled_fajr_afasy)
+                        },
+                        rawFileName = prefs.customFajrAudioName ?: "adhan_fajr_afasy.mp3",
                         hasCustomFile = prefs.customFajrAudioPath != null,
                         onPickClick = onPickFajrMp3,
                         onClearClick = onClearFajrMp3
@@ -331,18 +375,23 @@ fun AudioScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AudioSourceBlock(
     title: String,
-    activeFileName: String,
+    description: String,
+    rawFileName: String,
     hasCustomFile: Boolean,
     onPickClick: () -> Unit,
     onClearClick: () -> Unit
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
+            .wrapContentHeight()
     ) {
+        // 1. Full-width title row (icon + title only; badge is placed cleanly below)
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -351,20 +400,46 @@ private fun AudioSourceBlock(
             Icon(
                 imageVector = Icons.Rounded.AudioFile,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(22.dp)
             )
-            Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.weight(1f)
+            )
+        }
+
+        // 2. Prose description (full width, clean wrapping in RTL & LTR)
+        Text(
+            text = description,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        // 3. Raw filename isolated on its own explicit LTR line so extensions/parentheses never flip in RTL
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Surface(
+                shape = RoundedCornerShape(8.dp),
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f)
+            ) {
                 Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Text(
-                    text = activeFileName,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    text = rawFileName,
+                    style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
                 )
             }
+        }
+
+        // 4. Status badge neatly below in a FlowRow so it never squeezes text horizontally
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
             Surface(
                 shape = RoundedCornerShape(10.dp),
                 color = if (hasCustomFile) {
@@ -378,16 +453,18 @@ private fun AudioSourceBlock(
                         if (hasCustomFile) R.string.audio_source_custom else R.string.audio_source_bundled
                     ),
                     style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Medium,
                     color = if (hasCustomFile) {
                         MaterialTheme.colorScheme.onSecondaryContainer
                     } else {
                         MaterialTheme.colorScheme.onPrimaryContainer
                     },
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                 )
             }
         }
 
+        // 5. Action row (Import MP3 + optional reset)
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -400,8 +477,8 @@ private fun AudioSourceBlock(
             ) {
                 Text(
                     text = stringResource(R.string.action_import_mp3),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    maxLines = 2,
+                    textAlign = TextAlign.Center
                 )
             }
             if (hasCustomFile) {

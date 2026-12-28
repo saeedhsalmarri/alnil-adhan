@@ -67,14 +67,14 @@
 
     <string name="settings_audio_title">Rakaman &amp; Saluran</string>
     <string name="settings_audio_channel_label">Saluran Kelantangan</string>
-    <string name="audio_channel_alarm">Saluran Penggera</string>
-    <string name="audio_channel_media">Saluran Media</string>
+    <string name="audio_channel_alarm">Penggera</string>
+    <string name="audio_channel_media">Media</string>
     <string name="audio_channel_alarm_desc">Melepasi mod senyap dan menggunakan kelantangan Penggera telefon.</string>
     <string name="audio_channel_media_desc">Mematuhi mod senyap dan getaran menggunakan kelantangan Media.</string>
     <string name="audio_standard_title">Zohor, Asar, Maghrib &amp; Isyak</string>
     <string name="audio_fajr_title">Azan Subuh</string>
-    <string name="audio_bundled_afasy">Terbina: Mishary Alafasy (adhan_afasy.mp3)</string>
-    <string name="audio_bundled_fajr_afasy">Terbina: Subuh Alafasy (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_bundled_afasy">Terbina: Mishary Alafasy</string>
+    <string name="audio_bundled_fajr_afasy">Terbina: Subuh Alafasy</string>
     <string name="audio_source_bundled">Alafasy Terbina</string>
     <string name="audio_source_custom">MP3 Tersuai</string>
 

@@ -67,14 +67,14 @@
 
     <string name="settings_audio_title">Rekaman &amp; Saluran</string>
     <string name="settings_audio_channel_label">Saluran Volume</string>
-    <string name="audio_channel_alarm">Saluran Alarm</string>
-    <string name="audio_channel_media">Saluran Media</string>
+    <string name="audio_channel_alarm">Alarm</string>
+    <string name="audio_channel_media">Media</string>
     <string name="audio_channel_alarm_desc">Melewati mode senyap dan menggunakan volume Alarm ponsel.</string>
     <string name="audio_channel_media_desc">Mengikuti mode senyap dan getar menggunakan volume Media.</string>
     <string name="audio_standard_title">Dzuhur, Ashar, Maghrib &amp; Isya</string>
     <string name="audio_fajr_title">Adzan Subuh</string>
-    <string name="audio_bundled_afasy">Bawaan: Mishary Alafasy (adhan_afasy.mp3)</string>
-    <string name="audio_bundled_fajr_afasy">Bawaan: Subuh Alafasy (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_bundled_afasy">Bawaan: Mishary Alafasy</string>
+    <string name="audio_bundled_fajr_afasy">Bawaan: Subuh Alafasy</string>
     <string name="audio_source_bundled">Bawaan Alafasy</string>
     <string name="audio_source_custom">MP3 Kustom</string>
 

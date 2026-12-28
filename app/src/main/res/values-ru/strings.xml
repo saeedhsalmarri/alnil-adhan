@@ -73,8 +73,8 @@
     <string name="audio_channel_media_desc">Учитывает беззвучный режим и вибрацию, используя громкость медиа.</string>
     <string name="audio_standard_title">Зухр, Аср, Магриб и Иша</string>
     <string name="audio_fajr_title">Азан Фаджр</string>
-    <string name="audio_bundled_afasy">Встроено: Мишари Алафаси (adhan_afasy.mp3)</string>
-    <string name="audio_bundled_fajr_afasy">Встроено: Фаджр Алафаси (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_bundled_afasy">Встроено: Мишари Алафаси</string>
+    <string name="audio_bundled_fajr_afasy">Встроено: Фаджр Алафаси</string>
     <string name="audio_source_bundled">Встроенный Алафаси</string>
     <string name="audio_source_custom">Свой MP3</string>
 

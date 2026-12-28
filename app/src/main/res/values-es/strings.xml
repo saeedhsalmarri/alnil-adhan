@@ -67,14 +67,14 @@
 
     <string name="settings_audio_title">Grabaciones y canal</string>
     <string name="settings_audio_channel_label">Canal de volumen</string>
-    <string name="audio_channel_alarm">Canal Alarma</string>
-    <string name="audio_channel_media">Canal Multimedia</string>
+    <string name="audio_channel_alarm">Alarma</string>
+    <string name="audio_channel_media">Multimedia</string>
     <string name="audio_channel_alarm_desc">Ignora el modo silencio y usa el volumen de alarma del teléfono.</string>
     <string name="audio_channel_media_desc">Respeta el modo silencio y vibración usando el volumen multimedia.</string>
     <string name="audio_standard_title">Dhuhr, Asr, Maghrib e Isha</string>
     <string name="audio_fajr_title">Adhan de Fajr</string>
-    <string name="audio_bundled_afasy">Incluido: Mishary Alafasy (adhan_afasy.mp3)</string>
-    <string name="audio_bundled_fajr_afasy">Incluido: Fajr Alafasy (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_bundled_afasy">Incluido: Mishary Alafasy</string>
+    <string name="audio_bundled_fajr_afasy">Incluido: Fajr Alafasy</string>
     <string name="audio_source_bundled">Alafasy incluido</string>
     <string name="audio_source_custom">MP3 personalizado</string>
 

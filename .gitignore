@@ -8,5 +8,13 @@ local.properties
 /captures
 .externalNativeBuild
 .cxx
+
+# Signing keystores, passwords, and local signing configs (never commit!)
 *.jks
 *.keystore
+*.p12
+*.pfx
+keystore.properties
+signing.properties
+keystore/
+secrets.properties

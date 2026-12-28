@@ -67,14 +67,14 @@
 
     <string name="settings_audio_title">Recordings &amp; Channel</string>
     <string name="settings_audio_channel_label">Volume Channel</string>
-    <string name="audio_channel_alarm">Alarm Channel</string>
-    <string name="audio_channel_media">Media Channel</string>
+    <string name="audio_channel_alarm">Alarm</string>
+    <string name="audio_channel_media">Media</string>
     <string name="audio_channel_alarm_desc">Bypasses Silent mode and plays using your phone\'s Alarm volume.</string>
     <string name="audio_channel_media_desc">Respects Silent and Vibrate mode and plays using your phone\'s Media volume.</string>
     <string name="audio_standard_title">Dhuhr, Asr, Maghrib &amp; Isha</string>
     <string name="audio_fajr_title">Fajr Adhan</string>
-    <string name="audio_bundled_afasy">Bundled: Mishary Alafasy (adhan_afasy.mp3)</string>
-    <string name="audio_bundled_fajr_afasy">Bundled: Fajr Alafasy (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_bundled_afasy">Bundled: Mishary Alafasy</string>
+    <string name="audio_bundled_fajr_afasy">Bundled: Fajr Alafasy</string>
     <string name="audio_source_bundled">Bundled Alafasy</string>
     <string name="audio_source_custom">Custom MP3</string>
 

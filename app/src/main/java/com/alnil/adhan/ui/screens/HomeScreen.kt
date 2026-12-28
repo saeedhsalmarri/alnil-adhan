@@ -192,7 +192,7 @@ fun HomeScreen(
             }
         }
 
-        // Permission reminder banner when critical reliability permissions are missing
+        // Permission reminder banner stacked cleanly so text never squeezes at large font scale
         if (!uiState.permissionStatus.allCriticalGranted) {
             item {
                 Surface(
@@ -202,38 +202,44 @@ fun HomeScreen(
                         .fillMaxWidth()
                         .wrapContentHeight()
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.WarningAmber,
-                            contentDescription = null,
-                            tint = WarningAmber,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Text(
-                            text = stringResource(R.string.home_permissions_banner),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.weight(1f)
-                        )
-                        TextButton(onClick = onFixPermissions) {
-                            Text(
-                                text = stringResource(R.string.action_setup),
-                                maxLines = 1
+                        Row(
+                            verticalAlignment = Alignment.Top,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.WarningAmber,
+                                contentDescription = null,
+                                tint = WarningAmber,
+                                modifier = Modifier
+                                    .padding(top = 2.dp)
+                                    .size(20.dp)
                             )
+                            Text(
+                                text = stringResource(R.string.home_permissions_banner),
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                        TextButton(
+                            onClick = onFixPermissions,
+                            modifier = Modifier.align(Alignment.End)
+                        ) {
+                            Text(text = stringResource(R.string.action_setup))
                         }
                     }
                 }
             }
         }
 
-        // Section Header: Daily Timetable + Calculation Method
+        // Section Header stacked vertically so timetable heading and calculation method never collide
         item {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            Column(
+                verticalArrangement = Arrangement.spacedBy(2.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 4.dp, vertical = 2.dp)
@@ -241,17 +247,12 @@ fun HomeScreen(
                 Text(
                     text = stringResource(R.string.home_today_timetable),
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = methodLabel(uiState.preferences.calculationMethod.key),
                     style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -328,9 +329,8 @@ private fun NextPrayerHeroCard(
                     },
                     style = MaterialTheme.typography.labelLarge,
                     color = GoldAccent,
-                    modifier = Modifier.weight(1f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    maxLines = 2,
+                    modifier = Modifier.weight(1f)
                 )
                 Surface(
                     shape = RoundedCornerShape(12.dp),
@@ -374,23 +374,18 @@ private fun NextPrayerHeroCard(
                     .clip(RoundedCornerShape(3.dp))
             )
 
-            // Gregorian + Hijri dates inside hero card for clean one-handed glanceability
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (hijriText.isNotBlank()) {
                     Text(
                         text = hijriText,
                         style = MaterialTheme.typography.labelLarge,
-                        color = Color.White.copy(alpha = 0.92f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        color = Color.White.copy(alpha = 0.92f)
                     )
                 }
                 Text(
                     text = gregorianText,
                     style = MaterialTheme.typography.labelMedium,
-                    color = Color.White.copy(alpha = 0.76f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    color = Color.White.copy(alpha = 0.76f)
                 )
             }
         }
@@ -451,53 +446,49 @@ private fun PrayerTimetableRow(
 
             Spacer(modifier = Modifier.width(12.dp))
 
-            Column(modifier = Modifier.weight(1f)) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Text(
-                        text = stringResource(prayerNameRes(entry.type)),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = if (isHighlighted) FontWeight.Bold else FontWeight.SemiBold,
-                        color = if (isHighlighted) {
-                            MaterialTheme.colorScheme.onPrimaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.onSurface
-                        },
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    if (entry.offsetMinutes != 0) {
-                        val signedValue = if (entry.offsetMinutes > 0) {
-                            "+${entry.offsetMinutes}"
-                        } else {
-                            "${entry.offsetMinutes}"
-                        }
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = MaterialTheme.colorScheme.secondaryContainer
-                        ) {
-                            Text(
-                                text = stringResource(R.string.offset_badge_format, signedValue),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                maxLines = 1,
-                                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                            )
-                        }
+            // Vertical column: prayer name gets full width; offset chip sits cleanly underneath
+            Column(
+                verticalArrangement = Arrangement.spacedBy(3.dp),
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    text = stringResource(prayerNameRes(entry.type)),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = if (isHighlighted) FontWeight.Bold else FontWeight.SemiBold,
+                    color = if (isHighlighted) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    }
+                )
+                if (entry.offsetMinutes != 0) {
+                    val signedValue = if (entry.offsetMinutes > 0) {
+                        "+${entry.offsetMinutes}"
+                    } else {
+                        "${entry.offsetMinutes}"
+                    }
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = MaterialTheme.colorScheme.secondaryContainer
+                    ) {
+                        Text(
+                            text = stringResource(R.string.offset_badge_format, signedValue),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
                     }
                 }
                 if (!entry.type.isAlarmEligible) {
                     Text(
                         text = stringResource(R.string.prayer_sunrise_info),
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
+
+            Spacer(modifier = Modifier.width(8.dp))
 
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Text(
@@ -514,7 +505,10 @@ private fun PrayerTimetableRow(
             }
 
             if (entry.type.isAlarmEligible) {
-                IconButton(onClick = { onToggleEnabled(!entry.isEnabled) }) {
+                IconButton(
+                    onClick = { onToggleEnabled(!entry.isEnabled) },
+                    modifier = Modifier.size(40.dp)
+                ) {
                     Icon(
                         imageVector = if (entry.isEnabled) {
                             Icons.Rounded.NotificationsActive
@@ -530,7 +524,7 @@ private fun PrayerTimetableRow(
                     )
                 }
             } else {
-                Spacer(modifier = Modifier.width(48.dp))
+                Spacer(modifier = Modifier.width(40.dp))
             }
         }
     }
