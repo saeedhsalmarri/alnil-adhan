@@ -65,6 +65,14 @@
     <string name="settings_preview_standard">Écouter Adhan</string>
     <string name="settings_preview_fajr">Écouter Fajr</string>
 
+    <!-- Playback Mode -->
+    <string name="audio_playback_mode_title">Mode de lecture</string>
+    <string name="audio_mode_full_title">Adhan complet</string>
+    <string name="audio_mode_full_desc">Lit l\'enregistrement complet de l\'Adhan pour chaque prière.</string>
+    <string name="audio_mode_takbir_title">Takbir 2× uniquement</string>
+    <string name="audio_mode_takbir_desc">Lit uniquement les deux premiers « Allahu Akbar » avec un fondu doux.</string>
+    <string name="audio_test_current_mode">Tester le mode actuel</string>
+
     <string name="settings_audio_title">Enregistrements et canal</string>
     <string name="settings_audio_channel_label">Canal de volume</string>
     <string name="audio_channel_alarm">Alarme</string>

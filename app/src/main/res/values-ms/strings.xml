@@ -65,6 +65,14 @@
     <string name="settings_preview_standard">Dengar Azan</string>
     <string name="settings_preview_fajr">Dengar Subuh</string>
 
+    <!-- Playback Mode -->
+    <string name="audio_playback_mode_title">Mod Mainan</string>
+    <string name="audio_mode_full_title">Azan Penuh</string>
+    <string name="audio_mode_full_desc">Memainkan rakaman azan penuh bagi setiap waktu solat.</string>
+    <string name="audio_mode_takbir_title">Takbir 2× sahaja</string>
+    <string name="audio_mode_takbir_desc">Hanya memainkan dua takbir pembukaan (Allahu Akbar) dengan pudar lembut.</string>
+    <string name="audio_test_current_mode">Uji Mod Semasa</string>
+
     <string name="settings_audio_title">Rakaman &amp; Saluran</string>
     <string name="settings_audio_channel_label">Saluran Kelantangan</string>
     <string name="audio_channel_alarm">Penggera</string>

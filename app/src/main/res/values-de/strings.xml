@@ -65,6 +65,14 @@
     <string name="settings_preview_standard">Adhan testen</string>
     <string name="settings_preview_fajr">Fadschr testen</string>
 
+    <!-- Playback Mode -->
+    <string name="audio_playback_mode_title">Wiedergabemodus</string>
+    <string name="audio_mode_full_title">Vollständiger Adhan</string>
+    <string name="audio_mode_full_desc">Spielt die vollständige Adhan-Aufnahme für jedes Gebet ab.</string>
+    <string name="audio_mode_takbir_title">Nur 2× Takbir</string>
+    <string name="audio_mode_takbir_desc">Spielt nur das erste zweifache „Allahu Akbar“ mit sanftem Ausblenden.</string>
+    <string name="audio_test_current_mode">Aktuellen Modus testen</string>
+
     <string name="settings_audio_title">Aufnahmen &amp; Kanal</string>
     <string name="settings_audio_channel_label">Lautstärkekanal</string>
     <string name="audio_channel_alarm">Wecker</string>

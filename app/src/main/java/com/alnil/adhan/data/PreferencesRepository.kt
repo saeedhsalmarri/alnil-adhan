@@ -15,6 +15,7 @@ import com.alnil.adhan.model.AudioChannelMode
 import com.alnil.adhan.model.CalculationMethodOption
 import com.alnil.adhan.model.CityCatalog
 import com.alnil.adhan.model.CityPreset
+import com.alnil.adhan.model.PlaybackMode
 import com.alnil.adhan.model.PrayerType
 import com.alnil.adhan.model.ThemeMode
 import kotlinx.coroutines.flow.Flow
@@ -52,6 +53,7 @@ class PreferencesRepository(private val context: Context) {
         val ISHA_ENABLED = booleanPreferencesKey("enabled_isha")
 
         val AUDIO_CHANNEL_MODE = stringPreferencesKey("audio_channel_mode")
+        val PLAYBACK_MODE = stringPreferencesKey("playback_mode")
         val CUSTOM_STANDARD_AUDIO_PATH = stringPreferencesKey("custom_standard_audio_path")
         val CUSTOM_STANDARD_AUDIO_NAME = stringPreferencesKey("custom_standard_audio_name")
         val CUSTOM_FAJR_AUDIO_PATH = stringPreferencesKey("custom_fajr_audio_path")
@@ -88,6 +90,7 @@ class PreferencesRepository(private val context: Context) {
                 maghribEnabled = prefs[Keys.MAGHRIB_ENABLED] ?: true,
                 ishaEnabled = prefs[Keys.ISHA_ENABLED] ?: true,
                 audioChannelMode = AudioChannelMode.fromKey(prefs[Keys.AUDIO_CHANNEL_MODE]),
+                playbackMode = PlaybackMode.fromKey(prefs[Keys.PLAYBACK_MODE]),
                 customStandardAudioPath = prefs[Keys.CUSTOM_STANDARD_AUDIO_PATH]?.ifBlank { null },
                 customStandardAudioName = prefs[Keys.CUSTOM_STANDARD_AUDIO_NAME]?.ifBlank { null },
                 customFajrAudioPath = prefs[Keys.CUSTOM_FAJR_AUDIO_PATH]?.ifBlank { null },
@@ -181,6 +184,10 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun setAudioChannelMode(mode: AudioChannelMode) {
         context.adhanDataStore.edit { it[Keys.AUDIO_CHANNEL_MODE] = mode.key }
+    }
+
+    suspend fun setPlaybackMode(mode: PlaybackMode) {
+        context.adhanDataStore.edit { it[Keys.PLAYBACK_MODE] = mode.key }
     }
 
     suspend fun setCustomStandardAudio(path: String?, displayName: String?) {

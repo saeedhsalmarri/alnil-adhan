@@ -65,6 +65,14 @@
     <string name="settings_preview_standard">আজান শুনুন</string>
     <string name="settings_preview_fajr">ফজর শুনুন</string>
 
+    <!-- Playback Mode -->
+    <string name="audio_playback_mode_title">প্লেব্যাক মোড</string>
+    <string name="audio_mode_full_title">সম্পূর্ণ আজান</string>
+    <string name="audio_mode_full_desc">প্রতিটি নামাজের সময়ে সম্পূর্ণ আজান বাজায়।</string>
+    <string name="audio_mode_takbir_title">শুধু ২× তাকবীর</string>
+    <string name="audio_mode_takbir_desc">মসৃণ ফেড-আউটসহ শুধুমাত্র শুরুর দুটি «আল্লাহু আকবার» বাজায়।</string>
+    <string name="audio_test_current_mode">বর্তমান মোড পরীক্ষা করুন</string>
+
     <string name="settings_audio_title">রেকর্ডিং ও চ্যানেল</string>
     <string name="settings_audio_channel_label">ভলিউম চ্যানেল</string>
     <string name="audio_channel_alarm">অ্যালার্ম</string>

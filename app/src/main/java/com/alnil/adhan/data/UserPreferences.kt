@@ -4,6 +4,7 @@ import com.alnil.adhan.model.AppLanguage
 import com.alnil.adhan.model.AudioChannelMode
 import com.alnil.adhan.model.CalculationMethodOption
 import com.alnil.adhan.model.CityCatalog
+import com.alnil.adhan.model.PlaybackMode
 import com.alnil.adhan.model.PrayerType
 import com.alnil.adhan.model.ThemeMode
 
@@ -27,6 +28,7 @@ data class UserPreferences(
     val maghribEnabled: Boolean = true,
     val ishaEnabled: Boolean = true,
     val audioChannelMode: AudioChannelMode = AudioChannelMode.ALARM,
+    val playbackMode: PlaybackMode = PlaybackMode.FULL_ADHAN,
     val customStandardAudioPath: String? = null,
     val customStandardAudioName: String? = null,
     val customFajrAudioPath: String? = null,

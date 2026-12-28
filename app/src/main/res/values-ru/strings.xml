@@ -65,6 +65,14 @@
     <string name="settings_preview_standard">Прослушать</string>
     <string name="settings_preview_fajr">Фаджр</string>
 
+    <!-- Playback Mode -->
+    <string name="audio_playback_mode_title">Режим воспроизведения</string>
+    <string name="audio_mode_full_title">Полный азан</string>
+    <string name="audio_mode_full_desc">Воспроизводит полную запись азана для каждого намаза.</string>
+    <string name="audio_mode_takbir_title">Только 2× Такбир</string>
+    <string name="audio_mode_takbir_desc">Воспроизводит только первые два «Аллаху Акбар» с плавным затуханием.</string>
+    <string name="audio_test_current_mode">Проверить текущий режим</string>
+
     <string name="settings_audio_title">Записи и канал звука</string>
     <string name="settings_audio_channel_label">Канал громкости</string>
     <string name="audio_channel_alarm">Будильник</string>

@@ -236,6 +236,8 @@ fun MainScreen(
                         onCancelTestAdhan = { viewModel.cancelTestAdhan() },
                         onPreviewAdhan = { prayer -> viewModel.previewAdhan(prayer) },
                         onStopAdhan = { viewModel.stopAdhan() },
+                        onPlaybackModeChange = { viewModel.setPlaybackMode(it) },
+                        onTestCurrentMode = { viewModel.testCurrentPlaybackMode() },
                         onAudioChannelChange = { viewModel.setAudioChannelMode(it) },
                         onPickStandardMp3 = {
                             standardMp3Picker.launch(arrayOf("audio/mpeg", "audio/*"))

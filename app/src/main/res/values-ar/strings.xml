@@ -65,6 +65,14 @@
     <string name="settings_preview_standard">سماع الأذان</string>
     <string name="settings_preview_fajr">سماع الفجر</string>
 
+    <!-- Playback Mode -->
+    <string name="audio_playback_mode_title">وضع التشغيل</string>
+    <string name="audio_mode_full_title">الأذان كامل</string>
+    <string name="audio_mode_full_desc">يشغّل تسجيل الأذان بالكامل عند دخول كل صلاة.</string>
+    <string name="audio_mode_takbir_title">تكبير مرتين</string>
+    <string name="audio_mode_takbir_desc">يكتفي بالتكبيرتين الأولى (الله أكبر، الله أكبر) مع خفوت تدريجي ناعم.</string>
+    <string name="audio_test_current_mode">تجربة الوضع الحالي</string>
+
     <string name="settings_audio_title">التسجيلات وقناة الصوت</string>
     <string name="settings_audio_channel_label">قناة مستوى الصوت</string>
     <string name="audio_channel_alarm">المنبه</string>

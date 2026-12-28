@@ -242,6 +242,16 @@ class AdhanViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun setPlaybackMode(mode: com.alnil.adhan.model.PlaybackMode) {
+        viewModelScope.launch {
+            repository.setPlaybackMode(mode)
+        }
+    }
+
+    fun testCurrentPlaybackMode() {
+        AdhanPlaybackService.startAdhan(appContext, PrayerType.DHUHR, isTest = true)
+    }
+
     fun importCustomAudio(uri: Uri, isFajr: Boolean) {
         viewModelScope.launch {
             val result = CustomAudioStorage.importAudio(appContext, uri, isFajr)

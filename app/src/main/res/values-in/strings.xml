@@ -65,6 +65,14 @@
     <string name="settings_preview_standard">Putar Adzan</string>
     <string name="settings_preview_fajr">Putar Subuh</string>
 
+    <!-- Playback Mode -->
+    <string name="audio_playback_mode_title">Mode Pemutaran</string>
+    <string name="audio_mode_full_title">Adzan Penuh</string>
+    <string name="audio_mode_full_desc">Memutar rekaman adzan penuh untuk setiap waktu shalat.</string>
+    <string name="audio_mode_takbir_title">Takbir 2× saja</string>
+    <string name="audio_mode_takbir_desc">Hanya memutar dua takbir pembuka (Allahu Akbar) dengan pudar halus.</string>
+    <string name="audio_test_current_mode">Uji Mode Saat Ini</string>
+
     <string name="settings_audio_title">Rekaman &amp; Saluran</string>
     <string name="settings_audio_channel_label">Saluran Volume</string>
     <string name="audio_channel_alarm">Alarm</string>

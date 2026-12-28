@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.alnil.adhan.R
 import com.alnil.adhan.model.AudioChannelMode
+import com.alnil.adhan.model.PlaybackMode
 import com.alnil.adhan.model.PrayerType
 import com.alnil.adhan.ui.AdhanUiState
 import com.alnil.adhan.ui.theme.DangerRed
@@ -66,6 +67,8 @@ fun AudioScreen(
     onCancelTestAdhan: () -> Unit,
     onPreviewAdhan: (PrayerType) -> Unit,
     onStopAdhan: () -> Unit,
+    onPlaybackModeChange: (PlaybackMode) -> Unit,
+    onTestCurrentMode: () -> Unit,
     onAudioChannelChange: (AudioChannelMode) -> Unit,
     onPickStandardMp3: () -> Unit,
     onClearStandardMp3: () -> Unit,
@@ -86,6 +89,81 @@ fun AudioScreen(
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.padding(horizontal = 4.dp)
             )
+        }
+
+        // Playback Mode Selector: Full Adhan vs Takbir 2x only (full-width stacked radio cards)
+        item {
+            Card(
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .wrapContentHeight()
+            ) {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.padding(16.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.audio_playback_mode_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+
+                    PlaybackModeOptionCard(
+                        title = stringResource(R.string.audio_mode_full_title),
+                        description = stringResource(R.string.audio_mode_full_desc),
+                        selected = prefs.playbackMode == PlaybackMode.FULL_ADHAN,
+                        onClick = { onPlaybackModeChange(PlaybackMode.FULL_ADHAN) }
+                    )
+
+                    PlaybackModeOptionCard(
+                        title = stringResource(R.string.audio_mode_takbir_title),
+                        description = stringResource(R.string.audio_mode_takbir_desc),
+                        selected = prefs.playbackMode == PlaybackMode.TAKBIR_TWICE,
+                        onClick = { onPlaybackModeChange(PlaybackMode.TAKBIR_TWICE) }
+                    )
+
+                    if (uiState.playbackState.isPlaying) {
+                        Button(
+                            onClick = onStopAdhan,
+                            colors = ButtonDefaults.buttonColors(containerColor = DangerRed),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .wrapContentHeight()
+                        ) {
+                            Icon(Icons.Rounded.Stop, contentDescription = null)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = stringResource(R.string.action_stop_adhan),
+                                maxLines = 2,
+                                textAlign = TextAlign.Center
+                            )
+                        }
+                    } else {
+                        FilledTonalButton(
+                            onClick = onTestCurrentMode,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .wrapContentHeight()
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.PlayArrow,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = stringResource(R.string.audio_test_current_mode),
+                                maxLines = 2,
+                                textAlign = TextAlign.Center
+                            )
+                        }
+                    }
+                }
+            }
         }
 
         // Prominent Test Adhan (10s) Card
@@ -492,3 +570,73 @@ private fun AudioSourceBlock(
         }
     }
 }
+
+@Composable
+private fun PlaybackModeOptionCard(
+    title: String,
+    description: String,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    val containerColor = if (selected) {
+        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f)
+    } else {
+        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+    }
+    val borderStroke = if (selected) {
+        androidx.compose.foundation.BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary)
+    } else {
+        androidx.compose.foundation.BorderStroke(
+            1.dp,
+            MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+        )
+    }
+
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(16.dp),
+        color = containerColor,
+        border = borderStroke,
+        modifier = Modifier
+            .fillMaxWidth()
+            .wrapContentHeight()
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 12.dp)
+        ) {
+            androidx.compose.material3.RadioButton(
+                selected = selected,
+                onClick = onClick
+            )
+            Column(
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                    color = if (selected) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    }
+                )
+                Text(
+                    text = description,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = if (selected) {
+                        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    }
+                )
+            }
+        }
+    }
+}
+

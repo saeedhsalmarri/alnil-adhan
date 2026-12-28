@@ -65,6 +65,14 @@
     <string name="settings_preview_standard">اذان سنیں</string>
     <string name="settings_preview_fajr">فجر سنیں</string>
 
+    <!-- Playback Mode -->
+    <string name="audio_playback_mode_title">پلے بیک موڈ</string>
+    <string name="audio_mode_full_title">مکمل اذان</string>
+    <string name="audio_mode_full_desc">ہر نماز کے وقت مکمل اذان کی ریکارڈنگ چلاتا ہے۔</string>
+    <string name="audio_mode_takbir_title">صرف دو مرتبہ تکبیر</string>
+    <string name="audio_mode_takbir_desc">صرف ابتدائی دو تکبیریں (اللہ اکبر، اللہ اکبر) نرم اختتام کے ساتھ چلاتا ہے۔</string>
+    <string name="audio_test_current_mode">موجودہ موڈ آزمائیں</string>
+
     <string name="settings_audio_title">ریکارڈنگز اور آواز چینل</string>
     <string name="settings_audio_channel_label">آواز کا چینل</string>
     <string name="audio_channel_alarm">الارم</string>

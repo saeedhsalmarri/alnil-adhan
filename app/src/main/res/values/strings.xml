@@ -65,6 +65,14 @@
     <string name="settings_preview_standard">Preview Adhan</string>
     <string name="settings_preview_fajr">Preview Fajr</string>
 
+    <!-- Playback Mode -->
+    <string name="audio_playback_mode_title">Playback Mode</string>
+    <string name="audio_mode_full_title">Full Adhan</string>
+    <string name="audio_mode_full_desc">Plays the complete Adhan recording for each prayer.</string>
+    <string name="audio_mode_takbir_title">Takbir 2x only</string>
+    <string name="audio_mode_takbir_desc">Plays only the opening \"Allahu Akbar, Allahu Akbar\" with a smooth fade-out.</string>
+    <string name="audio_test_current_mode">Test Current Mode</string>
+
     <string name="settings_audio_title">Recordings &amp; Channel</string>
     <string name="settings_audio_channel_label">Volume Channel</string>
     <string name="audio_channel_alarm">Alarm</string>

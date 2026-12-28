@@ -65,6 +65,14 @@
     <string name="settings_preview_standard">Ezanı Dinle</string>
     <string name="settings_preview_fajr">Sabah Ezanı</string>
 
+    <!-- Playback Mode -->
+    <string name="audio_playback_mode_title">Çalma Modu</string>
+    <string name="audio_mode_full_title">Tam Ezan</string>
+    <string name="audio_mode_full_desc">Her namaz vaktinde tam ezan kaydını çalar.</string>
+    <string name="audio_mode_takbir_title">Yalnızca 2× Tekbir</string>
+    <string name="audio_mode_takbir_desc">Yalnızca açılıştaki iki «Allahu Ekber»i yumuşak bir geçişle çalar.</string>
+    <string name="audio_test_current_mode">Geçerli Modu Test Et</string>
+
     <string name="settings_audio_title">Kayıtlar ve Ses Kanalı</string>
     <string name="settings_audio_channel_label">Ses Kanalı</string>
     <string name="audio_channel_alarm">Alarm</string>

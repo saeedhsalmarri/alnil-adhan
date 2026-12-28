@@ -128,15 +128,18 @@ class AdhanPlaybackService : Service() {
 
         requestAudioFocus(audioAttributes)
 
-        val customPath = if (prayerType.usesFajrAdhan) {
+        val useTakbirOnly = prefs.playbackMode == com.alnil.adhan.model.PlaybackMode.TAKBIR_TWICE
+        val customPath = if (useTakbirOnly) {
+            null
+        } else if (prayerType.usesFajrAdhan) {
             prefs.customFajrAudioPath
         } else {
             prefs.customStandardAudioPath
         }
-        val bundledRawResId = if (prayerType.usesFajrAdhan) {
-            R.raw.adhan_fajr_afasy
-        } else {
-            R.raw.adhan_afasy
+        val bundledRawResId = when {
+            useTakbirOnly -> R.raw.takbir_afasy
+            prayerType.usesFajrAdhan -> R.raw.adhan_fajr_afasy
+            else -> R.raw.adhan_afasy
         }
 
         val player = createPreparedMediaPlayer(

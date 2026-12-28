@@ -49,6 +49,16 @@ enum class AudioChannelMode(val key: String) {
     }
 }
 
+enum class PlaybackMode(val key: String) {
+    FULL_ADHAN("full_adhan"),
+    TAKBIR_TWICE("takbir_twice");
+
+    companion object {
+        fun fromKey(key: String?): PlaybackMode =
+            entries.firstOrNull { it.key == key } ?: FULL_ADHAN
+    }
+}
+
 enum class ThemeMode(val key: String) {
     SYSTEM("system"),
     LIGHT("light"),

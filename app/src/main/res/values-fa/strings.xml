@@ -65,6 +65,14 @@
     <string name="settings_preview_standard">پخش اذان</string>
     <string name="settings_preview_fajr">پخش صبح</string>
 
+    <!-- Playback Mode -->
+    <string name="audio_playback_mode_title">حالت پخش</string>
+    <string name="audio_mode_full_title">اذان کامل</string>
+    <string name="audio_mode_full_desc">فایل کامل اذان را برای هر وقت نماز پخش می‌کند.</string>
+    <string name="audio_mode_takbir_title">فقط دو تکبیر</string>
+    <string name="audio_mode_takbir_desc">تنها دو تکبیر آغازین (الله اکبر، الله اکبر) را با محوشدن نرم پخش می‌کند.</string>
+    <string name="audio_test_current_mode">آزمایش حالت فعلی</string>
+
     <string name="settings_audio_title">فایل‌های صدا و کانال</string>
     <string name="settings_audio_channel_label">کانال صدا</string>
     <string name="audio_channel_alarm">زنگ</string>
