@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">আল-নীল আজান</string>
+
+    <!-- 4-Tab Navigation -->
+    <string name="nav_prayers">নামাজ</string>
+    <string name="nav_qibla">কিবলা</string>
+    <string name="nav_audio">অডিও</string>
+    <string name="nav_settings">সেটিংস</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">ফজর</string>
+    <string name="prayer_sunrise">সূর্যোদয়</string>
+    <string name="prayer_dhuhr">যোহর</string>
+    <string name="prayer_asr">আসর</string>
+    <string name="prayer_maghrib">মাগরিব</string>
+    <string name="prayer_isha">এশা</string>
+    <string name="prayer_sunrise_info">তথ্যমূলক (আজান নয়)</string>
+    <string name="prayer_toggle_adhan">আজান চালু বা বন্ধ করুন</string>
+
+    <!-- Dates & Formatting -->
+    <string name="hijri_era_suffix">হি.</string>
+    <string name="offset_badge_format">%1$s মি.</string>
+    <string name="offset_minutes_value">%1$s মি.</string>
+    <string name="offset_decrease_cd">১ মিনিট কমান</string>
+    <string name="offset_increase_cd">১ মিনিট বাড়ান</string>
+    <string name="location_gps_coords_format">জিপিএস (%1$s, %2$s)</string>
+
+    <!-- Home -->
+    <string name="home_next_prayer">পরবর্তী নামাজ</string>
+    <string name="home_next_prayer_tomorrow">পরবর্তী নামাজ (আগামীকাল)</string>
+    <string name="home_today_timetable">আজকের নামাজের সময়সূচী</string>
+    <string name="home_permissions_banner">সময়মতো আজান শুনতে নোটিফিকেশন, সঠিক অ্যালার্ম এবং সীমাহীন ব্যাটারি চালু করুন।</string>
+    <string name="adhan_playing_now">আজান চলছে…</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">আজান সতর্কতা</string>
+    <string name="notification_channel_desc">নামাজের সময় হলে সম্পূর্ণ আজান বাজান</string>
+    <string name="notification_adhan_title">%1$s আজান</string>
+    <string name="notification_adhan_body">%1$s নামাজের সময় হয়েছে</string>
+    <string name="notification_test_adhan_title">আজান পরীক্ষা</string>
+    <string name="notification_test_adhan_body">ব্যাকগ্রাউন্ড আজান পরীক্ষা করা হচ্ছে</string>
+    <string name="action_stop_adhan">আজান বন্ধ করুন</string>
+
+    <!-- Qibla -->
+    <string name="qibla_title">কিবলা কম্পাস</string>
+    <string name="qibla_aligned">সঠিক কিবলার দিকে আছে</string>
+    <string name="qibla_turn_right">ডানে %1$d° ঘুরুন</string>
+    <string name="qibla_turn_left">বামে %1$d° ঘুরুন</string>
+    <string name="qibla_from_north">প্রকৃত উত্তর থেকে</string>
+    <string name="qibla_heading_label">ফোনের দিক</string>
+    <string name="qibla_distance_label">মক্কার দূরত্ব</string>
+    <string name="qibla_distance_km">%1$s কিমি</string>
+    <string name="qibla_sensor_unavailable">কম্পাস সেন্সর উপলব্ধ নয়</string>
+    <string name="qibla_no_sensor_help">এই ফোনে ম্যাগনেটোমিটার নেই। কিবলার জন্য প্রকৃত উত্তর থেকে ঘড়ির কাঁটার দিকে %1$d° মুখ করুন।</string>
+    <string name="qibla_calibration_tip">কম্পাস ক্যালিব্রেট করতে ধাতু ও চুম্বকীয় কভার থেকে দূরে ফোনটি ৮ আকৃতিতে ঘোরান।</string>
+    <string name="qibla_flat_tip">সর্বোত্তম নির্ভুলতার জন্য ফোনটি সমতল রাখুন এবং চুম্বকীয় প্রভাব থেকে দূরে থাকুন।</string>
+
+    <!-- Audio Tab -->
+    <string name="audio_screen_title">আজান অডিও</string>
+    <string name="settings_test_section_title">ব্যাকগ্রাউন্ড আজান পরীক্ষা</string>
+    <string name="settings_test_section_desc">১০ সেকেন্ড পরের জন্য একটি সঠিক অ্যালার্ম সেট করে। বোতামে চাপ দিয়ে স্ক্রিন লক করে পরীক্ষা করুন।</string>
+    <string name="settings_test_adhan_10s">আজান পরীক্ষা (১০ সে.)</string>
+    <string name="settings_test_countdown">%1$d সেকেন্ড পর আজান বাজবে… (স্ক্রিন লক করুন)</string>
+    <string name="settings_preview_standard">আজান শুনুন</string>
+    <string name="settings_preview_fajr">ফজর শুনুন</string>
+
+    <string name="settings_audio_title">রেকর্ডিং ও চ্যানেল</string>
+    <string name="settings_audio_channel_label">ভলিউম চ্যানেল</string>
+    <string name="audio_channel_alarm">অ্যালার্ম চ্যানেল</string>
+    <string name="audio_channel_media">মিডিয়া চ্যানেল</string>
+    <string name="audio_channel_alarm_desc">সাইলেন্ট মোড উপেক্ষা করে এবং ফোনের অ্যালার্ম ভলিউমে বাজে।</string>
+    <string name="audio_channel_media_desc">সাইলেন্ট ও ভাইব্রেট মোড মেনে চলে এবং মিডিয়া ভলিউমে বাজে।</string>
+    <string name="audio_standard_title">যোহর, আসর, মাগরিব ও এশা</string>
+    <string name="audio_fajr_title">ফজরের আজান</string>
+    <string name="audio_bundled_afasy">সংযুক্ত: মিশারি আলাফাসি (adhan_afasy.mp3)</string>
+    <string name="audio_bundled_fajr_afasy">সংযুক্ত: ফজর আলাফাসি (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_source_bundled">সংযুক্ত আলাফাসি</string>
+    <string name="audio_source_custom">কাস্টম MP3</string>
+
+    <!-- Settings Tab -->
+    <string name="settings_location_calc_title">অবস্থান ও গণনা</string>
+    <string name="location_mode_gps">সংরক্ষিত জিপিএস স্থানাঙ্ক (অফলাইন)</string>
+    <string name="location_mode_manual">নির্বাচিত শহর (অফলাইন)</string>
+    <string name="settings_method_label">গণনা পদ্ধতি</string>
+    <string name="method_uae_dubai">সংযুক্ত আরব আমিরাত / দুবাই</string>
+    <string name="method_umm_al_qura">উম্মুল কুরা (মক্কা)</string>
+    <string name="method_mwl">মুসলিম ওয়ার্ল্ড লিগ</string>
+
+    <string name="settings_offsets_title">মিনিট সমন্বয়</string>
+    <string name="settings_offsets_desc">স্থানীয় মসজিদের সাথে মেলাতে প্রতিটি নামাজে -১০ থেকে +১০ মিনিট সমন্বয় করুন।</string>
+
+    <string name="settings_appearance_title">চেহারা ও ভাষা</string>
+    <string name="settings_theme_title">থিম</string>
+    <string name="theme_system">সিস্টেম</string>
+    <string name="theme_light">হালকা</string>
+    <string name="theme_dark">গাঢ়</string>
+    <string name="settings_language_title">ভাষা</string>
+    <string name="language_system_default">সিস্টেম ডিফল্ট</string>
+    <string name="language_selector_title">ভাষা নির্বাচন করুন</string>
+    <string name="language_selector_subtitle">স্বয়ংক্রিয়ভাবে ডিভাইসের ভাষা অনুসরণ করে বা অ্যাপের জন্য আলাদা ভাষা নির্ধারণ করে।</string>
+
+    <string name="settings_permissions_title">অনুমতি ও নির্ভরযোগ্যতা</string>
+    <string name="settings_open_onboarding">সেটআপ ও অনুমতি গাইড খুলুন</string>
+
+    <!-- Location Picker -->
+    <string name="location_picker_title">অবস্থান নির্বাচন করুন</string>
+    <string name="location_use_gps_now">জিপিএস দিয়ে খুঁজুন</string>
+    <string name="location_tab_cities">অফলাইন শহর</string>
+    <string name="location_tab_coordinates">স্থানাঙ্ক</string>
+    <string name="location_search_hint">শহর খুঁজুন (যেমন শারজাহ, দুবাই…)</string>
+    <string name="location_custom_label">স্থানের নাম (ঐচ্ছিক)</string>
+    <string name="location_latitude">অক্ষাংশ (-90 থেকে 90)</string>
+    <string name="location_longitude">দ্রাঘিমাংশ (-180 থেকে 180)</string>
+    <string name="location_invalid_coords">সঠিক অক্ষাংশ এবং দ্রাঘিমাংশ লিখুন।</string>
+
+    <!-- Onboarding & Permissions -->
+    <string name="onboarding_title">আল-নীল আজানে স্বাগতম</string>
+    <string name="onboarding_subtitle">স্ক্রিন বন্ধ থাকলেও যেন প্রতিটি আজান সময়মতো বাজে, তার জন্য এই অফলাইন ধাপগুলো সম্পন্ন করুন।</string>
+    <string name="onboarding_continue">নামাজের সময়ে যান</string>
+
+    <string name="perm_notifications_title">নোটিফিকেশন</string>
+    <string name="perm_notifications_desc">Android 13+ এ আজান বন্ধ করার বোতামসহ বিজ্ঞপ্তি দেখাতে প্রয়োজন।</string>
+    <string name="perm_location_title">অবস্থান (ঐচ্ছিক)</string>
+    <string name="perm_location_desc">নামাজের সময় ও কিবলা গণনায় ব্যবহৃত হয়। আপনি এড়িয়ে গিয়ে শারজাহ (ইউএই) বা অন্য শহর বেছে নিতে পারেন।</string>
+    <string name="perm_exact_alarm_title">সঠিক অ্যালার্ম ও রিমাইন্ডার</string>
+    <string name="perm_exact_alarm_desc">কোনো বিলম্ব ছাড়াই ঠিক সময়ে আজান চালানোর জন্য প্রয়োজনীয়।</string>
+    <string name="perm_battery_title">সীমাহীন ব্যাটারি</string>
+    <string name="perm_battery_desc">Android ও Samsung One UI যেন অ্যাপটি ব্যাকগ্রাউন্ডে বন্ধ না করে তা নিশ্চিত করে।</string>
+    <string name="samsung_oneui_guide_title">Samsung One UI গাইড (Unrestricted)</string>
+    <string name="samsung_oneui_guide_steps">১. নিচের «অ্যাপ তথ্য» চাপুন অথবা Settings → Apps → Al-Nil Adhan খুলুন।\n২. Battery-তে গিয়ে Unrestricted নির্বাচন করুন।\n৩. Settings → Battery → Background usage limits-এ অ্যাপটি Sleeping apps-এ নেই তা নিশ্চিত করুন।</string>
+
+    <!-- Actions & Status -->
+    <string name="action_allow">অনুমতি দিন</string>
+    <string name="action_allow_location">অবস্থান অনুমতি</string>
+    <string name="action_enable_exact_alarm">অ্যালার্ম চালু করুন</string>
+    <string name="action_disable_battery_opt">সীমাহীন করুন</string>
+    <string name="action_app_info">অ্যাপ তথ্য</string>
+    <string name="action_setup">সেটআপ</string>
+    <string name="action_fix">চালু করুন</string>
+    <string name="action_cancel">বাতিল</string>
+    <string name="action_save">সংরক্ষণ</string>
+    <string name="action_close">বন্ধ করুন</string>
+    <string name="action_reset">রিসেট</string>
+    <string name="action_import_mp3">MP3 বাছুন</string>
+    <string name="action_gps">GPS</string>
+    <string name="action_city">শহর</string>
+    <string name="status_granted">চালু</string>
+
+    <!-- Feedback Snackbars -->
+    <string name="msg_gps_updated">জিপিএস থেকে অবস্থান আপডেট ও অফলাইনে সংরক্ষণ করা হয়েছে।</string>
+    <string name="msg_gps_failed">জিপিএস অবস্থান পাওয়া যায়নি। সংরক্ষিত শহর ব্যবহৃত হচ্ছে।</string>
+    <string name="msg_audio_imported">কাস্টম MP3 ইম্পোর্ট ও অফলাইনে সংরক্ষণ করা হয়েছে।</string>
+    <string name="msg_audio_import_failed">নির্বাচিত অডিও ফাইল ইম্পোর্ট করা যায়নি।</string>
+    <string name="msg_test_adhan_scheduled">১০ সেকেন্ড পরে আজান পরীক্ষা নির্ধারিত হয়েছে। পরীক্ষার জন্য স্ক্রিন লক করুন।</string>
+</resources>

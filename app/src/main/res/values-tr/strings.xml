@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Al-Nil Ezan</string>
+
+    <!-- 4-Tab Navigation -->
+    <string name="nav_prayers">Vakitler</string>
+    <string name="nav_qibla">Kıble</string>
+    <string name="nav_audio">Ses</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">İmsak</string>
+    <string name="prayer_sunrise">Güneş</string>
+    <string name="prayer_dhuhr">Öğle</string>
+    <string name="prayer_asr">İkindi</string>
+    <string name="prayer_maghrib">Akşam</string>
+    <string name="prayer_isha">Yatsı</string>
+    <string name="prayer_sunrise_info">Bilgi amaçlı (ezan yok)</string>
+    <string name="prayer_toggle_adhan">Ezan uyarısını aç/kapat</string>
+
+    <!-- Dates & Formatting -->
+    <string name="hijri_era_suffix">H</string>
+    <string name="offset_badge_format">%1$s dk</string>
+    <string name="offset_minutes_value">%1$s dk</string>
+    <string name="offset_decrease_cd">1 dakika azalt</string>
+    <string name="offset_increase_cd">1 dakika artır</string>
+    <string name="location_gps_coords_format">GPS (%1$s, %2$s)</string>
+
+    <!-- Home -->
+    <string name="home_next_prayer">SONRAKİ VAKİT</string>
+    <string name="home_next_prayer_tomorrow">SONRAKİ VAKİT (YARIN)</string>
+    <string name="home_today_timetable">Günün Namaz Vakitleri</string>
+    <string name="home_permissions_banner">Ezanın tam vaktinde okunması için bildirimleri, tam alarmları ve kısıtlamasız pili etkinleştirin.</string>
+    <string name="adhan_playing_now">Ezan okunuyor…</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Ezan Uyarıları</string>
+    <string name="notification_channel_desc">Namaz vakti girdiğinde tam ezan okunması</string>
+    <string name="notification_adhan_title">%1$s Ezanı</string>
+    <string name="notification_adhan_body">%1$s namazı vakti girdi</string>
+    <string name="notification_test_adhan_title">Ezan Testi</string>
+    <string name="notification_test_adhan_body">Arka planda ezan çalma test ediliyor</string>
+    <string name="action_stop_adhan">Ezanı Durdur</string>
+
+    <!-- Qibla -->
+    <string name="qibla_title">Kıble Pusulası</string>
+    <string name="qibla_aligned">Kıble yönüyle hizalandı</string>
+    <string name="qibla_turn_right">%1$d° sağa dönün</string>
+    <string name="qibla_turn_left">%1$d° sola dönün</string>
+    <string name="qibla_from_north">Gerçek Kuzeyden</string>
+    <string name="qibla_heading_label">Telefon Yönü</string>
+    <string name="qibla_distance_label">Mekke\'ye Mesafe</string>
+    <string name="qibla_distance_km">%1$s km</string>
+    <string name="qibla_sensor_unavailable">Pusula sensörü kullanılamıyor</string>
+    <string name="qibla_no_sensor_help">Bu cihazda manyetometre yok. Kıble için gerçek kuzeyden saat yönünde %1$d° açısına dönün.</string>
+    <string name="qibla_calibration_tip">Pusulayı kalibre etmek için telefonu metal ve mıknatıslı kılıflardan uzakta 8 çizerek hareket ettirin.</string>
+    <string name="qibla_flat_tip">En doğru sonuç için telefonu düz tutun ve manyetik alanlardan uzak durun.</string>
+
+    <!-- Audio Tab -->
+    <string name="audio_screen_title">Ezan Sesi</string>
+    <string name="settings_test_section_title">Arka Plan Ezanını Test Et</string>
+    <string name="settings_test_section_desc">10 saniye sonrası için gerçek bir tam alarm kurar. Ekran kapalıyken test etmek için dokunup ekranı kilitleyin.</string>
+    <string name="settings_test_adhan_10s">Ezanı Test Et (10 sn)</string>
+    <string name="settings_test_countdown">%1$d sn sonra ezan okunacak… (ekranı kilitleyin)</string>
+    <string name="settings_preview_standard">Ezanı Dinle</string>
+    <string name="settings_preview_fajr">Sabah Ezanı</string>
+
+    <string name="settings_audio_title">Kayıtlar ve Ses Kanalı</string>
+    <string name="settings_audio_channel_label">Ses Kanalı</string>
+    <string name="audio_channel_alarm">Alarm Kanalı</string>
+    <string name="audio_channel_media">Medya Kanalı</string>
+    <string name="audio_channel_alarm_desc">Sessiz modu aşar ve telefonun Alarm ses düzeyini kullanır.</string>
+    <string name="audio_channel_media_desc">Sessiz ve titreşim moduna uyar ve Medya ses düzeyini kullanır.</string>
+    <string name="audio_standard_title">Öğle, İkindi, Akşam ve Yatsı</string>
+    <string name="audio_fajr_title">Sabah (İmsak) Ezanı</string>
+    <string name="audio_bundled_afasy">Yerleşik: Mishary Alafasy (adhan_afasy.mp3)</string>
+    <string name="audio_bundled_fajr_afasy">Yerleşik: Sabah Alafasy (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_source_bundled">Yerleşik Alafasy</string>
+    <string name="audio_source_custom">Özel MP3</string>
+
+    <!-- Settings Tab -->
+    <string name="settings_location_calc_title">Konum ve Hesaplama</string>
+    <string name="location_mode_gps">Kayıtlı GPS koordinatları (çevrimdışı)</string>
+    <string name="location_mode_manual">Elle seçilen şehir (çevrimdışı)</string>
+    <string name="settings_method_label">Hesaplama Yöntemi</string>
+    <string name="method_uae_dubai">BAE / Dubai</string>
+    <string name="method_umm_al_qura">Ümmü\'l-Kura (Mekke)</string>
+    <string name="method_mwl">Dünya İslam Birliği</string>
+
+    <string name="settings_offsets_title">Vakit Dakika Ayarları</string>
+    <string name="settings_offsets_desc">Her vakti yerel caminizle uyumlu olması için -10 ile +10 dakika arasında ayarlayın.</string>
+
+    <string name="settings_appearance_title">Görünüm ve Dil</string>
+    <string name="settings_theme_title">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="settings_language_title">Dil</string>
+    <string name="language_system_default">Sistem Varsayılanı</string>
+    <string name="language_selector_title">Dil Seçin</string>
+    <string name="language_selector_subtitle">Cihaz dilini otomatik izler veya yalnızca bu uygulama için değiştirir.</string>
+
+    <string name="settings_permissions_title">İzinler ve Güvenilirlik</string>
+    <string name="settings_open_onboarding">Kurulum ve İzin Rehberini Aç</string>
+
+    <!-- Location Picker -->
+    <string name="location_picker_title">Konum Seç</string>
+    <string name="location_use_gps_now">GPS ile Bul</string>
+    <string name="location_tab_cities">Çevrimdışı Şehirler</string>
+    <string name="location_tab_coordinates">Koordinatlar</string>
+    <string name="location_search_hint">Şehir ara (örn. Şarika, Dubai…)</string>
+    <string name="location_custom_label">Konum Adı (isteğe bağlı)</string>
+    <string name="location_latitude">Enlem (-90 ile 90)</string>
+    <string name="location_longitude">Boylam (-180 ile 180)</string>
+    <string name="location_invalid_coords">Geçerli enlem ve boylam değerleri girin.</string>
+
+    <!-- Onboarding & Permissions -->
+    <string name="onboarding_title">Al-Nil Ezan\'a Hoş Geldiniz</string>
+    <string name="onboarding_subtitle">Ekran kapalıyken bile her ezanın tam zamanında çalması için bu çevrimdışı adımları tamamlayın.</string>
+    <string name="onboarding_continue">Namaz Vakitlerine Geç</string>
+
+    <string name="perm_notifications_title">Bildirimler</string>
+    <string name="perm_notifications_desc">Android 13+ sürümlerinde Ezanı Durdur düğmeli bildirimi göstermek için gereklidir.</string>
+    <string name="perm_location_title">Konum (İsteğe Bağlı)</string>
+    <string name="perm_location_desc">Vakitleri ve Kıbleyi cihazda hesaplamak için kullanılır. Atlayıp Şarika (BAE) veya başka bir şehir seçebilirsiniz.</string>
+    <string name="perm_exact_alarm_title">Tam Alarmlar ve Hatırlatıcılar</string>
+    <string name="perm_exact_alarm_desc">Uyku modunda gecikme olmadan her ezanın tam dakikasında çalması için gereklidir.</string>
+    <string name="perm_battery_title">Kısıtlanmamış Pil</string>
+    <string name="perm_battery_desc">Android ve Samsung One UI\'nin uygulamayı arka planda uyutmasını önler.</string>
+    <string name="samsung_oneui_guide_title">Samsung One UI Rehberi (Kısıtlanmamış)</string>
+    <string name="samsung_oneui_guide_steps">1. Aşağıdaki «Uygulama Bilgisi»ne dokunun veya Ayarlar → Uygulamalar → Al-Nil Ezan\'ı açın.\n2. Pil seçeneğine girip Kısıtlanmamış\'ı seçin.\n3. Ayarlar → Pil → Arka plan kullanım sınırları bölümünde uygulamanın Uyku modundaki uygulamalarda olmadığından emin olun.</string>
+
+    <!-- Actions & Status -->
+    <string name="action_allow">İzin Ver</string>
+    <string name="action_allow_location">Konuma İzin Ver</string>
+    <string name="action_enable_exact_alarm">Alarmları Etkinleştir</string>
+    <string name="action_disable_battery_opt">Kısıtlamasız Yap</string>
+    <string name="action_app_info">Uygulama Bilgisi</string>
+    <string name="action_setup">Kurulum</string>
+    <string name="action_fix">Etkinleştir</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_reset">Sıfırla</string>
+    <string name="action_import_mp3">MP3 İçe Aktar</string>
+    <string name="action_gps">GPS</string>
+    <string name="action_city">Şehir</string>
+    <string name="status_granted">Etkin</string>
+
+    <!-- Feedback Snackbars -->
+    <string name="msg_gps_updated">Konum GPS ile güncellendi ve çevrimdışı kaydedildi.</string>
+    <string name="msg_gps_failed">GPS konumu okunamadı. Kayıtlı şehir kullanılıyor.</string>
+    <string name="msg_audio_imported">Özel MP3 içe aktarıldı ve çevrimdışı kaydedildi.</string>
+    <string name="msg_audio_import_failed">Seçilen ses dosyası içe aktarılamadı.</string>
+    <string name="msg_test_adhan_scheduled">Test ezanı 10 saniye sonraya ayarlandı. Test için ekranı kilitleyin.</string>
+</resources>

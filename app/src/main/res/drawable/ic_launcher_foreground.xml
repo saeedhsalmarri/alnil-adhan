@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Gold crescent moon above mosque dome silhouette -->
+    <path
+        android:fillColor="#E5B95C"
+        android:pathData="M54,23 C51.5,27 42,33 38,39 C35.5,42.8 34,47 34,51 L74,51 C74,47 72.5,42.8 70,39 C66,33 56.5,27 54,23 Z" />
+    <path
+        android:fillColor="#F7E7C2"
+        android:pathData="M30,54 L78,54 L78,78 L63,78 L63,66 C63,61 59,57 54,57 C49,57 45,61 45,66 L45,78 L30,78 Z" />
+    <path
+        android:fillColor="#E5B95C"
+        android:pathData="M26,78 L82,78 L82,83 L26,83 Z" />
+</vector>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">اذان النیل</string>
+
+    <!-- 4-Tab Navigation -->
+    <string name="nav_prayers">اوقات</string>
+    <string name="nav_qibla">قبله</string>
+    <string name="nav_audio">صدا</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">اذان صبح</string>
+    <string name="prayer_sunrise">طلوع آفتاب</string>
+    <string name="prayer_dhuhr">ظهر</string>
+    <string name="prayer_asr">عصر</string>
+    <string name="prayer_maghrib">مغرب</string>
+    <string name="prayer_isha">عشاء</string>
+    <string name="prayer_sunrise_info">جهت اطلاع (بدون اذان)</string>
+    <string name="prayer_toggle_adhan">فعال یا غیرفعال کردن اذان</string>
+
+    <!-- Dates & Formatting -->
+    <string name="hijri_era_suffix">ق</string>
+    <string name="offset_badge_format">%1$s د</string>
+    <string name="offset_minutes_value">%1$s دقیقه</string>
+    <string name="offset_decrease_cd">کاهش ۱ دقیقه</string>
+    <string name="offset_increase_cd">افزایش ۱ دقیقه</string>
+    <string name="location_gps_coords_format">موقعیت (%1$s، %2$s)</string>
+
+    <!-- Home -->
+    <string name="home_next_prayer">نماز بعدی</string>
+    <string name="home_next_prayer_tomorrow">نماز بعدی (فردا)</string>
+    <string name="home_today_timetable">اوقات شرعی امروز</string>
+    <string name="home_permissions_banner">برای پخش دقیق اذان، اعلان‌ها، زنگ‌های دقیق و باتری بدون محدودیت را فعال کنید.</string>
+    <string name="adhan_playing_now">در حال پخش اذان…</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">اعلان‌های اذان</string>
+    <string name="notification_channel_desc">پخش کامل اذان هنگام فرا رسیدن وقت نماز</string>
+    <string name="notification_adhan_title">اذان %1$s</string>
+    <string name="notification_adhan_body">وقت نماز %1$s فرا رسیده است</string>
+    <string name="notification_test_adhan_title">آزمایش اذان</string>
+    <string name="notification_test_adhan_body">در حال آزمایش پخش اذان در پس‌زمینه</string>
+    <string name="action_stop_adhan">توقف اذان</string>
+
+    <!-- Qibla -->
+    <string name="qibla_title">قبله‌نما</string>
+    <string name="qibla_aligned">در راستای دقیق قبله</string>
+    <string name="qibla_turn_right">%1$d° به راست بچرخید</string>
+    <string name="qibla_turn_left">%1$d° به چپ بچرخید</string>
+    <string name="qibla_from_north">از شمال جغرافیایی</string>
+    <string name="qibla_heading_label">جهت گوشی</string>
+    <string name="qibla_distance_label">فاصله تا مکه</string>
+    <string name="qibla_distance_km">%1$s کیلومتر</string>
+    <string name="qibla_sensor_unavailable">حسگر قطب‌نما در دسترس نیست</string>
+    <string name="qibla_no_sensor_help">این دستگاه حسگر مغناطیسی ندارد. برای جهت قبله، %1$d° ساعتگرد از شمال جغرافیایی قرار بگیرید.</string>
+    <string name="qibla_calibration_tip">برای کالیبره کردن قطب‌نما، گوشی را دور از فلز و قاب مغناطیسی به شکل عدد ۸ حرکت دهید.</string>
+    <string name="qibla_flat_tip">برای دقت بیشتر، گوشی را صاف و دور از میدان‌های مغناطیسی نگه دارید.</string>
+
+    <!-- Audio Tab -->
+    <string name="audio_screen_title">صدای اذان</string>
+    <string name="settings_test_section_title">آزمایش اذان در پس‌زمینه</string>
+    <string name="settings_test_section_desc">یک زنگ دقیق برای ۱۰ ثانیه بعد تنظیم می‌کند. دکمه را بزنید و صفحه را قفل کنید تا پخش را بررسی کنید.</string>
+    <string name="settings_test_adhan_10s">آزمایش اذان (۱۰ ثانیه)</string>
+    <string name="settings_test_countdown">پخش اذان تا %1$d ثانیه دیگر… (صفحه را قفل کنید)</string>
+    <string name="settings_preview_standard">پخش اذان</string>
+    <string name="settings_preview_fajr">پخش صبح</string>
+
+    <string name="settings_audio_title">فایل‌های صدا و کانال</string>
+    <string name="settings_audio_channel_label">کانال صدا</string>
+    <string name="audio_channel_alarm">کانال زنگ</string>
+    <string name="audio_channel_media">کانال رسانه</string>
+    <string name="audio_channel_alarm_desc">حالت بی‌صدا را نادیده می‌گیرد و با صدای زنگ گوشی پخش می‌شود.</string>
+    <string name="audio_channel_media_desc">به حالت بی‌صدا و لرزش احترام می‌گذارد و از صدای رسانه استفاده می‌کند.</string>
+    <string name="audio_standard_title">ظهر، عصر، مغرب و عشاء</string>
+    <string name="audio_fajr_title">اذان صبح</string>
+    <string name="audio_bundled_afasy">پیش‌فرض: مشاری العفاسی (adhan_afasy.mp3)</string>
+    <string name="audio_bundled_fajr_afasy">پیش‌فرض: اذان صبح العفاسی (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_source_bundled">العفاسی داخلی</string>
+    <string name="audio_source_custom">فایل MP3 دلخواه</string>
+
+    <!-- Settings Tab -->
+    <string name="settings_location_calc_title">موقعیت و روش محاسبه</string>
+    <string name="location_mode_gps">مختصات GPS ذخیره‌شده (آفلاین)</string>
+    <string name="location_mode_manual">شهر انتخاب‌شده دستی (آفلاین)</string>
+    <string name="settings_method_label">روش محاسبه</string>
+    <string name="method_uae_dubai">امارات / دبی</string>
+    <string name="method_umm_al_qura">ام‌القری (مکه مکرمه)</string>
+    <string name="method_mwl">رابطه جهان اسلام</string>
+
+    <string name="settings_offsets_title">تنظیم دقیقه‌های نماز</string>
+    <string name="settings_offsets_desc">هر نماز را بین ۱۰- تا ۱۰+ دقیقه برای تطابق با مسجد محلی تنظیم کنید.</string>
+
+    <string name="settings_appearance_title">ظاهر و زبان</string>
+    <string name="settings_theme_title">پوسته</string>
+    <string name="theme_system">سیستم</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">تیره</string>
+    <string name="settings_language_title">زبان</string>
+    <string name="language_system_default">پیش‌فرض سیستم</string>
+    <string name="language_selector_title">انتخاب زبان</string>
+    <string name="language_selector_subtitle">به‌طور خودکار از زبان دستگاه پیروی می‌کند یا زبان مستقلی برای برنامه برمی‌گزیند.</string>
+
+    <string name="settings_permissions_title">مجوزها و پایداری</string>
+    <string name="settings_open_onboarding">باز کردن راهنمای راه‌اندازی</string>
+
+    <!-- Location Picker -->
+    <string name="location_picker_title">انتخاب موقعیت</string>
+    <string name="location_use_gps_now">تشخیص با GPS</string>
+    <string name="location_tab_cities">شهرهای آفلاین</string>
+    <string name="location_tab_coordinates">مختصات</string>
+    <string name="location_search_hint">جستجوی شهر (مثلاً شارجه، دبی…)</string>
+    <string name="location_custom_label">نام مکان (اختیاری)</string>
+    <string name="location_latitude">عرض جغرافیایی (-90 تا 90)</string>
+    <string name="location_longitude">طول جغرافیایی (-180 تا 180)</string>
+    <string name="location_invalid_coords">مقادیر معتبر عرض و طول جغرافیایی وارد کنید.</string>
+
+    <!-- Onboarding & Permissions -->
+    <string name="onboarding_title">به اذان النیل خوش آمدید</string>
+    <string name="onboarding_subtitle">این مراحل آفلاین را کامل کنید تا هر اذان حتی با صفحه خاموش سر وقت پخش شود.</string>
+    <string name="onboarding_continue">ادامه به اوقات شرعی</string>
+
+    <string name="perm_notifications_title">اعلان‌ها</string>
+    <string name="perm_notifications_desc">در اندروید ۱۳ و بالاتر برای نمایش اعلان اذان و دکمه توقف اذان ضروری است.</string>
+    <string name="perm_location_title">موقعیت مکانی (اختیاری)</string>
+    <string name="perm_location_desc">به‌صورت محلی برای محاسبه اوقات و قبله استفاده می‌شود. می‌توانید از شارجه (امارات) یا هر شهر دیگری استفاده کنید.</string>
+    <string name="perm_exact_alarm_title">زنگ‌ها و یادآورهای دقیق</string>
+    <string name="perm_exact_alarm_desc">ضروری برای پخش اذان در دقیقه دقیق بدون تأخیر حالت خواب سیستم.</string>
+    <string name="perm_battery_title">باتری بدون محدودیت</string>
+    <string name="perm_battery_desc">از متوقف شدن برنامه در پس‌زمینه توسط اندروید و سامسونگ One UI جلوگیری می‌کند.</string>
+    <string name="samsung_oneui_guide_title">راهنمای سامسونگ One UI (حالت بدون محدودیت)</string>
+    <string name="samsung_oneui_guide_steps">۱. روی «اطلاعات برنامه» پایین بزنید یا به Settings → Apps → Al-Nil Adhan بروید.\n۲. وارد Battery شوید و Unrestricted را انتخاب کنید.\n۳. در Settings → Battery → Background usage limits مطمئن شوید برنامه در لیست Sleeping apps نیست.</string>
+
+    <!-- Actions & Status -->
+    <string name="action_allow">اجازه دادن</string>
+    <string name="action_allow_location">مجوز مکان</string>
+    <string name="action_enable_exact_alarm">فعال‌سازی زنگ دقیق</string>
+    <string name="action_disable_battery_opt">بدون محدودیت</string>
+    <string name="action_app_info">اطلاعات برنامه</string>
+    <string name="action_setup">راه‌اندازی</string>
+    <string name="action_fix">فعال‌سازی</string>
+    <string name="action_cancel">انصراف</string>
+    <string name="action_save">ذخیره</string>
+    <string name="action_close">بستن</string>
+    <string name="action_reset">بازنشانی</string>
+    <string name="action_import_mp3">انتخاب MP3</string>
+    <string name="action_gps">GPS</string>
+    <string name="action_city">شهر</string>
+    <string name="status_granted">فعال</string>
+
+    <!-- Feedback Snackbars -->
+    <string name="msg_gps_updated">موقعیت با GPS به‌روزرسانی و به‌صورت آفلاین ذخیره شد.</string>
+    <string name="msg_gps_failed">خواندن موقعیت GPS ممکن نشد. از شهر ذخیره‌شده استفاده می‌شود.</string>
+    <string name="msg_audio_imported">فایل MP3 دلخواه وارد و به‌صورت آفلاین ذخیره شد.</string>
+    <string name="msg_audio_import_failed">وارد کردن فایل صوتی انتخاب‌شده ممکن نشد.</string>
+    <string name="msg_test_adhan_scheduled">آزمایش اذان برای ۱۰ ثانیه دیگر تنظیم شد. برای بررسی صفحه را قفل کنید.</string>
+</resources>

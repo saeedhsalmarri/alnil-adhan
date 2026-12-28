@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Al-Nil Adhan</string>
+
+    <!-- 4-Tab Navigation (short 1-word German labels) -->
+    <string name="nav_prayers">Gebete</string>
+    <string name="nav_qibla">Qibla</string>
+    <string name="nav_audio">Audio</string>
+    <string name="nav_settings">Optionen</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">Fadschr</string>
+    <string name="prayer_sunrise">Sonnenaufgang</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Ischa</string>
+    <string name="prayer_sunrise_info">Hinweis (kein Adhan)</string>
+    <string name="prayer_toggle_adhan">Adhan umschalten</string>
+
+    <!-- Dates & Formatting -->
+    <string name="hijri_era_suffix">n. H.</string>
+    <string name="offset_badge_format">%1$s Min.</string>
+    <string name="offset_minutes_value">%1$s Min.</string>
+    <string name="offset_decrease_cd">Um 1 Minute verringern</string>
+    <string name="offset_increase_cd">Um 1 Minute erhöhen</string>
+    <string name="location_gps_coords_format">GPS (%1$s, %2$s)</string>
+
+    <!-- Home -->
+    <string name="home_next_prayer">NÄCHSTES GEBET</string>
+    <string name="home_next_prayer_tomorrow">NÄCHSTES GEBET (MORGEN)</string>
+    <string name="home_today_timetable">Gebetszeiten heute</string>
+    <string name="home_permissions_banner">Aktiviere Benachrichtigungen, exakte Wecker und uneingeschränkten Akku für zuverlässigen Adhan.</string>
+    <string name="adhan_playing_now">Adhan wird abgespielt…</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Adhan-Benachrichtigungen</string>
+    <string name="notification_channel_desc">Vollständige Adhan-Wiedergabe zur Gebetszeit</string>
+    <string name="notification_adhan_title">%1$s-Adhan</string>
+    <string name="notification_adhan_body">Es ist Zeit für das %1$s-Gebet</string>
+    <string name="notification_test_adhan_title">Adhan-Test</string>
+    <string name="notification_test_adhan_body">Adhan-Wiedergabe im Hintergrund wird getestet</string>
+    <string name="action_stop_adhan">Adhan stoppen</string>
+
+    <!-- Qibla -->
+    <string name="qibla_title">Qibla-Kompass</string>
+    <string name="qibla_aligned">Auf Qibla ausgerichtet</string>
+    <string name="qibla_turn_right">%1$d° nach rechts drehen</string>
+    <string name="qibla_turn_left">%1$d° nach links drehen</string>
+    <string name="qibla_from_north">von geografisch Nord</string>
+    <string name="qibla_heading_label">Geräteausrichtung</string>
+    <string name="qibla_distance_label">Entfernung nach Mekka</string>
+    <string name="qibla_distance_km">%1$s km</string>
+    <string name="qibla_sensor_unavailable">Kompasssensor nicht verfügbar</string>
+    <string name="qibla_no_sensor_help">Dieses Gerät hat kein Magnetometer. Richte dich %1$d° im Uhrzeigersinn von Nord nach der Qibla aus.</string>
+    <string name="qibla_calibration_tip">Bewege das Smartphone in einer Acht fern von Metall oder Magnethüllen, um den Kompass zu kalibrieren.</string>
+    <string name="qibla_flat_tip">Halte das Gerät waagerecht und fern von magnetischen Störungen für beste Genauigkeit.</string>
+
+    <!-- Audio Tab -->
+    <string name="audio_screen_title">Adhan-Audio</string>
+    <string name="settings_test_section_title">Hintergrund-Adhan testen</string>
+    <string name="settings_test_section_desc">Plant einen exakten Alarm in 10 Sekunden. Tippe auf die Schaltfläche und sperre den Bildschirm zum Testen.</string>
+    <string name="settings_test_adhan_10s">Adhan testen (10 s)</string>
+    <string name="settings_test_countdown">Adhan in %1$d s… (Bildschirm sperren)</string>
+    <string name="settings_preview_standard">Adhan testen</string>
+    <string name="settings_preview_fajr">Fadschr testen</string>
+
+    <string name="settings_audio_title">Aufnahmen &amp; Kanal</string>
+    <string name="settings_audio_channel_label">Lautstärkekanal</string>
+    <string name="audio_channel_alarm">Wecker-Kanal</string>
+    <string name="audio_channel_media">Medien-Kanal</string>
+    <string name="audio_channel_alarm_desc">Umgeht den Lautlos-Modus und nutzt die Weckerlautstärke des Geräts.</string>
+    <string name="audio_channel_media_desc">Beachtet Lautlos- und Vibrationsmodus und nutzt die Medienlautstärke.</string>
+    <string name="audio_standard_title">Dhuhr, Asr, Maghrib &amp; Ischa</string>
+    <string name="audio_fajr_title">Fadschr-Adhan</string>
+    <string name="audio_bundled_afasy">Integriert: Mishary Alafasy (adhan_afasy.mp3)</string>
+    <string name="audio_bundled_fajr_afasy">Integriert: Fadschr Alafasy (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_source_bundled">Integriert (Alafasy)</string>
+    <string name="audio_source_custom">Eigene MP3</string>
+
+    <!-- Settings Tab -->
+    <string name="settings_location_calc_title">Standort &amp; Berechnung</string>
+    <string name="location_mode_gps">Gespeicherte GPS-Koordinaten (offline)</string>
+    <string name="location_mode_manual">Manuelle Stadt (offline)</string>
+    <string name="settings_method_label">Berechnungsmethode</string>
+    <string name="method_uae_dubai">VAE / Dubai</string>
+    <string name="method_umm_al_qura">Umm al-Qura (Mekka)</string>
+    <string name="method_mwl">Islamische Weltliga</string>
+
+    <string name="settings_offsets_title">Minuten-Korrektur</string>
+    <string name="settings_offsets_desc">Passe jedes Gebet um -10 bis +10 Minuten an deine örtliche Moschee an.</string>
+
+    <string name="settings_appearance_title">Design &amp; Sprache</string>
+    <string name="settings_theme_title">Design</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="settings_language_title">Sprache</string>
+    <string name="language_system_default">Systemstandard</string>
+    <string name="language_selector_title">Sprache wählen</string>
+    <string name="language_selector_subtitle">Folgt automatisch der Gerätesprache oder legt eine eigene App-Sprache fest.</string>
+
+    <string name="settings_permissions_title">Berechtigungen &amp; Zuverlässigkeit</string>
+    <string name="settings_open_onboarding">Einrichtungsassistent öffnen</string>
+
+    <!-- Location Picker -->
+    <string name="location_picker_title">Standort wählen</string>
+    <string name="location_use_gps_now">Per GPS ermitteln</string>
+    <string name="location_tab_cities">Offline-Städte</string>
+    <string name="location_tab_coordinates">Koordinaten</string>
+    <string name="location_search_hint">Stadt suchen (z. B. Sharjah, Dubai…)</string>
+    <string name="location_custom_label">Ortsname (optional)</string>
+    <string name="location_latitude">Breitengrad (-90 bis 90)</string>
+    <string name="location_longitude">Längengrad (-180 bis 180)</string>
+    <string name="location_invalid_coords">Bitte gültige Breiten- und Längengrade eingeben.</string>
+
+    <!-- Onboarding & Permissions -->
+    <string name="onboarding_title">Willkommen bei Al-Nil Adhan</string>
+    <string name="onboarding_subtitle">Schließe diese Offline-Schritte ab, damit jeder Adhan pünktlich und auch bei gesperrtem Bildschirm ertönt.</string>
+    <string name="onboarding_continue">Weiter zu den Gebetszeiten</string>
+
+    <string name="perm_notifications_title">Benachrichtigungen</string>
+    <string name="perm_notifications_desc">Ab Android 13 nötig, um das Adhan-Banner mit der Schaltfläche „Adhan stoppen“ anzuzeigen.</string>
+    <string name="perm_location_title">Standort (optional)</string>
+    <string name="perm_location_desc">Wird lokal für Gebetszeiten und Qibla genutzt. Du kannst überspringen und Sharjah (VAE) oder eine Offline-Stadt nutzen.</string>
+    <string name="perm_exact_alarm_title">Exakte Wecker &amp; Erinnerungen</string>
+    <string name="perm_exact_alarm_desc">Erforderlich, damit Android jeden Adhan minutengenau ohne Ruhemodus-Verzögerung auslöst.</string>
+    <string name="perm_battery_title">Akku uneingeschränkt</string>
+    <string name="perm_battery_desc">Verhindert, dass Android und Samsung One UI die App im Hintergrund pausieren.</string>
+    <string name="samsung_oneui_guide_title">Samsung One UI Anleitung (Nicht eingeschränkt)</string>
+    <string name="samsung_oneui_guide_steps">1. Tippe unten auf „App-Info“ oder Einstellungen → Apps → Al-Nil Adhan.\n2. Tippe auf Akku und wähle „Nicht eingeschränkt“.\n3. Prüfe unter Einstellungen → Akku → Grenzen für Hintergrundnutzung, dass Al-Nil Adhan nicht in Standby-Apps steht.</string>
+
+    <!-- Actions & Status -->
+    <string name="action_allow">Erlauben</string>
+    <string name="action_allow_location">Standort erlauben</string>
+    <string name="action_enable_exact_alarm">Wecker erlauben</string>
+    <string name="action_disable_battery_opt">Uneingeschränkt</string>
+    <string name="action_app_info">App-Info</string>
+    <string name="action_setup">Einrichten</string>
+    <string name="action_fix">Aktivieren</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_reset">Zurücksetzen</string>
+    <string name="action_import_mp3">MP3 wählen</string>
+    <string name="action_gps">GPS</string>
+    <string name="action_city">Stadt</string>
+    <string name="status_granted">Aktiv</string>
+
+    <!-- Feedback Snackbars -->
+    <string name="msg_gps_updated">Standort per GPS aktualisiert und offline gespeichert.</string>
+    <string name="msg_gps_failed">GPS-Standort nicht verfügbar. Gespeicherte Stadt wird verwendet.</string>
+    <string name="msg_audio_imported">Eigene MP3 importiert und offline gespeichert.</string>
+    <string name="msg_audio_import_failed">Ausgewählte Audiodatei konnte nicht importiert werden.</string>
+    <string name="msg_test_adhan_scheduled">Adhan-Test in 10 Sekunden geplant. Sperre jetzt den Bildschirm.</string>
+</resources>

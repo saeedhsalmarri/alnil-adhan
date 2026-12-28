@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Al-Nil Азан</string>
+
+    <!-- 4-Tab Navigation (short 1-word Russian labels) -->
+    <string name="nav_prayers">Намазы</string>
+    <string name="nav_qibla">Кибла</string>
+    <string name="nav_audio">Аудио</string>
+    <string name="nav_settings">Опции</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">Фаджр</string>
+    <string name="prayer_sunrise">Восход</string>
+    <string name="prayer_dhuhr">Зухр</string>
+    <string name="prayer_asr">Аср</string>
+    <string name="prayer_maghrib">Магриб</string>
+    <string name="prayer_isha">Иша</string>
+    <string name="prayer_sunrise_info">Справочно (без азана)</string>
+    <string name="prayer_toggle_adhan">Включить или выключить азан</string>
+
+    <!-- Dates & Formatting -->
+    <string name="hijri_era_suffix">г.х.</string>
+    <string name="offset_badge_format">%1$s мин</string>
+    <string name="offset_minutes_value">%1$s мин</string>
+    <string name="offset_decrease_cd">Уменьшить на 1 минуту</string>
+    <string name="offset_increase_cd">Увеличить на 1 минуту</string>
+    <string name="location_gps_coords_format">GPS (%1$s, %2$s)</string>
+
+    <!-- Home -->
+    <string name="home_next_prayer">СЛЕДУЮЩИЙ НАМАЗ</string>
+    <string name="home_next_prayer_tomorrow">СЛЕДУЮЩИЙ НАМАЗ (ЗАВТРА)</string>
+    <string name="home_today_timetable">Расписание на сегодня</string>
+    <string name="home_permissions_banner">Включите уведомления, точные будильники и батарею без ограничений, чтобы азан не пропускался.</string>
+    <string name="adhan_playing_now">Звучит азан…</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Уведомления об азане</string>
+    <string name="notification_channel_desc">Полное воспроизведение азана при наступлении времени намаза</string>
+    <string name="notification_adhan_title">Азан %1$s</string>
+    <string name="notification_adhan_body">Наступило время намаза %1$s</string>
+    <string name="notification_test_adhan_title">Тест азана</string>
+    <string name="notification_test_adhan_body">Проверка фонового воспроизведения азана</string>
+    <string name="action_stop_adhan">Остановить азан</string>
+
+    <!-- Qibla -->
+    <string name="qibla_title">Компас Киблы</string>
+    <string name="qibla_aligned">Направлено на Киблу</string>
+    <string name="qibla_turn_right">Поверните вправо на %1$d°</string>
+    <string name="qibla_turn_left">Поверните влево на %1$d°</string>
+    <string name="qibla_from_north">от истинного севера</string>
+    <string name="qibla_heading_label">Азимут телефона</string>
+    <string name="qibla_distance_label">До Мекки</string>
+    <string name="qibla_distance_km">%1$s км</string>
+    <string name="qibla_sensor_unavailable">Датчик компаса недоступен</string>
+    <string name="qibla_no_sensor_help">На устройстве нет магнитометра. Повернитесь на %1$d° по часовой стрелке от истинного севера.</string>
+    <string name="qibla_calibration_tip">Опишите телефоном восьмёрку вдали от металла и магнитных чехлов для калибровки компаса.</string>
+    <string name="qibla_flat_tip">Держите телефон горизонтально и вдали от магнитных помех для высокой точности.</string>
+
+    <!-- Audio Tab -->
+    <string name="audio_screen_title">Аудио азана</string>
+    <string name="settings_test_section_title">Тест фонового азана</string>
+    <string name="settings_test_section_desc">Ставит точный будильник через 10 секунд. Нажмите и заблокируйте экран, чтобы проверить воспроизведение.</string>
+    <string name="settings_test_adhan_10s">Тест азана (10 с)</string>
+    <string name="settings_test_countdown">Азан через %1$d с… (заблокируйте экран)</string>
+    <string name="settings_preview_standard">Прослушать</string>
+    <string name="settings_preview_fajr">Фаджр</string>
+
+    <string name="settings_audio_title">Записи и канал звука</string>
+    <string name="settings_audio_channel_label">Канал громкости</string>
+    <string name="audio_channel_alarm">Будильник</string>
+    <string name="audio_channel_media">Медиа</string>
+    <string name="audio_channel_alarm_desc">Обходит беззвучный режим и использует громкость будильника.</string>
+    <string name="audio_channel_media_desc">Учитывает беззвучный режим и вибрацию, используя громкость медиа.</string>
+    <string name="audio_standard_title">Зухр, Аср, Магриб и Иша</string>
+    <string name="audio_fajr_title">Азан Фаджр</string>
+    <string name="audio_bundled_afasy">Встроено: Мишари Алафаси (adhan_afasy.mp3)</string>
+    <string name="audio_bundled_fajr_afasy">Встроено: Фаджр Алафаси (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_source_bundled">Встроенный Алафаси</string>
+    <string name="audio_source_custom">Свой MP3</string>
+
+    <!-- Settings Tab -->
+    <string name="settings_location_calc_title">Местоположение и расчёт</string>
+    <string name="location_mode_gps">Сохранённые GPS-координаты (офлайн)</string>
+    <string name="location_mode_manual">Выбранный город (офлайн)</string>
+    <string name="settings_method_label">Метод расчёта</string>
+    <string name="method_uae_dubai">ОАЭ / Дубай</string>
+    <string name="method_umm_al_qura">Умм аль-Кура (Мекка)</string>
+    <string name="method_mwl">Всемирная исламская лига</string>
+
+    <string name="settings_offsets_title">Коррекция времени</string>
+    <string name="settings_offsets_desc">Скорректируйте каждый намаз от -10 до +10 минут по расписанию местной мечети.</string>
+
+    <string name="settings_appearance_title">Оформление и язык</string>
+    <string name="settings_theme_title">Тема</string>
+    <string name="theme_system">Система</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="settings_language_title">Язык</string>
+    <string name="language_system_default">Язык системы</string>
+    <string name="language_selector_title">Выбор языка</string>
+    <string name="language_selector_subtitle">Автоматически использует язык устройства или задаёт отдельный язык для приложения.</string>
+
+    <string name="settings_permissions_title">Разрешения и надёжность</string>
+    <string name="settings_open_onboarding">Открыть мастер настройки</string>
+
+    <!-- Location Picker -->
+    <string name="location_picker_title">Выбрать город</string>
+    <string name="location_use_gps_now">Определить по GPS</string>
+    <string name="location_tab_cities">Города офлайн</string>
+    <string name="location_tab_coordinates">Координаты</string>
+    <string name="location_search_hint">Поиск города (напр. Шарджа, Дубай…)</string>
+    <string name="location_custom_label">Название места (необязательно)</string>
+    <string name="location_latitude">Широта (-90 до 90)</string>
+    <string name="location_longitude">Долгота (-180 до 180)</string>
+    <string name="location_invalid_coords">Введите корректные широту и долготу.</string>
+
+    <!-- Onboarding & Permissions -->
+    <string name="onboarding_title">Добро пожаловать в Al-Nil Азан</string>
+    <string name="onboarding_subtitle">Выполните эти шаги, чтобы азан всегда звучал вовремя офлайн и при выключенном экране.</string>
+    <string name="onboarding_continue">Перейти к расписанию</string>
+
+    <string name="perm_notifications_title">Уведомления</string>
+    <string name="perm_notifications_desc">Нужны в Android 13+ для показа уведомления азана с кнопкой «Остановить азан».</string>
+    <string name="perm_location_title">Геолокация (необязательно)</string>
+    <string name="perm_location_desc">Используется локально для расчёта намазов и Киблы. Можно пропустить и использовать Шарджу (ОАЭ) или другой город.</string>
+    <string name="perm_exact_alarm_title">Точные будильники</string>
+    <string name="perm_exact_alarm_desc">Необходимы, чтобы Android запускал азан точно в срок без задержек в спящем режиме.</string>
+    <string name="perm_battery_title">Батарея без ограничений</string>
+    <string name="perm_battery_desc">Не даёт Android и Samsung One UI переводить Al-Nil Азан в спящий режим.</string>
+    <string name="samsung_oneui_guide_title">Инструкция Samsung One UI (Без ограничений)</string>
+    <string name="samsung_oneui_guide_steps">1. Нажмите «О приложении» ниже или Настройки → Приложения → Al-Nil Азан.\n2. Откройте Батарея и выберите «Без ограничений».\n3. В Настройки → Батарея → Ограничения фонового использования убедитесь, что приложение не в списке спящих.</string>
+
+    <!-- Actions & Status -->
+    <string name="action_allow">Разрешить</string>
+    <string name="action_allow_location">Разрешить GPS</string>
+    <string name="action_enable_exact_alarm">Включить будильники</string>
+    <string name="action_disable_battery_opt">Без ограничений</string>
+    <string name="action_app_info">О приложении</string>
+    <string name="action_setup">Настроить</string>
+    <string name="action_fix">Включить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_reset">Сбросить</string>
+    <string name="action_import_mp3">Выбрать MP3</string>
+    <string name="action_gps">GPS</string>
+    <string name="action_city">Город</string>
+    <string name="status_granted">Включено</string>
+
+    <!-- Feedback Snackbars -->
+    <string name="msg_gps_updated">Координаты GPS обновлены и сохранены офлайн.</string>
+    <string name="msg_gps_failed">Не удалось получить GPS. Используется сохранённый город.</string>
+    <string name="msg_audio_imported">Свой MP3 импортирован и сохранён офлайн.</string>
+    <string name="msg_audio_import_failed">Не удалось импортировать выбранный аудиофайл.</string>
+    <string name="msg_test_adhan_scheduled">Тестовый азан запланирован через 10 секунд. Заблокируйте экран для проверки.</string>
+</resources>

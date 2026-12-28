@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Al-Nil Adhan</string>
+
+    <!-- 4-Tab Navigation (short 1-word labels for narrow phones) -->
+    <string name="nav_prayers">Prayers</string>
+    <string name="nav_qibla">Qibla</string>
+    <string name="nav_audio">Audio</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="prayer_sunrise_info">Informational (no Adhan)</string>
+    <string name="prayer_toggle_adhan">Toggle Adhan alert</string>
+
+    <!-- Dates & Formatting -->
+    <string name="hijri_era_suffix">AH</string>
+    <string name="offset_badge_format">%1$sm</string>
+    <string name="offset_minutes_value">%1$s min</string>
+    <string name="offset_decrease_cd">Decrease offset by 1 minute</string>
+    <string name="offset_increase_cd">Increase offset by 1 minute</string>
+    <string name="location_gps_coords_format">GPS (%1$s, %2$s)</string>
+
+    <!-- Home -->
+    <string name="home_next_prayer">NEXT PRAYER</string>
+    <string name="home_next_prayer_tomorrow">NEXT PRAYER (TOMORROW)</string>
+    <string name="home_today_timetable">Today\'s Timetable</string>
+    <string name="home_permissions_banner">Enable notifications, exact alarms, and unrestricted battery so Adhan never misses.</string>
+    <string name="adhan_playing_now">Adhan is playing…</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Adhan Alerts</string>
+    <string name="notification_channel_desc">Full Adhan playback when prayer time begins</string>
+    <string name="notification_adhan_title">%1$s Adhan</string>
+    <string name="notification_adhan_body">It is time for %1$s prayer</string>
+    <string name="notification_test_adhan_title">Test Adhan</string>
+    <string name="notification_test_adhan_body">Testing background Adhan playback</string>
+    <string name="action_stop_adhan">Stop Adhan</string>
+
+    <!-- Qibla -->
+    <string name="qibla_title">Qibla Compass</string>
+    <string name="qibla_aligned">Aligned with Qibla</string>
+    <string name="qibla_turn_right">Turn right %1$d°</string>
+    <string name="qibla_turn_left">Turn left %1$d°</string>
+    <string name="qibla_from_north">from True North</string>
+    <string name="qibla_heading_label">Device Heading</string>
+    <string name="qibla_distance_label">Distance to Makkah</string>
+    <string name="qibla_distance_km">%1$s km</string>
+    <string name="qibla_sensor_unavailable">Compass sensor unavailable</string>
+    <string name="qibla_no_sensor_help">This device lacks a magnetometer. Face %1$d° clockwise from True North to face the Qibla.</string>
+    <string name="qibla_calibration_tip">Move your phone in a figure-8 motion away from metal or magnetic cases to calibrate the compass.</string>
+    <string name="qibla_flat_tip">Hold your phone flat and away from magnetic interference for best accuracy.</string>
+
+    <!-- Audio Tab -->
+    <string name="audio_screen_title">Adhan Audio</string>
+    <string name="settings_test_section_title">Test Background Adhan</string>
+    <string name="settings_test_section_desc">Schedules a real exact alarm 10 seconds from now. Tap the button and lock your phone screen to verify screen-off playback.</string>
+    <string name="settings_test_adhan_10s">Test Adhan (10s)</string>
+    <string name="settings_test_countdown">Playing Adhan in %1$ds… (lock screen now)</string>
+    <string name="settings_preview_standard">Preview Adhan</string>
+    <string name="settings_preview_fajr">Preview Fajr</string>
+
+    <string name="settings_audio_title">Recordings &amp; Channel</string>
+    <string name="settings_audio_channel_label">Volume Channel</string>
+    <string name="audio_channel_alarm">Alarm Channel</string>
+    <string name="audio_channel_media">Media Channel</string>
+    <string name="audio_channel_alarm_desc">Bypasses Silent mode and plays using your phone\'s Alarm volume.</string>
+    <string name="audio_channel_media_desc">Respects Silent and Vibrate mode and plays using your phone\'s Media volume.</string>
+    <string name="audio_standard_title">Dhuhr, Asr, Maghrib &amp; Isha</string>
+    <string name="audio_fajr_title">Fajr Adhan</string>
+    <string name="audio_bundled_afasy">Bundled: Mishary Alafasy (adhan_afasy.mp3)</string>
+    <string name="audio_bundled_fajr_afasy">Bundled: Fajr Alafasy (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_source_bundled">Bundled Alafasy</string>
+    <string name="audio_source_custom">Custom MP3</string>
+
+    <!-- Settings Tab -->
+    <string name="settings_location_calc_title">Location &amp; Calculation</string>
+    <string name="location_mode_gps">Using cached GPS coordinates (offline)</string>
+    <string name="location_mode_manual">Manual city fallback (offline)</string>
+    <string name="settings_method_label">Calculation Method</string>
+    <string name="method_uae_dubai">UAE / Dubai</string>
+    <string name="method_umm_al_qura">Umm al-Qura (Makkah)</string>
+    <string name="method_mwl">Muslim World League</string>
+
+    <string name="settings_offsets_title">Prayer Time Offsets</string>
+    <string name="settings_offsets_desc">Fine-tune each prayer by -10 to +10 minutes to match your local mosque.</string>
+
+    <string name="settings_appearance_title">Appearance &amp; Language</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_language_title">Language</string>
+    <string name="language_system_default">System Default</string>
+    <string name="language_selector_title">Choose Language</string>
+    <string name="language_selector_subtitle">Follows your device language automatically or overrides it for this app.</string>
+
+    <string name="settings_permissions_title">Permissions &amp; Reliability</string>
+    <string name="settings_open_onboarding">Open Setup &amp; Permissions Guide</string>
+
+    <!-- Location Picker -->
+    <string name="location_picker_title">Select Location</string>
+    <string name="location_use_gps_now">Detect via GPS</string>
+    <string name="location_tab_cities">Offline Cities</string>
+    <string name="location_tab_coordinates">Coordinates</string>
+    <string name="location_search_hint">Search city (e.g. Sharjah, Dubai…)</string>
+    <string name="location_custom_label">Location Name (optional)</string>
+    <string name="location_latitude">Latitude (-90 to 90)</string>
+    <string name="location_longitude">Longitude (-180 to 180)</string>
+    <string name="location_invalid_coords">Enter valid latitude and longitude values.</string>
+
+    <!-- Onboarding & Permissions -->
+    <string name="onboarding_title">Welcome to Al-Nil Adhan</string>
+    <string name="onboarding_subtitle">Complete these offline reliability steps so every Adhan plays on time even when your screen is off.</string>
+    <string name="onboarding_continue">Continue to Prayer Times</string>
+
+    <string name="perm_notifications_title">Notifications</string>
+    <string name="perm_notifications_desc">Required on Android 13+ to show the active Adhan banner with the Stop Adhan button.</string>
+    <string name="perm_location_title">Location (Optional)</string>
+    <string name="perm_location_desc">Used locally on-device to calculate prayer times and Qibla. You can skip and use the default city (Sharjah, UAE) or pick any city offline.</string>
+    <string name="perm_exact_alarm_title">Alarms &amp; Reminders (Exact Alarms)</string>
+    <string name="perm_exact_alarm_desc">Required so Android triggers each Adhan at the exact minute instead of delaying it in Doze mode.</string>
+    <string name="perm_battery_title">Unrestricted Battery</string>
+    <string name="perm_battery_desc">Prevents Android and Samsung One UI from putting Al-Nil Adhan to sleep in the background.</string>
+    <string name="samsung_oneui_guide_title">Samsung One UI Guide (Unrestricted Mode)</string>
+    <string name="samsung_oneui_guide_steps">1. Tap "App Info" below or open Settings → Apps → Al-Nil Adhan.\n2. Tap Battery and select Unrestricted.\n3. In Settings → Battery → Background usage limits, make sure Al-Nil Adhan is NOT in Sleeping or Deep sleeping apps.</string>
+
+    <!-- Actions & Status -->
+    <string name="action_allow">Allow</string>
+    <string name="action_allow_location">Allow Location</string>
+    <string name="action_enable_exact_alarm">Enable Exact Alarms</string>
+    <string name="action_disable_battery_opt">Set Unrestricted</string>
+    <string name="action_app_info">App Info</string>
+    <string name="action_setup">Setup</string>
+    <string name="action_fix">Enable</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_close">Close</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_import_mp3">Import MP3</string>
+    <string name="action_gps">GPS</string>
+    <string name="action_city">City</string>
+    <string name="status_granted">Enabled</string>
+
+    <!-- Feedback Snackbars -->
+    <string name="msg_gps_updated">Location updated from GPS and cached offline.</string>
+    <string name="msg_gps_failed">Could not read GPS location. Using saved city instead.</string>
+    <string name="msg_audio_imported">Custom MP3 imported and saved offline.</string>
+    <string name="msg_audio_import_failed">Could not import the selected audio file.</string>
+    <string name="msg_test_adhan_scheduled">Test Adhan scheduled in 10 seconds. Lock your screen to test.</string>
+</resources>

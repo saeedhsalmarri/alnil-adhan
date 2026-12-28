@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Al-Nil Adzan</string>
+
+    <!-- 4-Tab Navigation -->
+    <string name="nav_prayers">Jadwal</string>
+    <string name="nav_qibla">Kiblat</string>
+    <string name="nav_audio">Audio</string>
+    <string name="nav_settings">Setelan</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">Subuh</string>
+    <string name="prayer_sunrise">Syuruq</string>
+    <string name="prayer_dhuhr">Dzuhur</string>
+    <string name="prayer_asr">Ashar</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isya</string>
+    <string name="prayer_sunrise_info">Informasi (tanpa adzan)</string>
+    <string name="prayer_toggle_adhan">Aktifkan atau matikan adzan</string>
+
+    <!-- Dates & Formatting -->
+    <string name="hijri_era_suffix">H</string>
+    <string name="offset_badge_format">%1$s mnt</string>
+    <string name="offset_minutes_value">%1$s mnt</string>
+    <string name="offset_decrease_cd">Kurangi 1 menit</string>
+    <string name="offset_increase_cd">Tambah 1 menit</string>
+    <string name="location_gps_coords_format">GPS (%1$s, %2$s)</string>
+
+    <!-- Home -->
+    <string name="home_next_prayer">SHALAT BERIKUTNYA</string>
+    <string name="home_next_prayer_tomorrow">SHALAT BERIKUTNYA (BESOK)</string>
+    <string name="home_today_timetable">Jadwal Shalat Hari Ini</string>
+    <string name="home_permissions_banner">Aktifkan notifikasi, alarm akurat, dan baterai tanpa batas agar adzan tidak pernah terlewat.</string>
+    <string name="adhan_playing_now">Adzan sedang berkumandang…</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Peringatan Adzan</string>
+    <string name="notification_channel_desc">Memutar adzan penuh saat waktu shalat tiba</string>
+    <string name="notification_adhan_title">Adzan %1$s</string>
+    <string name="notification_adhan_body">Telah masuk waktu shalat %1$s</string>
+    <string name="notification_test_adhan_title">Uji Adzan</string>
+    <string name="notification_test_adhan_body">Menguji pemutaran adzan di latar belakang</string>
+    <string name="action_stop_adhan">Hentikan Adzan</string>
+
+    <!-- Qibla -->
+    <string name="qibla_title">Kompas Kiblat</string>
+    <string name="qibla_aligned">Sejajar dengan arah Kiblat</string>
+    <string name="qibla_turn_right">Putar ke kanan %1$d°</string>
+    <string name="qibla_turn_left">Putar ke kiri %1$d°</string>
+    <string name="qibla_from_north">dari Utara sejati</string>
+    <string name="qibla_heading_label">Arah Ponsel</string>
+    <string name="qibla_distance_label">Jarak ke Makkah</string>
+    <string name="qibla_distance_km">%1$s km</string>
+    <string name="qibla_sensor_unavailable">Sensor kompas tidak tersedia</string>
+    <string name="qibla_no_sensor_help">Perangkat ini tidak memiliki magnetometer. Arahkan %1$d° searah jarum jam dari Utara sejati menuju Kiblat.</string>
+    <string name="qibla_calibration_tip">Gerakkan ponsel membentuk angka 8 jauh dari logam atau casing magnetik untuk kalibrasi kompas.</string>
+    <string name="qibla_flat_tip">Pegang ponsel secara mendatar dan jauh dari gangguan magnet untuk akurasi terbaik.</string>
+
+    <!-- Audio Tab -->
+    <string name="audio_screen_title">Audio Adzan</string>
+    <string name="settings_test_section_title">Uji Adzan Latar Belakang</string>
+    <string name="settings_test_section_desc">Menjadwalkan alarm akurat 10 detik dari sekarang. Ketuk tombol lalu kunci layar ponsel untuk menguji pemutaran.</string>
+    <string name="settings_test_adhan_10s">Uji Adzan (10 dtk)</string>
+    <string name="settings_test_countdown">Adzan berbunyi dalam %1$d dtk… (kunci layar)</string>
+    <string name="settings_preview_standard">Putar Adzan</string>
+    <string name="settings_preview_fajr">Putar Subuh</string>
+
+    <string name="settings_audio_title">Rekaman &amp; Saluran</string>
+    <string name="settings_audio_channel_label">Saluran Volume</string>
+    <string name="audio_channel_alarm">Saluran Alarm</string>
+    <string name="audio_channel_media">Saluran Media</string>
+    <string name="audio_channel_alarm_desc">Melewati mode senyap dan menggunakan volume Alarm ponsel.</string>
+    <string name="audio_channel_media_desc">Mengikuti mode senyap dan getar menggunakan volume Media.</string>
+    <string name="audio_standard_title">Dzuhur, Ashar, Maghrib &amp; Isya</string>
+    <string name="audio_fajr_title">Adzan Subuh</string>
+    <string name="audio_bundled_afasy">Bawaan: Mishary Alafasy (adhan_afasy.mp3)</string>
+    <string name="audio_bundled_fajr_afasy">Bawaan: Subuh Alafasy (adhan_fajr_afasy.mp3)</string>
+    <string name="audio_source_bundled">Bawaan Alafasy</string>
+    <string name="audio_source_custom">MP3 Kustom</string>
+
+    <!-- Settings Tab -->
+    <string name="settings_location_calc_title">Lokasi &amp; Perhitungan</string>
+    <string name="location_mode_gps">Koordinat GPS tersimpan (luring)</string>
+    <string name="location_mode_manual">Kota manual (luring)</string>
+    <string name="settings_method_label">Metode Perhitungan</string>
+    <string name="method_uae_dubai">UEA / Dubai</string>
+    <string name="method_umm_al_qura">Ummul Qura (Makkah)</string>
+    <string name="method_mwl">Liga Muslim Dunia</string>
+
+    <string name="settings_offsets_title">Penyesuaian Menit</string>
+    <string name="settings_offsets_desc">Sesuaikan tiap waktu shalat dari -10 hingga +10 menit agar cocok dengan masjid setempat.</string>
+
+    <string name="settings_appearance_title">Tampilan &amp; Bahasa</string>
+    <string name="settings_theme_title">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="settings_language_title">Bahasa</string>
+    <string name="language_system_default">Bawaan Sistem</string>
+    <string name="language_selector_title">Pilih Bahasa</string>
+    <string name="language_selector_subtitle">Mengikuti bahasa perangkat secara otomatis atau memilih bahasa khusus aplikasi.</string>
+
+    <string name="settings_permissions_title">Izin &amp; Keandalan</string>
+    <string name="settings_open_onboarding">Buka Panduan Pengaturan &amp; Izin</string>
+
+    <!-- Location Picker -->
+    <string name="location_picker_title">Pilih Lokasi</string>
+    <string name="location_use_gps_now">Deteksi via GPS</string>
+    <string name="location_tab_cities">Kota Luring</string>
+    <string name="location_tab_coordinates">Koordinat</string>
+    <string name="location_search_hint">Cari kota (mis. Sharjah, Dubai…)</string>
+    <string name="location_custom_label">Nama Lokasi (opsional)</string>
+    <string name="location_latitude">Lintang (-90 hingga 90)</string>
+    <string name="location_longitude">Bujur (-180 hingga 180)</string>
+    <string name="location_invalid_coords">Masukkan nilai lintang dan bujur yang valid.</string>
+
+    <!-- Onboarding & Permissions -->
+    <string name="onboarding_title">Selamat Datang di Al-Nil Adzan</string>
+    <string name="onboarding_subtitle">Selesaikan langkah luring ini agar adzan selalu berbunyi tepat waktu meski layar mati.</string>
+    <string name="onboarding_continue">Lanjut ke Jadwal Shalat</string>
+
+    <string name="perm_notifications_title">Notifikasi</string>
+    <string name="perm_notifications_desc">Diperlukan di Android 13+ untuk menampilkan notifikasi adzan beserta tombol Hentikan Adzan.</string>
+    <string name="perm_location_title">Lokasi (Opsional)</string>
+    <string name="perm_location_desc">Digunakan secara lokal untuk jadwal shalat dan Kiblat. Anda dapat melewati dan memakai Sharjah (UEA) atau memilih kota lain.</string>
+    <string name="perm_exact_alarm_title">Alarm &amp; Pengingat Akurat</string>
+    <string name="perm_exact_alarm_desc">Diperlukan agar Android membunyikan adzan pada menit yang tepat tanpa tertunda mode tidur.</string>
+    <string name="perm_battery_title">Baterai Tanpa Batas</string>
+    <string name="perm_battery_desc">Mencegah Android dan Samsung One UI menidurkan Al-Nil Adzan di latar belakang.</string>
+    <string name="samsung_oneui_guide_title">Panduan Samsung One UI (Tanpa Batas)</string>
+    <string name="samsung_oneui_guide_steps">1. Ketuk «Info Aplikasi» di bawah atau Pengaturan → Aplikasi → Al-Nil Adzan.\n2. Ketuk Baterai lalu pilih Tanpa batas (Unrestricted).\n3. Di Pengaturan → Baterai → Batas penggunaan latar belakang, pastikan aplikasi tidak ada di daftar tidur.</string>
+
+    <!-- Actions & Status -->
+    <string name="action_allow">Izinkan</string>
+    <string name="action_allow_location">Izinkan Lokasi</string>
+    <string name="action_enable_exact_alarm">Aktifkan Alarm</string>
+    <string name="action_disable_battery_opt">Tanpa Batas</string>
+    <string name="action_app_info">Info Aplikasi</string>
+    <string name="action_setup">Atur</string>
+    <string name="action_fix">Aktifkan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_import_mp3">Impor MP3</string>
+    <string name="action_gps">GPS</string>
+    <string name="action_city">Kota</string>
+    <string name="status_granted">Aktif</string>
+
+    <!-- Feedback Snackbars -->
+    <string name="msg_gps_updated">Lokasi diperbarui dari GPS dan disimpan secara luring.</string>
+    <string name="msg_gps_failed">Gagal membaca lokasi GPS. Menggunakan kota tersimpan.</string>
+    <string name="msg_audio_imported">File MP3 kustom berhasil diimpor dan disimpan luring.</string>
+    <string name="msg_audio_import_failed">Tidak dapat mengimpor file audio yang dipilih.</string>
+    <string name="msg_test_adhan_scheduled">Uji adzan dijadwalkan dalam 10 detik. Kunci layar untuk menguji.</string>
+</resources>
