@@ -51,10 +51,14 @@ import androidx.compose.ui.unit.dp
 import com.alnil.adhan.R
 import com.alnil.adhan.data.UserPreferences
 import com.alnil.adhan.model.AppLanguage
+import com.alnil.adhan.model.AudioChannelMode
 import com.alnil.adhan.model.CalculationMethodOption
+import com.alnil.adhan.model.FridayIqamahMode
+import com.alnil.adhan.model.IqamahSoundMode
 import com.alnil.adhan.model.PrayerType
 import com.alnil.adhan.model.ThemeMode
 import com.alnil.adhan.ui.AdhanUiState
+import com.alnil.adhan.ui.components.IqamahSettingsCard
 import com.alnil.adhan.ui.components.prayerNameRes
 import com.alnil.adhan.ui.theme.SuccessGreen
 import com.alnil.adhan.ui.theme.WarningAmber
@@ -77,6 +81,19 @@ fun SettingsScreen(
     onRequestBatteryUnrestricted: () -> Unit,
     onOpenAppInfo: () -> Unit,
     onReopenOnboarding: () -> Unit,
+    onIqamahEnabledChange: (Boolean) -> Unit,
+    onShowIqamahCountdownChange: (Boolean) -> Unit,
+    onIqamahPrayerEnabledChange: (PrayerType, Boolean) -> Unit,
+    onAdjustIqamahDelay: (PrayerType, Int) -> Unit,
+    onResetIqamahDelays: () -> Unit,
+    onIqamahFridayModeChange: (FridayIqamahMode) -> Unit,
+    onAdjustIqamahFridayDelay: (Int) -> Unit,
+    onIqamahSoundModeChange: (IqamahSoundMode) -> Unit,
+    onPickIqamahMp3: () -> Unit,
+    onClearIqamahMp3: () -> Unit,
+    onAudioChannelChange: (AudioChannelMode) -> Unit,
+    onTestIqamahAlert: () -> Unit,
+    onStopPlayback: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val prefs = uiState.preferences
@@ -269,7 +286,27 @@ fun SettingsScreen(
             }
         }
 
-        // 3. Per-Prayer Minute Offsets (-10 to +10)
+        // 3. Iqamah (إقامة الصلاة) Alerts & Countdown
+        item {
+            IqamahSettingsCard(
+                uiState = uiState,
+                onIqamahEnabledChange = onIqamahEnabledChange,
+                onShowIqamahCountdownChange = onShowIqamahCountdownChange,
+                onIqamahPrayerEnabledChange = onIqamahPrayerEnabledChange,
+                onAdjustIqamahDelay = onAdjustIqamahDelay,
+                onResetIqamahDelays = onResetIqamahDelays,
+                onIqamahFridayModeChange = onIqamahFridayModeChange,
+                onAdjustIqamahFridayDelay = onAdjustIqamahFridayDelay,
+                onIqamahSoundModeChange = onIqamahSoundModeChange,
+                onPickIqamahMp3 = onPickIqamahMp3,
+                onClearIqamahMp3 = onClearIqamahMp3,
+                onAudioChannelChange = onAudioChannelChange,
+                onTestIqamahAlert = onTestIqamahAlert,
+                onStopPlayback = onStopPlayback
+            )
+        }
+
+        // 4. Per-Prayer Minute Offsets (-10 to +10)
         item {
             val hasAnyOffset = PrayerType.alarmPrayers.any { prefs.offsetFor(it) != 0 }
             SettingsCard(

@@ -175,4 +175,43 @@
     <string name="widget_toast_mode_full">اذان موڈ: مکمل اذان</string>
     <string name="widget_toast_mode_takbir">اذان موڈ: صرف تکبیر 2 مرتبہ</string>
     <string name="widget_toggle_mode_cd">مکمل اذان یا تکبیر 2× موڈ تبدیل کریں</string>
+
+    <!-- Iqamah -->
+    <string name="home_iqamah_remaining">اقامت میں باقی وقت</string>
+    <string name="home_iqamah_next_adhan_prefix">اگلی اذان: %1$s ·</string>
+    <string name="widget_iqamah_prayer_format">اقامت · %1$s</string>
+    <string name="iqamah_notification_channel_name">اقامت کے تنبیہات</string>
+    <string name="iqamah_notification_channel_desc">اذان کے بعد اقامت کا وقت شروع ہونے پر اطلاع</string>
+    <string name="notification_iqamah_title">%1$s کی اقامت</string>
+    <string name="notification_iqamah_body">نمازِ %1$s کی اقامت کا وقت ہو گیا ہے</string>
+    <string name="notification_test_iqamah_title">اقامت تنبیہ کا تجربہ</string>
+    <string name="notification_test_iqamah_body">آپ کے منتخب کردہ اقامت موڈ کا پیش نظارہ</string>
+    <string name="iqamah_playing_now">اقامت کا تنبیہ جاری ہے…</string>
+    <string name="action_dismiss_iqamah">بند کریں</string>
+
+    <string name="iqamah_section_title">اقامتِ نماز کا تنبیہ</string>
+    <string name="iqamah_master_toggle_title">اقامت کا تنبیہ فعال کریں</string>
+    <string name="iqamah_master_toggle_desc">ہر اذان کے بعد قابلِ ترمیم وقفے کے ساتھ آف لائن اقامت تنبیہ مقرر کریں۔</string>
+    <string name="iqamah_show_countdown_title">ہوم اسکرین اور ویجیٹس میں اقامت کاؤنٹر دکھائیں</string>
+    <string name="iqamah_show_countdown_desc">اذان اور اقامت کے درمیان مرکزی اسکرین اور تینوں ویجیٹس میں اقامت کا وقت دکھاتا ہے۔</string>
+    <string name="iqamah_delays_section_title">ہر نماز کا اقامت وقفہ</string>
+    <string name="iqamah_delays_section_desc">ہر نماز کو فعال یا بند کریں اور اذان کے بعد منٹ مقرر کریں (0 تا 60 منٹ)۔</string>
+    <string name="iqamah_after_adhan_label">اذان کے بعد</string>
+    <string name="iqamah_friday_title">جمعہ (ظہر کا وقت)</string>
+    <string name="iqamah_friday_skip_title">جمعہ کے دن ظہر کی اقامت چھوڑیں</string>
+    <string name="iqamah_friday_skip_desc">نمازِ جمعہ کے دوران ظہر کی اقامت کا تنبیہ یا کاؤنٹر نہ چلائیں۔</string>
+    <string name="iqamah_friday_custom_title">جمعہ کے لیے مخصوص وقفہ استعمال کریں</string>
+    <string name="iqamah_friday_custom_desc">جمعہ کے دن ظہر کی اذان کے بعد الگ اقامت وقفہ لاگو کریں۔</string>
+    <string name="iqamah_friday_delay_label">جمعہ کا وقفہ</string>
+    <string name="iqamah_sound_section_title">اقامت کی آواز اور تنبیہ موڈ</string>
+    <string name="iqamah_sound_chime_title">بلٹ اِن نرم گھنٹی</string>
+    <string name="iqamah_sound_chime_desc">نرم آف لائن نغمہ بجاتی ہے (فوری طور پر کام کرتا ہے)۔</string>
+    <string name="iqamah_sound_takbir_title">مختصر تکبیر کلپ</string>
+    <string name="iqamah_sound_takbir_desc">میشاری العفاسی کا شامل کردہ ابتدائی تکبیر کلپ چلاتی ہے۔</string>
+    <string name="iqamah_sound_custom_title">اپنی درآمد شدہ MP3</string>
+    <string name="iqamah_sound_custom_desc">اپنی اقامت آڈیو فائل درآمد کریں اور آف لائن محفوظ رکھیں۔</string>
+    <string name="iqamah_import_mp3_button">اقامت MP3 درآمد کریں</string>
+    <string name="iqamah_sound_vibrate_title">صرف وائبریشن / خاموش اطلاع</string>
+    <string name="iqamah_sound_vibrate_desc">آواز کے بغیر وائبریشن کے ساتھ اہم اقامت اطلاع بھیجتی ہے۔</string>
+    <string name="iqamah_test_alert_button">اقامت تنبیہ کا تجربہ کریں</string>
 </resources>

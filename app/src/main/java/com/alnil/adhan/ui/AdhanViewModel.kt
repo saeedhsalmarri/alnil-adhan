@@ -340,7 +340,109 @@ class AdhanViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun stopAdhan() {
-        AdhanPlaybackService.stopAdhan(appContext)
+        if (AdhanPlaybackService.playbackState.value.isIqamah) {
+            AdhanPlaybackService.stopIqamah(appContext)
+        } else {
+            AdhanPlaybackService.stopAdhan(appContext)
+        }
+    }
+
+    // --- Iqamah actions ---
+
+    fun setIqamahEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            repository.setIqamahEnabled(enabled)
+            rescheduleAlarms()
+        }
+    }
+
+    fun setShowIqamahCountdown(show: Boolean) {
+        viewModelScope.launch {
+            repository.setShowIqamahCountdown(show)
+            AlNilWidgetUpdater.refreshAllWidgets(appContext)
+        }
+    }
+
+    fun setIqamahPrayerEnabled(prayer: PrayerType, enabled: Boolean) {
+        viewModelScope.launch {
+            repository.setIqamahPrayerEnabled(prayer, enabled)
+            rescheduleAlarms()
+        }
+    }
+
+    fun adjustIqamahDelay(prayer: PrayerType, deltaMinutes: Int) {
+        viewModelScope.launch {
+            val current = repository.current().iqamahDelayMinutesFor(prayer)
+            val updated = (current + deltaMinutes).coerceIn(
+                UserPreferences.MIN_IQAMAH_DELAY_MINUTES,
+                UserPreferences.MAX_IQAMAH_DELAY_MINUTES
+            )
+            repository.setIqamahDelay(prayer, updated)
+            rescheduleAlarms()
+        }
+    }
+
+    fun resetIqamahDelays() {
+        viewModelScope.launch {
+            repository.setIqamahDelay(PrayerType.FAJR, UserPreferences.DEFAULT_IQAMAH_FAJR_MINUTES)
+            repository.setIqamahDelay(PrayerType.DHUHR, UserPreferences.DEFAULT_IQAMAH_DHUHR_MINUTES)
+            repository.setIqamahDelay(PrayerType.ASR, UserPreferences.DEFAULT_IQAMAH_ASR_MINUTES)
+            repository.setIqamahDelay(PrayerType.MAGHRIB, UserPreferences.DEFAULT_IQAMAH_MAGHRIB_MINUTES)
+            repository.setIqamahDelay(PrayerType.ISHA, UserPreferences.DEFAULT_IQAMAH_ISHA_MINUTES)
+            repository.setIqamahFridayDelay(UserPreferences.DEFAULT_IQAMAH_FRIDAY_MINUTES)
+            rescheduleAlarms()
+        }
+    }
+
+    fun setIqamahFridayMode(mode: com.alnil.adhan.model.FridayIqamahMode) {
+        viewModelScope.launch {
+            repository.setIqamahFridayMode(mode)
+            rescheduleAlarms()
+        }
+    }
+
+    fun adjustIqamahFridayDelay(deltaMinutes: Int) {
+        viewModelScope.launch {
+            val current = repository.current().iqamahFridayDelay
+            val updated = (current + deltaMinutes).coerceIn(
+                UserPreferences.MIN_IQAMAH_DELAY_MINUTES,
+                UserPreferences.MAX_IQAMAH_DELAY_MINUTES
+            )
+            repository.setIqamahFridayDelay(updated)
+            rescheduleAlarms()
+        }
+    }
+
+    fun setIqamahSoundMode(mode: com.alnil.adhan.model.IqamahSoundMode) {
+        viewModelScope.launch {
+            repository.setIqamahSoundMode(mode)
+        }
+    }
+
+    fun importCustomIqamahAudio(uri: Uri) {
+        viewModelScope.launch {
+            val result = CustomAudioStorage.importIqamahAudio(appContext, uri)
+            result.onSuccess { imported ->
+                repository.setCustomIqamahAudio(imported.absolutePath, imported.displayName)
+                _messages.tryEmit(UiMessageType.CUSTOM_AUDIO_IMPORTED)
+            }.onFailure {
+                _messages.tryEmit(UiMessageType.CUSTOM_AUDIO_FAILED)
+            }
+        }
+    }
+
+    fun clearCustomIqamahAudio() {
+        viewModelScope.launch {
+            CustomAudioStorage.clearIqamahAudio(appContext)
+            repository.setCustomIqamahAudio(null, null)
+            if (repository.current().iqamahSoundMode == com.alnil.adhan.model.IqamahSoundMode.CUSTOM_MP3) {
+                repository.setIqamahSoundMode(com.alnil.adhan.model.IqamahSoundMode.SOFT_CHIME)
+            }
+        }
+    }
+
+    fun testIqamahAlert() {
+        AdhanPlaybackService.startIqamah(appContext, PrayerType.DHUHR, isTest = true)
     }
 
     private suspend fun rescheduleAlarms() {

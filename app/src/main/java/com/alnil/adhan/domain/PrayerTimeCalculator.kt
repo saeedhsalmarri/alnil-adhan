@@ -1,6 +1,7 @@
 package com.alnil.adhan.domain
 
 import com.alnil.adhan.data.UserPreferences
+import com.alnil.adhan.model.ActiveIqamahWindow
 import com.alnil.adhan.model.CalculationMethodOption
 import com.alnil.adhan.model.CityCatalog
 import com.alnil.adhan.model.DailyPrayerSchedule
@@ -16,6 +17,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.chrono.HijrahDate
 import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 import java.util.Locale
 
 /**
@@ -36,37 +38,37 @@ object PrayerTimeCalculator {
         return listOf(
             PrayerTimeEntry(
                 type = PrayerType.FAJR,
-                time = prayerTimes.fajr.toInstant(),
+                time = prayerTimes.fajr.toInstant().truncatedTo(ChronoUnit.SECONDS),
                 offsetMinutes = preferences.fajrOffset,
                 isEnabled = preferences.fajrEnabled
             ),
             PrayerTimeEntry(
                 type = PrayerType.SUNRISE,
-                time = prayerTimes.sunrise.toInstant(),
+                time = prayerTimes.sunrise.toInstant().truncatedTo(ChronoUnit.SECONDS),
                 offsetMinutes = 0,
                 isEnabled = false
             ),
             PrayerTimeEntry(
                 type = PrayerType.DHUHR,
-                time = prayerTimes.dhuhr.toInstant(),
+                time = prayerTimes.dhuhr.toInstant().truncatedTo(ChronoUnit.SECONDS),
                 offsetMinutes = preferences.dhuhrOffset,
                 isEnabled = preferences.dhuhrEnabled
             ),
             PrayerTimeEntry(
                 type = PrayerType.ASR,
-                time = prayerTimes.asr.toInstant(),
+                time = prayerTimes.asr.toInstant().truncatedTo(ChronoUnit.SECONDS),
                 offsetMinutes = preferences.asrOffset,
                 isEnabled = preferences.asrEnabled
             ),
             PrayerTimeEntry(
                 type = PrayerType.MAGHRIB,
-                time = prayerTimes.maghrib.toInstant(),
+                time = prayerTimes.maghrib.toInstant().truncatedTo(ChronoUnit.SECONDS),
                 offsetMinutes = preferences.maghribOffset,
                 isEnabled = preferences.maghribEnabled
             ),
             PrayerTimeEntry(
                 type = PrayerType.ISHA,
-                time = prayerTimes.isha.toInstant(),
+                time = prayerTimes.isha.toInstant().truncatedTo(ChronoUnit.SECONDS),
                 offsetMinutes = preferences.ishaOffset,
                 isEnabled = preferences.ishaEnabled
             )
@@ -86,6 +88,7 @@ object PrayerTimeCalculator {
         val nextPrayer: PrayerTimeEntry?
         val previousPrayerTime: Instant?
         val isTomorrow: Boolean
+        val yesterdayEntries by lazy { calculateForDate(today.minusDays(1), preferences) }
 
         if (upcomingToday != null) {
             nextPrayer = upcomingToday
@@ -94,8 +97,7 @@ object PrayerTimeCalculator {
             previousPrayerTime = if (idx > 0) {
                 todayAlarmEntries[idx - 1].time
             } else {
-                val yesterday = calculateForDate(today.minusDays(1), preferences)
-                yesterday.firstOrNull { it.type == PrayerType.ISHA }?.time
+                yesterdayEntries.firstOrNull { it.type == PrayerType.ISHA }?.time
             }
         } else {
             val tomorrowEntries = calculateForDate(today.plusDays(1), preferences)
@@ -103,6 +105,14 @@ object PrayerTimeCalculator {
             previousPrayerTime = todayAlarmEntries.lastOrNull()?.time
             isTomorrow = true
         }
+
+        val activeIqamah = resolveActiveIqamahWindow(
+            now = now,
+            today = today,
+            todayAlarmEntries = todayAlarmEntries,
+            yesterdayIsha = yesterdayEntries.firstOrNull { it.type == PrayerType.ISHA },
+            preferences = preferences
+        )
 
         val qiblaDegrees = calculateQiblaDirection(preferences.latitude, preferences.longitude)
         val distanceKm = CityCatalog.distanceToMakkahKm(preferences.latitude, preferences.longitude)
@@ -113,8 +123,48 @@ object PrayerTimeCalculator {
             previousPrayerTime = previousPrayerTime,
             isNextPrayerTomorrow = isTomorrow,
             qiblaDegrees = qiblaDegrees,
-            distanceToMakkahKm = distanceKm
+            distanceToMakkahKm = distanceKm,
+            activeIqamah = activeIqamah
         )
+    }
+
+    /**
+     * Resolves an active Iqamah window if [now] falls within [adhanTime, adhanTime + delay)
+     * for any enabled prayer (including yesterday's Isha if it spans across midnight).
+     */
+    private fun resolveActiveIqamahWindow(
+        now: Instant,
+        today: LocalDate,
+        todayAlarmEntries: List<PrayerTimeEntry>,
+        yesterdayIsha: PrayerTimeEntry?,
+        preferences: UserPreferences
+    ): ActiveIqamahWindow? {
+        if (!preferences.iqamahEnabled) return null
+
+        val candidates = buildList {
+            if (yesterdayIsha != null) {
+                add(yesterdayIsha to today.minusDays(1))
+            }
+            for (entry in todayAlarmEntries) {
+                add(entry to today)
+            }
+        }
+
+        for ((entry, prayerDate) in candidates) {
+            val delayMinutes = preferences.effectiveIqamahDelayFor(entry.type, prayerDate)
+                ?: continue
+            if (delayMinutes <= 0) continue
+            val iqamahTime = entry.time.plusSeconds(delayMinutes * 60L)
+            if (!now.isBefore(entry.time) && now.isBefore(iqamahTime)) {
+                return ActiveIqamahWindow(
+                    prayerType = entry.type,
+                    adhanTime = entry.time,
+                    iqamahTime = iqamahTime,
+                    delayMinutes = delayMinutes
+                )
+            }
+        }
+        return null
     }
 
     /**
@@ -133,6 +183,41 @@ object PrayerTimeCalculator {
         return combined
             .filter { it.type.isAlarmEligible && it.isEnabled && it.time.isAfter(now) }
             .sortedBy { it.time }
+    }
+
+    /**
+     * Returns all upcoming enabled Iqamah alerts from [now] across yesterday's Isha (for midnight
+     * wrap), today, and tomorrow, respecting per-prayer toggles and Friday Dhuhr rules.
+     */
+    fun upcomingEnabledIqamahs(
+        now: Instant,
+        zoneId: ZoneId,
+        preferences: UserPreferences
+    ): List<ActiveIqamahWindow> {
+        if (!preferences.iqamahEnabled) return emptyList()
+        val today = now.atZone(zoneId).toLocalDate()
+        val days = listOf(today.minusDays(1), today, today.plusDays(1))
+
+        val windows = mutableListOf<ActiveIqamahWindow>()
+        for (date in days) {
+            for (entry in calculateForDate(date, preferences)) {
+                if (!entry.type.isAlarmEligible) continue
+                val delayMinutes = preferences.effectiveIqamahDelayFor(entry.type, date)
+                    ?: continue
+                val iqamahTime = entry.time.plusSeconds(delayMinutes * 60L)
+                if (iqamahTime.isAfter(now)) {
+                    windows.add(
+                        ActiveIqamahWindow(
+                            prayerType = entry.type,
+                            adhanTime = entry.time,
+                            iqamahTime = iqamahTime,
+                            delayMinutes = delayMinutes
+                        )
+                    )
+                }
+            }
+        }
+        return windows.sortedBy { it.iqamahTime }
     }
 
     fun calculateQiblaDirection(latitude: Double, longitude: Double): Double {

@@ -67,13 +67,18 @@ fun AdhanPlayingBanner(
                         tint = MaterialTheme.colorScheme.primary
                     )
                     Column(modifier = Modifier.weight(1f)) {
-                        val label = if (playbackState.isTest) {
-                            stringResource(R.string.notification_test_adhan_title)
-                        } else {
-                            val prayerName = playbackState.prayerType?.let { prayerNameRes(it) }
-                                ?.let { stringResource(it) }
-                                ?: ""
-                            stringResource(R.string.notification_adhan_title, prayerName)
+                        val prayerName = playbackState.prayerType?.let { prayerNameRes(it) }
+                            ?.let { stringResource(it) }
+                            ?: ""
+                        val label = when {
+                            playbackState.isIqamah && playbackState.isTest ->
+                                stringResource(R.string.notification_test_iqamah_title)
+                            playbackState.isIqamah ->
+                                stringResource(R.string.notification_iqamah_title, prayerName)
+                            playbackState.isTest ->
+                                stringResource(R.string.notification_test_adhan_title)
+                            else ->
+                                stringResource(R.string.notification_adhan_title, prayerName)
                         }
                         Text(
                             text = label,
@@ -81,7 +86,13 @@ fun AdhanPlayingBanner(
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Text(
-                            text = stringResource(R.string.adhan_playing_now),
+                            text = stringResource(
+                                if (playbackState.isIqamah) {
+                                    R.string.iqamah_playing_now
+                                } else {
+                                    R.string.adhan_playing_now
+                                }
+                            ),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
                         )
@@ -98,7 +109,15 @@ fun AdhanPlayingBanner(
                         contentDescription = null
                     )
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(text = stringResource(R.string.action_stop_adhan))
+                    Text(
+                        text = stringResource(
+                            if (playbackState.isIqamah) {
+                                R.string.action_dismiss_iqamah
+                            } else {
+                                R.string.action_stop_adhan
+                            }
+                        )
+                    )
                 }
             }
         }

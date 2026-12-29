@@ -175,4 +175,43 @@
     <string name="widget_toast_mode_full">Mod Azan: Azan Penuh</string>
     <string name="widget_toast_mode_takbir">Mod Azan: Takbir 2× sahaja</string>
     <string name="widget_toggle_mode_cd">Tukar mod Azan Penuh atau Takbir 2×</string>
+
+    <!-- Iqamah -->
+    <string name="home_iqamah_remaining">MASA SEBELUM IQAMAH</string>
+    <string name="home_iqamah_next_adhan_prefix">Azan Seterusnya: %1$s ·</string>
+    <string name="widget_iqamah_prayer_format">Iqamah · %1$s</string>
+    <string name="iqamah_notification_channel_name">Peringatan Iqamah</string>
+    <string name="iqamah_notification_channel_desc">Peringatan apabila waktu iqamah bermula selepas azan</string>
+    <string name="notification_iqamah_title">Iqamah %1$s</string>
+    <string name="notification_iqamah_body">Sudah tiba waktu iqamah solat %1$s</string>
+    <string name="notification_test_iqamah_title">Uji Peringatan Iqamah</string>
+    <string name="notification_test_iqamah_body">Pratonton mod peringatan iqamah anda</string>
+    <string name="iqamah_playing_now">Peringatan iqamah aktif…</string>
+    <string name="action_dismiss_iqamah">Tutup</string>
+
+    <string name="iqamah_section_title">Peringatan Iqamah</string>
+    <string name="iqamah_master_toggle_title">Aktifkan Peringatan Iqamah</string>
+    <string name="iqamah_master_toggle_desc">Jadualkan peringatan luar talian selepas setiap azan dengan tempoh boleh ubah.</string>
+    <string name="iqamah_show_countdown_title">Papar kira detik iqamah di Utama &amp; Widget</string>
+    <string name="iqamah_show_countdown_desc">Menukar skrin utama dan ketiga-tiga widget kepada kira detik iqamah antara azan dan iqamah.</string>
+    <string name="iqamah_delays_section_title">Tempoh Iqamah Setiap Solat</string>
+    <string name="iqamah_delays_section_desc">Aktifkan setiap solat dan tetapkan tempoh selepas azan (0 hingga 60 min).</string>
+    <string name="iqamah_after_adhan_label">Selepas Azan</string>
+    <string name="iqamah_friday_title">Solat Jumaat (Waktu Zohor)</string>
+    <string name="iqamah_friday_skip_title">Langkau iqamah Zohor pada hari Jumaat</string>
+    <string name="iqamah_friday_skip_desc">Jangan aktifkan peringatan atau kira detik iqamah Zohor semasa solat Jumaat.</string>
+    <string name="iqamah_friday_custom_title">Guna tempoh khas hari Jumaat</string>
+    <string name="iqamah_friday_custom_desc">Gunakan tempoh menunggu iqamah berasingan selepas azan Zohor pada hari Jumaat.</string>
+    <string name="iqamah_friday_delay_label">Tempoh Hari Jumaat</string>
+    <string name="iqamah_sound_section_title">Bunyi &amp; Mod Peringatan Iqamah</string>
+    <string name="iqamah_sound_chime_title">Nada Lembut Terbina</string>
+    <string name="iqamah_sound_chime_desc">Memainkan nada loceng lembut luar talian (sedia digunakan serta-merta).</string>
+    <string name="iqamah_sound_takbir_title">Klip Takbir Ringkas</string>
+    <string name="iqamah_sound_takbir_desc">Memainkan klip takbir pembukaan Mishary Alafasy terbina.</string>
+    <string name="iqamah_sound_custom_title">MP3 Tersuai Diimport</string>
+    <string name="iqamah_sound_custom_desc">Import fail audio iqamah anda sendiri dan simpan di luar talian.</string>
+    <string name="iqamah_import_mp3_button">Import MP3 Iqamah</string>
+    <string name="iqamah_sound_vibrate_title">Getaran / Pemberitahuan Senyap Sahaja</string>
+    <string name="iqamah_sound_vibrate_desc">Menghantar pemberitahuan iqamah keutamaan tinggi dengan getaran tanpa bunyi.</string>
+    <string name="iqamah_test_alert_button">Uji Peringatan Iqamah</string>
 </resources>

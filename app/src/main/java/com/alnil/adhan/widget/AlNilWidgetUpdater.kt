@@ -107,7 +107,7 @@ object AlNilWidgetUpdater {
             }
         }
 
-        scheduleNextWidgetRefreshAlarm(appContext, now, zoneId, schedule)
+        scheduleNextWidgetRefreshAlarm(appContext, now, zoneId, schedule, prefs.showIqamahCountdown)
     }
 
     /**
@@ -123,12 +123,14 @@ object AlNilWidgetUpdater {
 
     /**
      * Pure calculation of the next widget refresh instant:
-     * the earlier of (next prayer + 2s) and (next local midnight + 5s).
+     * the earliest future instant among (active Iqamah end + 2s), (next prayer + 2s),
+     * and (next local midnight + 5s).
      */
     fun computeNextWidgetRefreshInstant(
         now: Instant,
         zoneId: ZoneId,
-        schedule: DailyPrayerSchedule
+        schedule: DailyPrayerSchedule,
+        showIqamahCountdown: Boolean = true
     ): Instant {
         val nextMidnight = ZonedDateTime.ofInstant(now, zoneId)
             .toLocalDate()
@@ -137,12 +139,18 @@ object AlNilWidgetUpdater {
             .atZone(zoneId)
             .toInstant()
 
-        val nextPrayerRefresh = schedule.nextPrayer?.time?.plusSeconds(2)
-        return when {
-            nextPrayerRefresh != null && nextPrayerRefresh.isAfter(now) && nextPrayerRefresh.isBefore(nextMidnight) ->
-                nextPrayerRefresh
-            else -> nextMidnight
+        val candidates = buildList {
+            if (showIqamahCountdown) {
+                schedule.activeIqamah?.iqamahTime?.plusSeconds(2)?.let { add(it) }
+            }
+            schedule.nextPrayer?.time?.plusSeconds(2)?.let { add(it) }
+            add(nextMidnight)
         }
+
+        return candidates
+            .filter { it.isAfter(now) }
+            .minOrNull()
+            ?: nextMidnight
     }
 
     /**
@@ -180,10 +188,16 @@ object AlNilWidgetUpdater {
         context: Context,
         now: Instant,
         zoneId: ZoneId,
-        schedule: DailyPrayerSchedule
+        schedule: DailyPrayerSchedule,
+        showIqamahCountdown: Boolean
     ) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
-        val triggerAtMillis = computeNextWidgetRefreshInstant(now, zoneId, schedule).toEpochMilli()
+        val triggerAtMillis = computeNextWidgetRefreshInstant(
+            now = now,
+            zoneId = zoneId,
+            schedule = schedule,
+            showIqamahCountdown = showIqamahCountdown
+        ).toEpochMilli()
         val pendingIntent = buildRefreshAlarmPendingIntent(context, PendingIntent.FLAG_UPDATE_CURRENT)
             ?: return
 
@@ -227,17 +241,37 @@ object AlNilWidgetUpdater {
         val layoutRes = if (isRtl) R.layout.widget_pill_rtl else R.layout.widget_pill
         val views = RemoteViews(context.packageName, layoutRes)
 
-        val nextPrayer = schedule.nextPrayer
-        if (nextPrayer != null) {
+        val activeIqamah = if (prefs.showIqamahCountdown) schedule.activeIqamah else null
+        if (activeIqamah != null) {
+            val prayerName = localizedCtx.getString(prayerNameRes(activeIqamah.prayerType))
             views.setTextViewText(
                 R.id.widget_pill_prayer_name,
-                localizedCtx.getString(prayerNameRes(nextPrayer.type))
+                localizedCtx.getString(R.string.widget_iqamah_prayer_format, prayerName)
             )
+            views.setTextColor(R.id.widget_pill_prayer_name, COLOR_GOLD_BRIGHT)
             views.setTextViewText(
                 R.id.widget_pill_prayer_time,
-                formatLtrTime(nextPrayer.time, zoneId, activeLocale, is24Hour, compact = false)
+                formatLtrTime(activeIqamah.iqamahTime, zoneId, activeLocale, is24Hour, compact = false)
             )
-            bindCountdownChronometer(views, R.id.widget_pill_countdown, now, nextPrayer.time)
+            views.setTextColor(R.id.widget_pill_prayer_time, COLOR_EMERALD_BRIGHT)
+            views.setTextColor(R.id.widget_pill_countdown, COLOR_GOLD_BRIGHT)
+            bindCountdownChronometer(views, R.id.widget_pill_countdown, now, activeIqamah.iqamahTime)
+        } else {
+            val nextPrayer = schedule.nextPrayer
+            if (nextPrayer != null) {
+                views.setTextViewText(
+                    R.id.widget_pill_prayer_name,
+                    localizedCtx.getString(prayerNameRes(nextPrayer.type))
+                )
+                views.setTextColor(R.id.widget_pill_prayer_name, COLOR_WHITE)
+                views.setTextViewText(
+                    R.id.widget_pill_prayer_time,
+                    formatLtrTime(nextPrayer.time, zoneId, activeLocale, is24Hour, compact = false)
+                )
+                views.setTextColor(R.id.widget_pill_prayer_time, COLOR_GOLD_BRIGHT)
+                views.setTextColor(R.id.widget_pill_countdown, COLOR_EMERALD_BRIGHT)
+                bindCountdownChronometer(views, R.id.widget_pill_countdown, now, nextPrayer.time)
+            }
         }
 
         views.setOnClickPendingIntent(R.id.widget_root, buildOpenAppPendingIntent(context))
@@ -259,21 +293,43 @@ object AlNilWidgetUpdater {
         val layoutRes = if (isRtl) R.layout.widget_square_rtl else R.layout.widget_square
         val views = RemoteViews(context.packageName, layoutRes)
 
-        val nextPrayer = schedule.nextPrayer
-        if (nextPrayer != null) {
+        val activeIqamah = if (prefs.showIqamahCountdown) schedule.activeIqamah else null
+        if (activeIqamah != null) {
+            val prayerName = localizedCtx.getString(prayerNameRes(activeIqamah.prayerType))
+            views.setInt(R.id.widget_square_hero, "setBackgroundResource", R.drawable.bg_widget_hero_iqamah)
             views.setTextViewText(
                 R.id.widget_square_next_name,
-                localizedCtx.getString(prayerNameRes(nextPrayer.type))
+                localizedCtx.getString(R.string.widget_iqamah_prayer_format, prayerName)
             )
+            views.setTextColor(R.id.widget_square_next_name, COLOR_GOLD_BRIGHT)
             views.setTextViewText(
                 R.id.widget_square_next_time,
-                formatLtrTime(nextPrayer.time, zoneId, activeLocale, is24Hour, compact = false)
+                formatLtrTime(activeIqamah.iqamahTime, zoneId, activeLocale, is24Hour, compact = false)
             )
-            bindCountdownChronometer(views, R.id.widget_square_countdown, now, nextPrayer.time)
+            views.setTextColor(R.id.widget_square_next_time, COLOR_EMERALD_BRIGHT)
+            views.setTextColor(R.id.widget_square_countdown, COLOR_GOLD_BRIGHT)
+            bindCountdownChronometer(views, R.id.widget_square_countdown, now, activeIqamah.iqamahTime)
+        } else {
+            views.setInt(R.id.widget_square_hero, "setBackgroundResource", R.drawable.bg_widget_hero_inset)
+            val nextPrayer = schedule.nextPrayer
+            if (nextPrayer != null) {
+                views.setTextViewText(
+                    R.id.widget_square_next_name,
+                    localizedCtx.getString(prayerNameRes(nextPrayer.type))
+                )
+                views.setTextColor(R.id.widget_square_next_name, COLOR_WHITE)
+                views.setTextViewText(
+                    R.id.widget_square_next_time,
+                    formatLtrTime(nextPrayer.time, zoneId, activeLocale, is24Hour, compact = false)
+                )
+                views.setTextColor(R.id.widget_square_next_time, COLOR_GOLD_BRIGHT)
+                views.setTextColor(R.id.widget_square_countdown, COLOR_EMERALD_BRIGHT)
+                bindCountdownChronometer(views, R.id.widget_square_countdown, now, nextPrayer.time)
+            }
         }
 
         val entriesByType = schedule.entries.associateBy { it.type }
-        val highlightedType = nextPrayer?.type
+        val highlightedType = activeIqamah?.prayerType ?: schedule.nextPrayer?.type
 
         val rows = listOf(
             Triple(PrayerType.FAJR, R.id.widget_row_fajr, R.id.widget_name_fajr to R.id.widget_time_fajr),
@@ -286,7 +342,7 @@ object AlNilWidgetUpdater {
         for ((type, rowId, textIds) in rows) {
             val (nameId, timeId) = textIds
             val entry = entriesByType[type]
-            val isNext = type == highlightedType
+            val isHighlighted = type == highlightedType
             val prayerLabel = localizedCtx.getString(prayerNameRes(type))
             val timeLabel = entry?.let {
                 formatLtrTime(it.time, zoneId, activeLocale, is24Hour, compact = false)
@@ -295,12 +351,12 @@ object AlNilWidgetUpdater {
             views.setInt(
                 rowId,
                 "setBackgroundResource",
-                if (isNext) R.drawable.bg_widget_row_active else 0
+                if (isHighlighted) R.drawable.bg_widget_row_active else 0
             )
-            views.setTextViewText(nameId, styledText(prayerLabel, bold = isNext))
-            views.setTextColor(nameId, if (isNext) COLOR_GOLD_BRIGHT else COLOR_MUTED_NAME)
-            views.setTextViewText(timeId, styledText(timeLabel, bold = isNext))
-            views.setTextColor(timeId, if (isNext) COLOR_WHITE else COLOR_MUTED_TIME)
+            views.setTextViewText(nameId, styledText(prayerLabel, bold = isHighlighted))
+            views.setTextColor(nameId, if (isHighlighted) COLOR_GOLD_BRIGHT else COLOR_MUTED_NAME)
+            views.setTextViewText(timeId, styledText(timeLabel, bold = isHighlighted))
+            views.setTextColor(timeId, if (isHighlighted) COLOR_WHITE else COLOR_MUTED_TIME)
         }
 
         views.setOnClickPendingIntent(R.id.widget_root, buildOpenAppPendingIntent(context))
@@ -323,17 +379,37 @@ object AlNilWidgetUpdater {
         val layoutRes = if (isRtl) R.layout.widget_wide_rtl else R.layout.widget_wide
         val views = RemoteViews(context.packageName, layoutRes)
 
-        val nextPrayer = schedule.nextPrayer
-        if (nextPrayer != null) {
+        val activeIqamah = if (prefs.showIqamahCountdown) schedule.activeIqamah else null
+        if (activeIqamah != null) {
+            val prayerName = localizedCtx.getString(prayerNameRes(activeIqamah.prayerType))
             views.setTextViewText(
                 R.id.widget_wide_next_name,
-                localizedCtx.getString(prayerNameRes(nextPrayer.type))
+                localizedCtx.getString(R.string.widget_iqamah_prayer_format, prayerName)
             )
+            views.setTextColor(R.id.widget_wide_next_name, COLOR_GOLD_BRIGHT)
             views.setTextViewText(
                 R.id.widget_wide_next_time,
-                formatLtrTime(nextPrayer.time, zoneId, activeLocale, is24Hour, compact = false)
+                formatLtrTime(activeIqamah.iqamahTime, zoneId, activeLocale, is24Hour, compact = false)
             )
-            bindCountdownChronometer(views, R.id.widget_wide_countdown, now, nextPrayer.time)
+            views.setTextColor(R.id.widget_wide_next_time, COLOR_EMERALD_BRIGHT)
+            views.setTextColor(R.id.widget_wide_countdown, COLOR_GOLD_BRIGHT)
+            bindCountdownChronometer(views, R.id.widget_wide_countdown, now, activeIqamah.iqamahTime)
+        } else {
+            val nextPrayer = schedule.nextPrayer
+            if (nextPrayer != null) {
+                views.setTextViewText(
+                    R.id.widget_wide_next_name,
+                    localizedCtx.getString(prayerNameRes(nextPrayer.type))
+                )
+                views.setTextColor(R.id.widget_wide_next_name, COLOR_WHITE)
+                views.setTextViewText(
+                    R.id.widget_wide_next_time,
+                    formatLtrTime(nextPrayer.time, zoneId, activeLocale, is24Hour, compact = false)
+                )
+                views.setTextColor(R.id.widget_wide_next_time, COLOR_GOLD_BRIGHT)
+                views.setTextColor(R.id.widget_wide_countdown, COLOR_WHITE)
+                bindCountdownChronometer(views, R.id.widget_wide_countdown, now, nextPrayer.time)
+            }
         }
 
         // City & offline Hijri/Gregorian dates
@@ -376,7 +452,7 @@ object AlNilWidgetUpdater {
 
         // Compact horizontal 5-prayer strip
         val entriesByType = schedule.entries.associateBy { it.type }
-        val highlightedType = nextPrayer?.type
+        val highlightedType = activeIqamah?.prayerType ?: schedule.nextPrayer?.type
 
         val stripItems = listOf(
             Triple(PrayerType.FAJR, R.id.widget_strip_fajr, R.id.widget_strip_name_fajr to R.id.widget_strip_time_fajr),
@@ -389,7 +465,7 @@ object AlNilWidgetUpdater {
         for ((type, cellId, textIds) in stripItems) {
             val (nameId, timeId) = textIds
             val entry = entriesByType[type]
-            val isNext = type == highlightedType
+            val isHighlighted = type == highlightedType
             val prayerLabel = localizedCtx.getString(prayerNameRes(type))
             val timeLabel = entry?.let {
                 formatLtrTime(it.time, zoneId, activeLocale, is24Hour, compact = true)
@@ -398,12 +474,12 @@ object AlNilWidgetUpdater {
             views.setInt(
                 cellId,
                 "setBackgroundResource",
-                if (isNext) R.drawable.bg_widget_strip_item_active else 0
+                if (isHighlighted) R.drawable.bg_widget_strip_item_active else 0
             )
-            views.setTextViewText(nameId, styledText(prayerLabel, bold = isNext))
-            views.setTextColor(nameId, if (isNext) COLOR_GOLD_BRIGHT else COLOR_STRIP_MUTED_NAME)
-            views.setTextViewText(timeId, styledText(timeLabel, bold = isNext))
-            views.setTextColor(timeId, if (isNext) COLOR_WHITE else COLOR_STRIP_MUTED_TIME)
+            views.setTextViewText(nameId, styledText(prayerLabel, bold = isHighlighted))
+            views.setTextColor(nameId, if (isHighlighted) COLOR_GOLD_BRIGHT else COLOR_STRIP_MUTED_NAME)
+            views.setTextViewText(timeId, styledText(timeLabel, bold = isHighlighted))
+            views.setTextColor(timeId, if (isHighlighted) COLOR_WHITE else COLOR_STRIP_MUTED_TIME)
         }
 
         // Body opens MainActivity; circular button toggles playback mode via broadcast

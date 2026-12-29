@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.alnil.adhan.R
 import com.alnil.adhan.domain.PrayerTimeCalculator
+import com.alnil.adhan.model.ActiveIqamahWindow
 import com.alnil.adhan.model.PrayerTimeEntry
 import com.alnil.adhan.model.PrayerType
 import com.alnil.adhan.model.ThemeMode
@@ -177,18 +178,37 @@ fun HomeScreen(
             }
         }
 
-        // Hero Card: Next Prayer + Tabular LTR Countdown + Hijri/Gregorian Date
-        if (schedule != null && schedule.nextPrayer != null) {
-            item {
-                NextPrayerHeroCard(
-                    nextPrayer = schedule.nextPrayer,
-                    previousPrayerTime = schedule.previousPrayerTime,
-                    isTomorrow = schedule.isNextPrayerTomorrow,
-                    now = uiState.now,
-                    formattedNextTime = timeFormatter.format(schedule.nextPrayer.time),
-                    hijriText = hijriText,
-                    gregorianText = gregorianText
-                )
+        // Hero Card: Dual-state (Active Iqamah Countdown vs Next Prayer Adhan)
+        if (schedule != null) {
+            val activeIqamah = if (uiState.preferences.showIqamahCountdown) {
+                schedule.activeIqamah
+            } else {
+                null
+            }
+            if (activeIqamah != null) {
+                item {
+                    IqamahActiveHeroCard(
+                        activeIqamah = activeIqamah,
+                        nextPrayer = schedule.nextPrayer,
+                        now = uiState.now,
+                        formattedIqamahTime = timeFormatter.format(activeIqamah.iqamahTime),
+                        formattedNextTime = schedule.nextPrayer?.let { timeFormatter.format(it.time) },
+                        hijriText = hijriText,
+                        gregorianText = gregorianText
+                    )
+                }
+            } else if (schedule.nextPrayer != null) {
+                item {
+                    NextPrayerHeroCard(
+                        nextPrayer = schedule.nextPrayer,
+                        previousPrayerTime = schedule.previousPrayerTime,
+                        isTomorrow = schedule.isNextPrayerTomorrow,
+                        now = uiState.now,
+                        formattedNextTime = timeFormatter.format(schedule.nextPrayer.time),
+                        hijriText = hijriText,
+                        gregorianText = gregorianText
+                    )
+                }
             }
         }
 
@@ -272,6 +292,145 @@ fun HomeScreen(
         }
 
         item { Spacer(modifier = Modifier.height(12.dp)) }
+    }
+}
+
+@Composable
+private fun IqamahActiveHeroCard(
+    activeIqamah: ActiveIqamahWindow,
+    nextPrayer: PrayerTimeEntry?,
+    now: Instant,
+    formattedIqamahTime: String,
+    formattedNextTime: String?,
+    hijriText: String,
+    gregorianText: String
+) {
+    val remaining = Duration.between(now, activeIqamah.iqamahTime).coerceAtLeast(Duration.ZERO)
+    val hours = remaining.toHours()
+    val minutes = (remaining.toMinutes() % 60)
+    val seconds = (remaining.seconds % 60)
+    val countdownString = String.format(Locale.US, "%02d:%02d:%02d", hours, minutes, seconds)
+
+    val progress = remember(now, activeIqamah.adhanTime, activeIqamah.iqamahTime) {
+        val totalSec = Duration.between(activeIqamah.adhanTime, activeIqamah.iqamahTime).seconds
+            .coerceAtLeast(1L)
+        val elapsedSec = Duration.between(activeIqamah.adhanTime, now).seconds
+            .coerceIn(0L, totalSec)
+        elapsedSec.toFloat() / totalSec.toFloat()
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .wrapContentHeight()
+            .clip(RoundedCornerShape(24.dp))
+            .background(
+                brush = Brush.linearGradient(
+                    colors = listOf(Color(0xFF4B370E), Color(0xFF0F4C3A))
+                )
+            )
+            .padding(horizontal = 20.dp, vertical = 18.dp)
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = stringResource(R.string.home_iqamah_remaining),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = GoldAccent,
+                    maxLines = 2,
+                    modifier = Modifier.weight(1f)
+                )
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = GoldAccent.copy(alpha = 0.22f)
+                ) {
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Text(
+                            text = formattedIqamahTime,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
+                            maxLines = 1,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        )
+                    }
+                }
+            }
+
+            Text(
+                text = stringResource(prayerNameRes(activeIqamah.prayerType)),
+                style = MaterialTheme.typography.headlineMedium,
+                color = Color.White
+            )
+
+            // Keep HH:MM:SS strictly LTR and tabular in all 12 languages including RTL scripts
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Text(
+                    text = countdownString,
+                    style = MaterialTheme.typography.displayMedium,
+                    color = GoldAccent,
+                    maxLines = 1
+                )
+            }
+
+            LinearProgressIndicator(
+                progress = { progress },
+                color = Color(0xFF66DCB4),
+                trackColor = Color.White.copy(alpha = 0.22f),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(6.dp)
+                    .clip(RoundedCornerShape(3.dp))
+            )
+
+            if (nextPrayer != null && !formattedNextTime.isNullOrBlank()) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = stringResource(
+                            R.string.home_iqamah_next_adhan_prefix,
+                            stringResource(prayerNameRes(nextPrayer.type))
+                        ),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = Color(0xFF66DCB4),
+                        maxLines = 2,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Text(
+                            text = formattedNextTime,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = Color.White.copy(alpha = 0.92f),
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                if (hijriText.isNotBlank()) {
+                    Text(
+                        text = hijriText,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Color.White.copy(alpha = 0.92f)
+                    )
+                }
+                Text(
+                    text = gregorianText,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Color.White.copy(alpha = 0.76f)
+                )
+            }
+        }
     }
 }
 

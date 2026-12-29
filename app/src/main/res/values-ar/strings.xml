@@ -175,4 +175,43 @@
     <string name="widget_toast_mode_full">وضع الأذان: الأذان كامل</string>
     <string name="widget_toast_mode_takbir">وضع الأذان: تكبير مرتين</string>
     <string name="widget_toggle_mode_cd">تبديل وضع الأذان الكامل أو التكبير مرتين</string>
+
+    <!-- Iqamah (إقامة الصلاة) -->
+    <string name="home_iqamah_remaining">متبقي على الإقامة</string>
+    <string name="home_iqamah_next_adhan_prefix">الأذان القادم: %1$s ·</string>
+    <string name="widget_iqamah_prayer_format">إقامة · %1$s</string>
+    <string name="iqamah_notification_channel_name">تنبيه إقامة الصلاة</string>
+    <string name="iqamah_notification_channel_desc">تنبيهات عند دخول وقت إقامة الصلاة بعد الأذان</string>
+    <string name="notification_iqamah_title">إقامة صلاة %1$s</string>
+    <string name="notification_iqamah_body">حان وقت إقامة صلاة %1$s</string>
+    <string name="notification_test_iqamah_title">تجربة تنبيه الإقامة</string>
+    <string name="notification_test_iqamah_body">معاينة وضع تنبيه إقامة الصلاة الحالي</string>
+    <string name="iqamah_playing_now">جاري تشغيل تنبيه الإقامة…</string>
+    <string name="action_dismiss_iqamah">إغلاق / إيقاف</string>
+
+    <string name="iqamah_section_title">تنبيه إقامة الصلاة</string>
+    <string name="iqamah_master_toggle_title">تنبيه إقامة الصلاة</string>
+    <string name="iqamah_master_toggle_desc">جدولة تنبيهات محلية بدون إنترنت بعد الأذان مع مدة قابلة للتعديل لكل صلاة.</string>
+    <string name="iqamah_show_countdown_title">إظهار عداد الإقامة في الشاشة الرئيسية والودجت</string>
+    <string name="iqamah_show_countdown_desc">يعرض الوقت المتبقي للإقامة بين الأذان والإقامة في الشاشة الرئيسية وفي جميع الودجت الثلاثة.</string>
+    <string name="iqamah_delays_section_title">مدة الانتظار لكل صلاة</string>
+    <string name="iqamah_delays_section_desc">فعّل أو أوقف كل صلاة وحدد دقائق الإقامة بعد الأذان (من 0 إلى 60 دقيقة).</string>
+    <string name="iqamah_after_adhan_label">بعد الأذان</string>
+    <string name="iqamah_friday_title">صلاة الجمعة (وقت الظهر)</string>
+    <string name="iqamah_friday_skip_title">تخطي إقامة الظهر يوم الجمعة</string>
+    <string name="iqamah_friday_skip_desc">عدم تشغيل تنبيه أو عداد إقامة الظهر أثناء صلاة الجمعة.</string>
+    <string name="iqamah_friday_custom_title">تأخير مخصص ليوم الجمعة</string>
+    <string name="iqamah_friday_custom_desc">تحديد مدة انتظار مستقلة لإقامة يوم الجمعة بعد أذان الظهر.</string>
+    <string name="iqamah_friday_delay_label">مدة إقامة الجمعة</string>
+    <string name="iqamah_sound_section_title">صوت ووضع تنبيه الإقامة</string>
+    <string name="iqamah_sound_chime_title">نغمة هادئة مدمجة</string>
+    <string name="iqamah_sound_chime_desc">نغمة تنبيه هادئة مدمجة تعمل فوراً بدون إنترنت.</string>
+    <string name="iqamah_sound_takbir_title">مقطع تكبير قصير</string>
+    <string name="iqamah_sound_takbir_desc">يشغّل مقطع التكبير المدمج بصوت مشاري العفاسي.</string>
+    <string name="iqamah_sound_custom_title">ملف إقامة MP3 مخصص</string>
+    <string name="iqamah_sound_custom_desc">استيراد ملف صوتي خاص للإقامة وحفظه محلياً داخل التطبيق.</string>
+    <string name="iqamah_import_mp3_button">استيراد ملف إقامة MP3</string>
+    <string name="iqamah_sound_vibrate_title">اهتزاز وإشعار صامت فقط</string>
+    <string name="iqamah_sound_vibrate_desc">إرسال إشعار إقامة عالي الأولوية مع اهتزاز بدون صوت.</string>
+    <string name="iqamah_test_alert_button">تجربة تنبيه الإقامة</string>
 </resources>

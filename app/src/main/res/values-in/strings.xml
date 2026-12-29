@@ -175,4 +175,43 @@
     <string name="widget_toast_mode_full">Mode Adzan: Adzan Penuh</string>
     <string name="widget_toast_mode_takbir">Mode Adzan: Hanya Takbir 2×</string>
     <string name="widget_toggle_mode_cd">Ubah mode Adzan Penuh atau Takbir 2×</string>
+
+    <!-- Iqamah -->
+    <string name="home_iqamah_remaining">MENUJU IQAMAH</string>
+    <string name="home_iqamah_next_adhan_prefix">Adzan Berikutnya: %1$s ·</string>
+    <string name="widget_iqamah_prayer_format">Iqamah · %1$s</string>
+    <string name="iqamah_notification_channel_name">Pengingat Iqamah</string>
+    <string name="iqamah_notification_channel_desc">Pengingat saat waktu iqamah tiba setelah adzan</string>
+    <string name="notification_iqamah_title">Iqamah %1$s</string>
+    <string name="notification_iqamah_body">Waktunya iqamah salat %1$s</string>
+    <string name="notification_test_iqamah_title">Uji Pengingat Iqamah</string>
+    <string name="notification_test_iqamah_body">Pratinjau mode pengingat iqamah Anda</string>
+    <string name="iqamah_playing_now">Pengingat iqamah aktif…</string>
+    <string name="action_dismiss_iqamah">Tutup</string>
+
+    <string name="iqamah_section_title">Pengingat Iqamah</string>
+    <string name="iqamah_master_toggle_title">Aktifkan Pengingat Iqamah</string>
+    <string name="iqamah_master_toggle_desc">Jadwalkan pengingat luring setelah setiap adzan dengan jeda yang dapat diatur.</string>
+    <string name="iqamah_show_countdown_title">Tampilkan hitung mundur iqamah di Beranda &amp; Widget</string>
+    <string name="iqamah_show_countdown_desc">Menampilkan penghitung iqamah di layar utama dan ketiga widget antara adzan dan iqamah.</string>
+    <string name="iqamah_delays_section_title">Jeda Iqamah per Salat</string>
+    <string name="iqamah_delays_section_desc">Aktifkan tiap salat dan atur jeda setelah adzan (0 hingga 60 menit).</string>
+    <string name="iqamah_after_adhan_label">Setelah Adzan</string>
+    <string name="iqamah_friday_title">Salat Jumat (Waktu Zuhur)</string>
+    <string name="iqamah_friday_skip_title">Lewati iqamah Zuhur pada hari Jumat</string>
+    <string name="iqamah_friday_skip_desc">Jangan aktifkan pengingat atau penghitung iqamah Zuhur saat salat Jumat.</string>
+    <string name="iqamah_friday_custom_title">Gunakan jeda khusus hari Jumat</string>
+    <string name="iqamah_friday_custom_desc">Terapkan jeda iqamah tersendiri setelah adzan Zuhur pada hari Jumat.</string>
+    <string name="iqamah_friday_delay_label">Jeda Hari Jumat</string>
+    <string name="iqamah_sound_section_title">Suara &amp; Mode Pengingat Iqamah</string>
+    <string name="iqamah_sound_chime_title">Nada Lembut Bawaan</string>
+    <string name="iqamah_sound_chime_desc">Memutar nada lonceng lembut luring (langsung siap digunakan).</string>
+    <string name="iqamah_sound_takbir_title">Klip Takbir Singkat</string>
+    <string name="iqamah_sound_takbir_desc">Memutar klip takbir pembuka Mishary Alafasy bawaan.</string>
+    <string name="iqamah_sound_custom_title">MP3 Kustom yang Diimpor</string>
+    <string name="iqamah_sound_custom_desc">Impor file audio iqamah Anda sendiri dan simpan secara luring.</string>
+    <string name="iqamah_import_mp3_button">Impor MP3 Iqamah</string>
+    <string name="iqamah_sound_vibrate_title">Hanya Getar / Notifikasi Senyap</string>
+    <string name="iqamah_sound_vibrate_desc">Menampilkan notifikasi iqamah prioritas tinggi dengan getaran tanpa suara.</string>
+    <string name="iqamah_test_alert_button">Uji Pengingat Iqamah</string>
 </resources>

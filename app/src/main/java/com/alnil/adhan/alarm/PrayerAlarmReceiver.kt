@@ -34,6 +34,16 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
                 AdhanPlaybackService.startAdhan(localizedCtx, prayerType, isTest = false)
                 rescheduleAsync(context)
             }
+            PrayerAlarmScheduler.ACTION_IQAMAH_ALARM -> {
+                val prayerType = PrayerType.fromId(
+                    intent.getStringExtra(PrayerAlarmScheduler.EXTRA_PRAYER_ID)
+                ) ?: PrayerType.DHUHR
+
+                acquireBriefWakeLock(context)
+                val localizedCtx = com.alnil.adhan.util.LocaleContextHelper.localizedContext(context)
+                AdhanPlaybackService.startIqamah(localizedCtx, prayerType, isTest = false)
+                rescheduleAsync(context)
+            }
             PrayerAlarmScheduler.ACTION_TEST_ADHAN -> {
                 val prayerType = PrayerType.fromId(
                     intent.getStringExtra(PrayerAlarmScheduler.EXTRA_PRAYER_ID)

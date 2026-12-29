@@ -17,6 +17,7 @@ object CustomAudioStorage {
     private const val DIR_NAME = "custom_adhan_audio"
     private const val STANDARD_FILE_NAME = "custom_adhan_standard.mp3"
     private const val FAJR_FILE_NAME = "custom_adhan_fajr.mp3"
+    private const val IQAMAH_FILE_NAME = "custom_iqamah.mp3"
 
     data class ImportedAudio(
         val absolutePath: String,
@@ -27,10 +28,28 @@ object CustomAudioStorage {
         context: Context,
         sourceUri: Uri,
         isFajr: Boolean
+    ): Result<ImportedAudio> = importToFile(
+        context = context,
+        sourceUri = sourceUri,
+        targetName = if (isFajr) FAJR_FILE_NAME else STANDARD_FILE_NAME
+    )
+
+    suspend fun importIqamahAudio(
+        context: Context,
+        sourceUri: Uri
+    ): Result<ImportedAudio> = importToFile(
+        context = context,
+        sourceUri = sourceUri,
+        targetName = IQAMAH_FILE_NAME
+    )
+
+    private suspend fun importToFile(
+        context: Context,
+        sourceUri: Uri,
+        targetName: String
     ): Result<ImportedAudio> = withContext(Dispatchers.IO) {
         runCatching {
             val dir = File(context.filesDir, DIR_NAME).apply { mkdirs() }
-            val targetName = if (isFajr) FAJR_FILE_NAME else STANDARD_FILE_NAME
             val targetFile = File(dir, targetName)
             val displayName = resolveDisplayName(context, sourceUri) ?: targetName
 
@@ -55,6 +74,14 @@ object CustomAudioStorage {
     fun clearAudio(context: Context, isFajr: Boolean) {
         val dir = File(context.filesDir, DIR_NAME)
         val file = File(dir, if (isFajr) FAJR_FILE_NAME else STANDARD_FILE_NAME)
+        if (file.exists()) {
+            file.delete()
+        }
+    }
+
+    fun clearIqamahAudio(context: Context) {
+        val dir = File(context.filesDir, DIR_NAME)
+        val file = File(dir, IQAMAH_FILE_NAME)
         if (file.exists()) {
             file.delete()
         }

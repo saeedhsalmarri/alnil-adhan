@@ -118,6 +118,14 @@ fun MainScreen(
         }
     }
 
+    val iqamahMp3Picker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            viewModel.importCustomIqamahAudio(uri)
+        }
+    }
+
     val requestNotifications: () -> Unit = {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -262,7 +270,26 @@ fun MainScreen(
                         onRequestExactAlarm = requestExactAlarm,
                         onRequestBatteryUnrestricted = requestBatteryUnrestricted,
                         onOpenAppInfo = openAppInfo,
-                        onReopenOnboarding = { viewModel.reopenOnboarding() }
+                        onReopenOnboarding = { viewModel.reopenOnboarding() },
+                        onIqamahEnabledChange = { viewModel.setIqamahEnabled(it) },
+                        onShowIqamahCountdownChange = { viewModel.setShowIqamahCountdown(it) },
+                        onIqamahPrayerEnabledChange = { prayer, enabled ->
+                            viewModel.setIqamahPrayerEnabled(prayer, enabled)
+                        },
+                        onAdjustIqamahDelay = { prayer, delta ->
+                            viewModel.adjustIqamahDelay(prayer, delta)
+                        },
+                        onResetIqamahDelays = { viewModel.resetIqamahDelays() },
+                        onIqamahFridayModeChange = { viewModel.setIqamahFridayMode(it) },
+                        onAdjustIqamahFridayDelay = { viewModel.adjustIqamahFridayDelay(it) },
+                        onIqamahSoundModeChange = { viewModel.setIqamahSoundMode(it) },
+                        onPickIqamahMp3 = {
+                            iqamahMp3Picker.launch(arrayOf("audio/mpeg", "audio/*"))
+                        },
+                        onClearIqamahMp3 = { viewModel.clearCustomIqamahAudio() },
+                        onAudioChannelChange = { viewModel.setAudioChannelMode(it) },
+                        onTestIqamahAlert = { viewModel.testIqamahAlert() },
+                        onStopPlayback = { viewModel.stopAdhan() }
                     )
                 }
             }

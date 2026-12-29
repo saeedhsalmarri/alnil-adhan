@@ -175,4 +175,43 @@
     <string name="widget_toast_mode_full">আজান মোড: পূর্ণ আজান</string>
     <string name="widget_toast_mode_takbir">আজান মোড: শুধু তাকবীর ২ বার</string>
     <string name="widget_toggle_mode_cd">পূর্ণ আজান বা তাকবীর ২× মোড পরিবর্তন করুন</string>
+
+    <!-- Iqamah -->
+    <string name="home_iqamah_remaining">ইকামাতের বাকি সময়</string>
+    <string name="home_iqamah_next_adhan_prefix">পরবর্তী আজান: %1$s ·</string>
+    <string name="widget_iqamah_prayer_format">ইকামাত · %1$s</string>
+    <string name="iqamah_notification_channel_name">ইকামাত সতর্কতা</string>
+    <string name="iqamah_notification_channel_desc">আজানের পর ইকামাতের সময় শুরু হলে সতর্কবার্তা</string>
+    <string name="notification_iqamah_title">%1$s ইকামাত</string>
+    <string name="notification_iqamah_body">%1$s নামাজের ইকামাতের সময় হয়েছে</string>
+    <string name="notification_test_iqamah_title">ইকামাত সতর্কতা পরীক্ষা</string>
+    <string name="notification_test_iqamah_body">আপনার ইকামাত সতর্কতা মোডের প্রিভিউ</string>
+    <string name="iqamah_playing_now">ইকামাত সতর্কতা চলছে…</string>
+    <string name="action_dismiss_iqamah">বন্ধ করুন</string>
+
+    <string name="iqamah_section_title">ইকামাত সতর্কতা</string>
+    <string name="iqamah_master_toggle_title">ইকামাত সতর্কতা চালু করুন</string>
+    <string name="iqamah_master_toggle_desc">প্রতিটি আজানের পর সম্পাদনাযোগ্য বিরতিসহ অফলাইন ইকামাত সতর্কতা নির্ধারণ করুন।</string>
+    <string name="iqamah_show_countdown_title">হোম স্ক্রিন ও উইজেটে ইকামাত কাউন্টডাউন দেখান</string>
+    <string name="iqamah_show_countdown_desc">আজান ও ইকামাতের মাঝে মূল স্ক্রিন এবং ৩টি উইজেটে ইকামাতের কাউন্টডাউন দেখায়।</string>
+    <string name="iqamah_delays_section_title">ওয়াক্ত অনুযায়ী ইকামাতের সময়</string>
+    <string name="iqamah_delays_section_desc">প্রতিটি নামাজ চালু বা বন্ধ করুন এবং আজানের পর বিরতি ঠিক করুন (০ থেকে ৬০ মিনিট)।</string>
+    <string name="iqamah_after_adhan_label">আজানের পর</string>
+    <string name="iqamah_friday_title">শুক্রবার (জুমার সময়)</string>
+    <string name="iqamah_friday_skip_title">শুক্রবার জোহরের ইকামাত বাদ দিন</string>
+    <string name="iqamah_friday_skip_desc">জুমার নামাজের সময় জোহরের ইকামাত সতর্কতা বা কাউন্টডাউন চালু করবেন না।</string>
+    <string name="iqamah_friday_custom_title">শুক্রবারের জন্য আলাদা বিরতি ব্যবহার করুন</string>
+    <string name="iqamah_friday_custom_desc">শুক্রবার জোহরের আজানের পর আলাদা ইকামাত বিরতি প্রয়োগ করুন।</string>
+    <string name="iqamah_friday_delay_label">শুক্রবারের বিরতি</string>
+    <string name="iqamah_sound_section_title">ইকামাতের শব্দ ও সতর্কতা মোড</string>
+    <string name="iqamah_sound_chime_title">বিল্ট-ইন কোমল সুর</string>
+    <string name="iqamah_sound_chime_desc">একটি কোমল অফলাইন ঘণ্টা সুর বাজায় (তাৎক্ষণিকভাবে কাজ করে)।</string>
+    <string name="iqamah_sound_takbir_title">সংক্ষিপ্ত তাকবীর ক্লিপ</string>
+    <string name="iqamah_sound_takbir_desc">মিশারী আল-আফাসীর অন্তর্ভুক্ত শুরুর তাকবীর ক্লিপ বাজায়।</string>
+    <string name="iqamah_sound_custom_title">কাস্টম ইম্পোর্ট করা MP3</string>
+    <string name="iqamah_sound_custom_desc">আপনার নিজস্ব ইকামাত অডিও ফাইল ইম্পোর্ট করে অফলাইনে সংরক্ষণ করুন।</string>
+    <string name="iqamah_import_mp3_button">ইকামাত MP3 ইম্পোর্ট করুন</string>
+    <string name="iqamah_sound_vibrate_title">শুধু ভাইব্রেশন / নীরব নোটিফিকেশন</string>
+    <string name="iqamah_sound_vibrate_desc">শব্দ ছাড়াই ভাইব্রেশনসহ উচ্চ-অগ্রাধিকার ইকামাত নোটিফিকেশন পাঠায়।</string>
+    <string name="iqamah_test_alert_button">ইকামাত সতর্কতা পরীক্ষা করুন</string>
 </resources>

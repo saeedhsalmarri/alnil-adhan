@@ -175,4 +175,43 @@
     <string name="widget_toast_mode_full">Adhan-Modus: Voller Adhan</string>
     <string name="widget_toast_mode_takbir">Adhan-Modus: Nur Takbir 2×</string>
     <string name="widget_toggle_mode_cd">Zwischen Vollem Adhan und Takbir 2× wechseln</string>
+
+    <!-- Iqamah -->
+    <string name="home_iqamah_remaining">ZEIT BIS ZUR IQAMAH</string>
+    <string name="home_iqamah_next_adhan_prefix">Nächster Adhan: %1$s ·</string>
+    <string name="widget_iqamah_prayer_format">Iqamah · %1$s</string>
+    <string name="iqamah_notification_channel_name">Iqamah-Hinweise</string>
+    <string name="iqamah_notification_channel_desc">Benachrichtigungen, wenn nach dem Adhan die Iqamah-Zeit beginnt</string>
+    <string name="notification_iqamah_title">%1$s Iqamah</string>
+    <string name="notification_iqamah_body">Es ist Zeit für die %1$s-Iqamah</string>
+    <string name="notification_test_iqamah_title">Iqamah-Test</string>
+    <string name="notification_test_iqamah_body">Vorschau deines Iqamah-Alarmmodus</string>
+    <string name="iqamah_playing_now">Iqamah-Hinweis aktiv…</string>
+    <string name="action_dismiss_iqamah">Schließen</string>
+
+    <string name="iqamah_section_title">Iqamah-Hinweise</string>
+    <string name="iqamah_master_toggle_title">Iqamah-Hinweise aktivieren</string>
+    <string name="iqamah_master_toggle_desc">Plant Offline-Hinweise nach jedem Adhan mit anpassbaren Minuten.</string>
+    <string name="iqamah_show_countdown_title">Iqamah-Countdown auf Startseite &amp; Widgets zeigen</string>
+    <string name="iqamah_show_countdown_desc">Zeigt zwischen Adhan und Iqamah den Iqamah-Timer auf dem Hauptbildschirm und in allen 3 Widgets.</string>
+    <string name="iqamah_delays_section_title">Iqamah-Wartezeiten pro Gebet</string>
+    <string name="iqamah_delays_section_desc">Aktiviere jedes Gebet und wähle die Verzögerung nach dem Adhan (0 bis 60 Min.).</string>
+    <string name="iqamah_after_adhan_label">Nach Adhan</string>
+    <string name="iqamah_friday_title">Freitagsgebet (Dhuhr)</string>
+    <string name="iqamah_friday_skip_title">Dhuhr-Iqamah freitags überspringen</string>
+    <string name="iqamah_friday_skip_desc">Keinen Dhuhr-Iqamah-Hinweis oder Countdown während des Freitagsgebets auslösen.</string>
+    <string name="iqamah_friday_custom_title">Eigene Freitags-Wartezeit</string>
+    <string name="iqamah_friday_custom_desc">Verwendet freitags eine eigene Iqamah-Verzögerung nach Dhuhr.</string>
+    <string name="iqamah_friday_delay_label">Freitags-Verzögerung</string>
+    <string name="iqamah_sound_section_title">Iqamah-Ton &amp; Hinweismodus</string>
+    <string name="iqamah_sound_chime_title">Sanfter integrierter Klang</string>
+    <string name="iqamah_sound_chime_desc">Spielt einen ruhigen Offline-Glockenton (sofort einsatzbereit).</string>
+    <string name="iqamah_sound_takbir_title">Kurzer Takbir-Clip</string>
+    <string name="iqamah_sound_takbir_desc">Spielt den integrierten Takbir-Clip von Mishary Alafasy ab.</string>
+    <string name="iqamah_sound_custom_title">Eigene importierte MP3</string>
+    <string name="iqamah_sound_custom_desc">Importiere eine eigene Iqamah-Audiodatei und speichere sie offline.</string>
+    <string name="iqamah_import_mp3_button">Iqamah-MP3 importieren</string>
+    <string name="iqamah_sound_vibrate_title">Nur Vibration / Stille Benachrichtigung</string>
+    <string name="iqamah_sound_vibrate_desc">Sendet eine priorisierte Iqamah-Benachrichtigung mit Vibration ohne Ton.</string>
+    <string name="iqamah_test_alert_button">Iqamah-Hinweis testen</string>
 </resources>

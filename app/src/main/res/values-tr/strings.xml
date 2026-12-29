@@ -175,4 +175,43 @@
     <string name="widget_toast_mode_full">Ezan modu: Tam Ezan</string>
     <string name="widget_toast_mode_takbir">Ezan modu: Yalnızca Tekbir 2×</string>
     <string name="widget_toggle_mode_cd">Tam Ezan ve Tekbir 2× modunu değiştir</string>
+
+    <!-- Iqamah (Kamet) -->
+    <string name="home_iqamah_remaining">KAMETE KALAN SÜRE</string>
+    <string name="home_iqamah_next_adhan_prefix">Sonraki Ezan: %1$s ·</string>
+    <string name="widget_iqamah_prayer_format">Kamet · %1$s</string>
+    <string name="iqamah_notification_channel_name">Kamet Uyarıları</string>
+    <string name="iqamah_notification_channel_desc">Ezandan sonra kamet vakti geldiğinde bildirim verir</string>
+    <string name="notification_iqamah_title">%1$s Kamet</string>
+    <string name="notification_iqamah_body">%1$s namazı için kamet vakti geldi</string>
+    <string name="notification_test_iqamah_title">Kamet Uyarısı Testi</string>
+    <string name="notification_test_iqamah_body">Mevcut kamet uyarı modunuz önizleniyor</string>
+    <string name="iqamah_playing_now">Kamet uyarısı çalıyor…</string>
+    <string name="action_dismiss_iqamah">Kapat</string>
+
+    <string name="iqamah_section_title">Kamet Uyarıları</string>
+    <string name="iqamah_master_toggle_title">Kamet Uyarısını Etkinleştir</string>
+    <string name="iqamah_master_toggle_desc">Her ezandan sonra düzenlenebilir sürelerle çevrimdışı kamet uyarısı planlar.</string>
+    <string name="iqamah_show_countdown_title">Ana ekran ve widgetlarda kamet sayacını göster</string>
+    <string name="iqamah_show_countdown_desc">Ezan ile kamet arasında ana ekranda ve 3 widgetta kamet sayacını gösterir.</string>
+    <string name="iqamah_delays_section_title">Vakitlere Göre Kamet Süreleri</string>
+    <string name="iqamah_delays_section_desc">Her vakti açıp kapatın ve ezandan sonraki süreyi ayarlayın (0–60 dk).</string>
+    <string name="iqamah_after_adhan_label">Ezandan sonra</string>
+    <string name="iqamah_friday_title">Cuma (Öğle Vakti)</string>
+    <string name="iqamah_friday_skip_title">Cuma günleri öğle kametini atla</string>
+    <string name="iqamah_friday_skip_desc">Cuma namazı sırasında öğle kamet uyarısını ve sayacını çalıştırma.</string>
+    <string name="iqamah_friday_custom_title">Cuma için özel süre kullan</string>
+    <string name="iqamah_friday_custom_desc">Cuma günleri öğle ezanından sonra ayrı bir kamet süresi uygular.</string>
+    <string name="iqamah_friday_delay_label">Cuma Süresi</string>
+    <string name="iqamah_sound_section_title">Kamet Sesi ve Uyarı Modu</string>
+    <string name="iqamah_sound_chime_title">Yerleşik Yumuşak Melodi</string>
+    <string name="iqamah_sound_chime_desc">Hemen çalışan yumuşak çevrimdışı uyarı tonunu çalar.</string>
+    <string name="iqamah_sound_takbir_title">Kısa Tekbir Klibi</string>
+    <string name="iqamah_sound_takbir_desc">Yerleşik Mişari Alafasy tekbir klibini çalar.</string>
+    <string name="iqamah_sound_custom_title">Özel İçe Aktarılan MP3</string>
+    <string name="iqamah_sound_custom_desc">Kendi kamet ses dosyanızı içe aktarıp çevrimdışı saklayın.</string>
+    <string name="iqamah_import_mp3_button">Kamet MP3 İçe Aktar</string>
+    <string name="iqamah_sound_vibrate_title">Yalnızca Titreşim / Sessiz Bildirim</string>
+    <string name="iqamah_sound_vibrate_desc">Ses çalmadan titreşimli öncelikli kamet bildirimi gönderir.</string>
+    <string name="iqamah_test_alert_button">Kamet Uyarısını Test Et</string>
 </resources>

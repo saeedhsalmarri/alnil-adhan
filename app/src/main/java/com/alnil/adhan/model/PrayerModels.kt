@@ -59,6 +59,28 @@ enum class PlaybackMode(val key: String) {
     }
 }
 
+enum class IqamahSoundMode(val key: String) {
+    SOFT_CHIME("soft_chime"),
+    TAKBIR_CLIP("takbir_clip"),
+    CUSTOM_MP3("custom_mp3"),
+    VIBRATE_ONLY("vibrate_only");
+
+    companion object {
+        fun fromKey(key: String?): IqamahSoundMode =
+            entries.firstOrNull { it.key == key } ?: SOFT_CHIME
+    }
+}
+
+enum class FridayIqamahMode(val key: String) {
+    SKIP("skip"),
+    CUSTOM_DELAY("custom_delay");
+
+    companion object {
+        fun fromKey(key: String?): FridayIqamahMode =
+            entries.firstOrNull { it.key == key } ?: SKIP
+    }
+}
+
 enum class ThemeMode(val key: String) {
     SYSTEM("system"),
     LIGHT("light"),
@@ -143,11 +165,19 @@ data class PrayerTimeEntry(
     val isEnabled: Boolean
 )
 
+data class ActiveIqamahWindow(
+    val prayerType: PrayerType,
+    val adhanTime: Instant,
+    val iqamahTime: Instant,
+    val delayMinutes: Int
+)
+
 data class DailyPrayerSchedule(
     val entries: List<PrayerTimeEntry>,
     val nextPrayer: PrayerTimeEntry?,
     val previousPrayerTime: Instant?,
     val isNextPrayerTomorrow: Boolean,
     val qiblaDegrees: Double,
-    val distanceToMakkahKm: Double
+    val distanceToMakkahKm: Double,
+    val activeIqamah: ActiveIqamahWindow? = null
 )

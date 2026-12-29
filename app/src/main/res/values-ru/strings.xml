@@ -175,4 +175,43 @@
     <string name="widget_toast_mode_full">Режим азана: Полный азан</string>
     <string name="widget_toast_mode_takbir">Режим азана: Только Такбир 2×</string>
     <string name="widget_toggle_mode_cd">Переключить режим: Полный азан или Такбир 2×</string>
+
+    <!-- Iqamah -->
+    <string name="home_iqamah_remaining">ДО ИКАМАТА</string>
+    <string name="home_iqamah_next_adhan_prefix">Следующий азан: %1$s ·</string>
+    <string name="widget_iqamah_prayer_format">Икамат · %1$s</string>
+    <string name="iqamah_notification_channel_name">Уведомления об икамате</string>
+    <string name="iqamah_notification_channel_desc">Оповещения о начале икамата после азана</string>
+    <string name="notification_iqamah_title">Икамат: %1$s</string>
+    <string name="notification_iqamah_body">Наступило время икамата для намаза %1$s</string>
+    <string name="notification_test_iqamah_title">Тест сигнала икамата</string>
+    <string name="notification_test_iqamah_body">Предпросмотр выбранного режима икамата</string>
+    <string name="iqamah_playing_now">Сигнал икамата активен…</string>
+    <string name="action_dismiss_iqamah">Закрыть</string>
+
+    <string name="iqamah_section_title">Оповещение об икамате</string>
+    <string name="iqamah_master_toggle_title">Включить оповещения об икамате</string>
+    <string name="iqamah_master_toggle_desc">Офлайн-оповещения после каждого азана с настраиваемой задержкой.</string>
+    <string name="iqamah_show_countdown_title">Показывать таймер икамата на главном экране и в виджетах</string>
+    <string name="iqamah_show_countdown_desc">Показывает обратный отсчёт до икамата между азаном и икаматом на главном экране и во всех 3 виджетах.</string>
+    <string name="iqamah_delays_section_title">Задержка икамата для намазов</string>
+    <string name="iqamah_delays_section_desc">Включите нужные намазы и задайте паузу после азана (0–60 мин).</string>
+    <string name="iqamah_after_adhan_label">После азана</string>
+    <string name="iqamah_friday_title">Пятница (Джума / Зухр)</string>
+    <string name="iqamah_friday_skip_title">Пропускать икамат Зухра по пятницам</string>
+    <string name="iqamah_friday_skip_desc">Не запускать сигнал и таймер икамата Зухра во время пятничной молитвы.</string>
+    <string name="iqamah_friday_custom_title">Особая задержка по пятницам</string>
+    <string name="iqamah_friday_custom_desc">Использовать отдельную задержку икамата после азана Зухра в пятницу.</string>
+    <string name="iqamah_friday_delay_label">Пятничная задержка</string>
+    <string name="iqamah_sound_section_title">Звук и режим сигнала икамата</string>
+    <string name="iqamah_sound_chime_title">Встроенный мягкий сигнал</string>
+    <string name="iqamah_sound_chime_desc">Спокойный офлайн-сигнал (работает сразу без настройки).</string>
+    <string name="iqamah_sound_takbir_title">Короткий такбир</string>
+    <string name="iqamah_sound_takbir_desc">Воспроизводит встроенный фрагмент такбира Мишари Аль-Афаси.</string>
+    <string name="iqamah_sound_custom_title">Свой MP3-файл</string>
+    <string name="iqamah_sound_custom_desc">Импортируйте свой аудиофайл для икамата и храните его офлайн.</string>
+    <string name="iqamah_import_mp3_button">Импортировать MP3 икамата</string>
+    <string name="iqamah_sound_vibrate_title">Только вибрация / без звука</string>
+    <string name="iqamah_sound_vibrate_desc">Показывает приоритетное уведомление об икамате с вибрацией без звука.</string>
+    <string name="iqamah_test_alert_button">Проверить сигнал икамата</string>
 </resources>

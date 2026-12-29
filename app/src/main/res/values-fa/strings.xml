@@ -175,4 +175,43 @@
     <string name="widget_toast_mode_full">حالت اذان: اذان کامل</string>
     <string name="widget_toast_mode_takbir">حالت اذان: فقط تکبیر ۲ بار</string>
     <string name="widget_toggle_mode_cd">تغییر حالت اذان کامل یا تکبیر ۲×</string>
+
+    <!-- Iqamah -->
+    <string name="home_iqamah_remaining">زمان باقی‌مانده تا اقامه</string>
+    <string name="home_iqamah_next_adhan_prefix">اذان بعدی: %1$s ·</string>
+    <string name="widget_iqamah_prayer_format">اقامه · %1$s</string>
+    <string name="iqamah_notification_channel_name">هشدار اقامه نماز</string>
+    <string name="iqamah_notification_channel_desc">اعلان هنگام فرا رسیدن زمان اقامه پس از اذان</string>
+    <string name="notification_iqamah_title">اقامه نماز %1$s</string>
+    <string name="notification_iqamah_body">زمان اقامه نماز %1$s فرا رسیده است</string>
+    <string name="notification_test_iqamah_title">آزمایش هشدار اقامه</string>
+    <string name="notification_test_iqamah_body">پیش‌نمایش حالت فعلی هشدار اقامه</string>
+    <string name="iqamah_playing_now">هشدار اقامه فعال است…</string>
+    <string name="action_dismiss_iqamah">بستن</string>
+
+    <string name="iqamah_section_title">هشدار اقامه نماز</string>
+    <string name="iqamah_master_toggle_title">فعال‌سازی هشدار اقامه</string>
+    <string name="iqamah_master_toggle_desc">زمان‌بندی هشدار آفلاین پس از هر اذان با فاصله قابل ویرایش برای هر نماز.</string>
+    <string name="iqamah_show_countdown_title">نمایش شمارشگر اقامه در صفحه اصلی و ویجت‌ها</string>
+    <string name="iqamah_show_countdown_desc">بین اذان و اقامه، شمارش معکوس اقامه را در صفحه اصلی و هر ۳ ویجت نمایش می‌دهد.</string>
+    <string name="iqamah_delays_section_title">فاصله اقامه برای هر نماز</string>
+    <string name="iqamah_delays_section_desc">هر نماز را فعال یا غیرفعال کرده و فاصله پس از اذان را تنظیم کنید (۰ تا ۶۰ دقیقه).</string>
+    <string name="iqamah_after_adhan_label">پس از اذان</string>
+    <string name="iqamah_friday_title">نماز جمعه (وقت ظهر)</string>
+    <string name="iqamah_friday_skip_title">نادیده گرفتن اقامه ظهر در روز جمعه</string>
+    <string name="iqamah_friday_skip_desc">در هنگام نماز جمعه، هشدار یا شمارشگر اقامه ظهر اجرا نشود.</string>
+    <string name="iqamah_friday_custom_title">استفاده از فاصله دلخواه روز جمعه</string>
+    <string name="iqamah_friday_custom_desc">اعمال فاصله جداگانه برای اقامه پس از اذان ظهر در روزهای جمعه.</string>
+    <string name="iqamah_friday_delay_label">فاصله روز جمعه</string>
+    <string name="iqamah_sound_section_title">صدا و حالت هشدار اقامه</string>
+    <string name="iqamah_sound_chime_title">زنگ ملایم داخلی</string>
+    <string name="iqamah_sound_chime_desc">نوای ملایم آفلاین داخلی پخش می‌کند (آماده استفاده فوری).</string>
+    <string name="iqamah_sound_takbir_title">کلیپ کوتاه تکبیر</string>
+    <string name="iqamah_sound_takbir_desc">کلیپ تکبیر ابتدایی مشاری العفاسی را پخش می‌کند.</string>
+    <string name="iqamah_sound_custom_title">فایل MP3 دلخواه</string>
+    <string name="iqamah_sound_custom_desc">فایل صوتی اقامه خود را وارد و به‌صورت آفلاین ذخیره کنید.</string>
+    <string name="iqamah_import_mp3_button">وارد کردن MP3 اقامه</string>
+    <string name="iqamah_sound_vibrate_title">فقط لرزش / اعلان بی‌صدا</string>
+    <string name="iqamah_sound_vibrate_desc">اعلان مهم اقامه با لرزش و بدون صدا ارسال می‌کند.</string>
+    <string name="iqamah_test_alert_button">آزمایش هشدار اقامه</string>
 </resources>

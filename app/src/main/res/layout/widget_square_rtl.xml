@@ -10,6 +10,7 @@
 
     <!-- Top Section: Next Prayer, Exact Time & Countdown -->
     <LinearLayout
+        android:id="@+id/widget_square_hero"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_widget_hero_inset"

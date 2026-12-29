@@ -15,6 +15,8 @@ import com.alnil.adhan.model.AudioChannelMode
 import com.alnil.adhan.model.CalculationMethodOption
 import com.alnil.adhan.model.CityCatalog
 import com.alnil.adhan.model.CityPreset
+import com.alnil.adhan.model.FridayIqamahMode
+import com.alnil.adhan.model.IqamahSoundMode
 import com.alnil.adhan.model.PlaybackMode
 import com.alnil.adhan.model.PrayerType
 import com.alnil.adhan.model.ThemeMode
@@ -61,6 +63,25 @@ class PreferencesRepository(private val context: Context) {
 
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val APP_LANGUAGE = stringPreferencesKey("app_language")
+
+        // Iqamah preferences
+        val IQAMAH_ENABLED = booleanPreferencesKey("iqamah_enabled")
+        val SHOW_IQAMAH_COUNTDOWN = booleanPreferencesKey("show_iqamah_countdown")
+        val IQAMAH_FAJR_ENABLED = booleanPreferencesKey("iqamah_enabled_fajr")
+        val IQAMAH_DHUHR_ENABLED = booleanPreferencesKey("iqamah_enabled_dhuhr")
+        val IQAMAH_ASR_ENABLED = booleanPreferencesKey("iqamah_enabled_asr")
+        val IQAMAH_MAGHRIB_ENABLED = booleanPreferencesKey("iqamah_enabled_maghrib")
+        val IQAMAH_ISHA_ENABLED = booleanPreferencesKey("iqamah_enabled_isha")
+        val IQAMAH_FAJR_DELAY = intPreferencesKey("iqamah_delay_fajr")
+        val IQAMAH_DHUHR_DELAY = intPreferencesKey("iqamah_delay_dhuhr")
+        val IQAMAH_ASR_DELAY = intPreferencesKey("iqamah_delay_asr")
+        val IQAMAH_MAGHRIB_DELAY = intPreferencesKey("iqamah_delay_maghrib")
+        val IQAMAH_ISHA_DELAY = intPreferencesKey("iqamah_delay_isha")
+        val IQAMAH_FRIDAY_MODE = stringPreferencesKey("iqamah_friday_mode")
+        val IQAMAH_FRIDAY_DELAY = intPreferencesKey("iqamah_friday_delay")
+        val IQAMAH_SOUND_MODE = stringPreferencesKey("iqamah_sound_mode")
+        val CUSTOM_IQAMAH_AUDIO_PATH = stringPreferencesKey("custom_iqamah_audio_path")
+        val CUSTOM_IQAMAH_AUDIO_NAME = stringPreferencesKey("custom_iqamah_audio_name")
     }
 
     val preferencesFlow: Flow<UserPreferences> = context.adhanDataStore.data
@@ -96,7 +117,30 @@ class PreferencesRepository(private val context: Context) {
                 customFajrAudioPath = prefs[Keys.CUSTOM_FAJR_AUDIO_PATH]?.ifBlank { null },
                 customFajrAudioName = prefs[Keys.CUSTOM_FAJR_AUDIO_NAME]?.ifBlank { null },
                 themeMode = ThemeMode.fromKey(prefs[Keys.THEME_MODE]),
-                appLanguage = AppLanguage.fromKey(prefs[Keys.APP_LANGUAGE])
+                appLanguage = AppLanguage.fromKey(prefs[Keys.APP_LANGUAGE]),
+                iqamahEnabled = prefs[Keys.IQAMAH_ENABLED] ?: true,
+                showIqamahCountdown = prefs[Keys.SHOW_IQAMAH_COUNTDOWN] ?: true,
+                iqamahFajrEnabled = prefs[Keys.IQAMAH_FAJR_ENABLED] ?: true,
+                iqamahDhuhrEnabled = prefs[Keys.IQAMAH_DHUHR_ENABLED] ?: true,
+                iqamahAsrEnabled = prefs[Keys.IQAMAH_ASR_ENABLED] ?: true,
+                iqamahMaghribEnabled = prefs[Keys.IQAMAH_MAGHRIB_ENABLED] ?: true,
+                iqamahIshaEnabled = prefs[Keys.IQAMAH_ISHA_ENABLED] ?: true,
+                iqamahFajrDelay = (prefs[Keys.IQAMAH_FAJR_DELAY] ?: UserPreferences.DEFAULT_IQAMAH_FAJR_MINUTES)
+                    .coerceIn(UserPreferences.MIN_IQAMAH_DELAY_MINUTES, UserPreferences.MAX_IQAMAH_DELAY_MINUTES),
+                iqamahDhuhrDelay = (prefs[Keys.IQAMAH_DHUHR_DELAY] ?: UserPreferences.DEFAULT_IQAMAH_DHUHR_MINUTES)
+                    .coerceIn(UserPreferences.MIN_IQAMAH_DELAY_MINUTES, UserPreferences.MAX_IQAMAH_DELAY_MINUTES),
+                iqamahAsrDelay = (prefs[Keys.IQAMAH_ASR_DELAY] ?: UserPreferences.DEFAULT_IQAMAH_ASR_MINUTES)
+                    .coerceIn(UserPreferences.MIN_IQAMAH_DELAY_MINUTES, UserPreferences.MAX_IQAMAH_DELAY_MINUTES),
+                iqamahMaghribDelay = (prefs[Keys.IQAMAH_MAGHRIB_DELAY] ?: UserPreferences.DEFAULT_IQAMAH_MAGHRIB_MINUTES)
+                    .coerceIn(UserPreferences.MIN_IQAMAH_DELAY_MINUTES, UserPreferences.MAX_IQAMAH_DELAY_MINUTES),
+                iqamahIshaDelay = (prefs[Keys.IQAMAH_ISHA_DELAY] ?: UserPreferences.DEFAULT_IQAMAH_ISHA_MINUTES)
+                    .coerceIn(UserPreferences.MIN_IQAMAH_DELAY_MINUTES, UserPreferences.MAX_IQAMAH_DELAY_MINUTES),
+                iqamahFridayMode = FridayIqamahMode.fromKey(prefs[Keys.IQAMAH_FRIDAY_MODE]),
+                iqamahFridayDelay = (prefs[Keys.IQAMAH_FRIDAY_DELAY] ?: UserPreferences.DEFAULT_IQAMAH_FRIDAY_MINUTES)
+                    .coerceIn(UserPreferences.MIN_IQAMAH_DELAY_MINUTES, UserPreferences.MAX_IQAMAH_DELAY_MINUTES),
+                iqamahSoundMode = IqamahSoundMode.fromKey(prefs[Keys.IQAMAH_SOUND_MODE]),
+                customIqamahAudioPath = prefs[Keys.CUSTOM_IQAMAH_AUDIO_PATH]?.ifBlank { null },
+                customIqamahAudioName = prefs[Keys.CUSTOM_IQAMAH_AUDIO_NAME]?.ifBlank { null }
             )
         }
 
@@ -220,5 +264,74 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun setAppLanguage(language: AppLanguage) {
         context.adhanDataStore.edit { it[Keys.APP_LANGUAGE] = language.key }
+    }
+
+    // --- Iqamah mutators ---
+
+    suspend fun setIqamahEnabled(enabled: Boolean) {
+        context.adhanDataStore.edit { it[Keys.IQAMAH_ENABLED] = enabled }
+    }
+
+    suspend fun setShowIqamahCountdown(show: Boolean) {
+        context.adhanDataStore.edit { it[Keys.SHOW_IQAMAH_COUNTDOWN] = show }
+    }
+
+    suspend fun setIqamahPrayerEnabled(prayer: PrayerType, enabled: Boolean) {
+        context.adhanDataStore.edit {
+            when (prayer) {
+                PrayerType.FAJR -> it[Keys.IQAMAH_FAJR_ENABLED] = enabled
+                PrayerType.DHUHR -> it[Keys.IQAMAH_DHUHR_ENABLED] = enabled
+                PrayerType.ASR -> it[Keys.IQAMAH_ASR_ENABLED] = enabled
+                PrayerType.MAGHRIB -> it[Keys.IQAMAH_MAGHRIB_ENABLED] = enabled
+                PrayerType.ISHA -> it[Keys.IQAMAH_ISHA_ENABLED] = enabled
+                PrayerType.SUNRISE -> Unit
+            }
+        }
+    }
+
+    suspend fun setIqamahDelay(prayer: PrayerType, minutes: Int) {
+        val clamped = minutes.coerceIn(
+            UserPreferences.MIN_IQAMAH_DELAY_MINUTES,
+            UserPreferences.MAX_IQAMAH_DELAY_MINUTES
+        )
+        context.adhanDataStore.edit {
+            when (prayer) {
+                PrayerType.FAJR -> it[Keys.IQAMAH_FAJR_DELAY] = clamped
+                PrayerType.DHUHR -> it[Keys.IQAMAH_DHUHR_DELAY] = clamped
+                PrayerType.ASR -> it[Keys.IQAMAH_ASR_DELAY] = clamped
+                PrayerType.MAGHRIB -> it[Keys.IQAMAH_MAGHRIB_DELAY] = clamped
+                PrayerType.ISHA -> it[Keys.IQAMAH_ISHA_DELAY] = clamped
+                PrayerType.SUNRISE -> Unit
+            }
+        }
+    }
+
+    suspend fun setIqamahFridayMode(mode: FridayIqamahMode) {
+        context.adhanDataStore.edit { it[Keys.IQAMAH_FRIDAY_MODE] = mode.key }
+    }
+
+    suspend fun setIqamahFridayDelay(minutes: Int) {
+        val clamped = minutes.coerceIn(
+            UserPreferences.MIN_IQAMAH_DELAY_MINUTES,
+            UserPreferences.MAX_IQAMAH_DELAY_MINUTES
+        )
+        context.adhanDataStore.edit { it[Keys.IQAMAH_FRIDAY_DELAY] = clamped }
+    }
+
+    suspend fun setIqamahSoundMode(mode: IqamahSoundMode) {
+        context.adhanDataStore.edit { it[Keys.IQAMAH_SOUND_MODE] = mode.key }
+    }
+
+    suspend fun setCustomIqamahAudio(path: String?, displayName: String?) {
+        context.adhanDataStore.edit {
+            if (path == null) {
+                it.remove(Keys.CUSTOM_IQAMAH_AUDIO_PATH)
+                it.remove(Keys.CUSTOM_IQAMAH_AUDIO_NAME)
+            } else {
+                it[Keys.CUSTOM_IQAMAH_AUDIO_PATH] = path
+                it[Keys.CUSTOM_IQAMAH_AUDIO_NAME] = displayName.orEmpty()
+                it[Keys.IQAMAH_SOUND_MODE] = IqamahSoundMode.CUSTOM_MP3.key
+            }
+        }
     }
 }
