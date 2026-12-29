@@ -204,8 +204,8 @@
     <string name="iqamah_friday_custom_desc">اعمال فاصله جداگانه برای اقامه پس از اذان ظهر در روزهای جمعه.</string>
     <string name="iqamah_friday_delay_label">فاصله روز جمعه</string>
     <string name="iqamah_sound_section_title">صدا و حالت هشدار اقامه</string>
-    <string name="iqamah_sound_chime_title">زنگ ملایم داخلی</string>
-    <string name="iqamah_sound_chime_desc">نوای ملایم آفلاین داخلی پخش می‌کند (آماده استفاده فوری).</string>
+    <string name="iqamah_sound_vocal_title">اقامه صوتی داخلی (صدای واقعی)</string>
+    <string name="iqamah_sound_vocal_desc">ضبط صوتی واقعی اقامه داخلی را به‌صورت آفلاین پخش می‌کند (پیش‌فرض).</string>
     <string name="iqamah_sound_takbir_title">کلیپ کوتاه تکبیر</string>
     <string name="iqamah_sound_takbir_desc">کلیپ تکبیر ابتدایی مشاری العفاسی را پخش می‌کند.</string>
     <string name="iqamah_sound_custom_title">فایل MP3 دلخواه</string>

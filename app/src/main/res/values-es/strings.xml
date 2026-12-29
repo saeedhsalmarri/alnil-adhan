@@ -204,8 +204,8 @@
     <string name="iqamah_friday_custom_desc">Usar un tiempo de espera distinto tras el Adhan de Dhuhr los viernes.</string>
     <string name="iqamah_friday_delay_label">Espera del viernes</string>
     <string name="iqamah_sound_section_title">Sonido y modo de alerta de Iqamah</string>
-    <string name="iqamah_sound_chime_title">Tono suave integrado</string>
-    <string name="iqamah_sound_chime_desc">Reproduce un tono armónico suave sin conexión (listo al instante).</string>
+    <string name="iqamah_sound_vocal_title">Iqamah vocal integrada</string>
+    <string name="iqamah_sound_vocal_desc">Reproduce la grabación vocal real de Iqamah integrada sin conexión (predeterminada).</string>
     <string name="iqamah_sound_takbir_title">Clip corto de Takbir</string>
     <string name="iqamah_sound_takbir_desc">Reproduce el clip de Takbir incluido de Mishary Alafasy.</string>
     <string name="iqamah_sound_custom_title">MP3 personalizado importado</string>

@@ -246,10 +246,10 @@ fun IqamahSettingsCard(
                 )
 
                 IqamahRadioOptionCard(
-                    title = stringResource(R.string.iqamah_sound_chime_title),
-                    description = stringResource(R.string.iqamah_sound_chime_desc),
-                    selected = prefs.iqamahSoundMode == IqamahSoundMode.SOFT_CHIME,
-                    onClick = { onIqamahSoundModeChange(IqamahSoundMode.SOFT_CHIME) }
+                    title = stringResource(R.string.iqamah_sound_vocal_title),
+                    description = stringResource(R.string.iqamah_sound_vocal_desc),
+                    selected = prefs.iqamahSoundMode == IqamahSoundMode.VOCAL_IQAMAH,
+                    onClick = { onIqamahSoundModeChange(IqamahSoundMode.VOCAL_IQAMAH) }
                 )
 
                 if (hasTakbirClip) {

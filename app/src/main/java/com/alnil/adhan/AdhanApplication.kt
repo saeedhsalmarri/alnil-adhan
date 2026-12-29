@@ -21,6 +21,7 @@ class AdhanApplication : Application() {
         super.onCreate()
         AdhanNotificationHelper.ensureChannels(this)
         appScope.launch {
+            preferencesRepository.migrateLegacyIqamahSoundMode()
             val prefs = preferencesRepository.current()
             AdhanNotificationHelper.ensureChannels(this@AdhanApplication, prefs.appLanguage)
             PrayerAlarmScheduler.scheduleDailyPrayers(this@AdhanApplication, prefs)

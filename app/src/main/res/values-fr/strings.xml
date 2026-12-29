@@ -204,8 +204,8 @@
     <string name="iqamah_friday_custom_desc">Appliquer un délai spécifique après l\'Adhan du Dhuhr le vendredi.</string>
     <string name="iqamah_friday_delay_label">Délai du vendredi</string>
     <string name="iqamah_sound_section_title">Son et mode d\'alerte Iqamah</string>
-    <string name="iqamah_sound_chime_title">Carillon doux intégré</string>
-    <string name="iqamah_sound_chime_desc">Joue un carillon harmonique doux hors ligne (prêt à l\'emploi).</string>
+    <string name="iqamah_sound_vocal_title">Iqamah vocale intégrée</string>
+    <string name="iqamah_sound_vocal_desc">Joue l\'enregistrement vocal réel de l\'Iqamah intégré hors ligne (par défaut).</string>
     <string name="iqamah_sound_takbir_title">Court extrait de Takbir</string>
     <string name="iqamah_sound_takbir_desc">Joue l\'extrait de Takbir intégré de Mishary Alafasy.</string>
     <string name="iqamah_sound_custom_title">MP3 personnalisé importé</string>

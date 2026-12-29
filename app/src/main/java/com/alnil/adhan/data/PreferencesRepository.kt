@@ -322,6 +322,19 @@ class PreferencesRepository(private val context: Context) {
         context.adhanDataStore.edit { it[Keys.IQAMAH_SOUND_MODE] = mode.key }
     }
 
+    /**
+     * Migrates any legacy chime/melody Iqamah sound preference saved in older releases
+     * directly to the built-in real vocal Iqamah recording.
+     */
+    suspend fun migrateLegacyIqamahSoundMode() {
+        context.adhanDataStore.edit { prefs ->
+            val current = prefs[Keys.IQAMAH_SOUND_MODE]
+            if (current == "soft_chime" || current == "chime" || current == "melody") {
+                prefs[Keys.IQAMAH_SOUND_MODE] = IqamahSoundMode.VOCAL_IQAMAH.key
+            }
+        }
+    }
+
     suspend fun setCustomIqamahAudio(path: String?, displayName: String?) {
         context.adhanDataStore.edit {
             if (path == null) {

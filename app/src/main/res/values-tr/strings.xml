@@ -204,8 +204,8 @@
     <string name="iqamah_friday_custom_desc">Cuma günleri öğle ezanından sonra ayrı bir kamet süresi uygular.</string>
     <string name="iqamah_friday_delay_label">Cuma Süresi</string>
     <string name="iqamah_sound_section_title">Kamet Sesi ve Uyarı Modu</string>
-    <string name="iqamah_sound_chime_title">Yerleşik Yumuşak Melodi</string>
-    <string name="iqamah_sound_chime_desc">Hemen çalışan yumuşak çevrimdışı uyarı tonunu çalar.</string>
+    <string name="iqamah_sound_vocal_title">Yerleşik Sesli Kamet</string>
+    <string name="iqamah_sound_vocal_desc">Yerleşik gerçek sesli kamet kaydını çevrimdışı çalar (varsayılan).</string>
     <string name="iqamah_sound_takbir_title">Kısa Tekbir Klibi</string>
     <string name="iqamah_sound_takbir_desc">Yerleşik Mişari Alafasy tekbir klibini çalar.</string>
     <string name="iqamah_sound_custom_title">Özel İçe Aktarılan MP3</string>

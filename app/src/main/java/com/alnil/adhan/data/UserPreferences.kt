@@ -54,7 +54,7 @@ data class UserPreferences(
     val iqamahIshaDelay: Int = DEFAULT_IQAMAH_ISHA_MINUTES,
     val iqamahFridayMode: FridayIqamahMode = FridayIqamahMode.SKIP,
     val iqamahFridayDelay: Int = DEFAULT_IQAMAH_FRIDAY_MINUTES,
-    val iqamahSoundMode: IqamahSoundMode = IqamahSoundMode.SOFT_CHIME,
+    val iqamahSoundMode: IqamahSoundMode = IqamahSoundMode.VOCAL_IQAMAH,
     val customIqamahAudioPath: String? = null,
     val customIqamahAudioName: String? = null
 ) {

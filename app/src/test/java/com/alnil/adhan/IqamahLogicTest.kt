@@ -106,4 +106,28 @@ class IqamahLogicTest {
         assertNull(schedule.activeIqamah)
         assertTrue(PrayerTimeCalculator.upcomingEnabledIqamahs(fajrAdhan, dubaiZone, prefs).isEmpty())
     }
+
+    @Test
+    fun defaultsToVocalIqamahAndMigratesLegacyChimeKeys() {
+        assertEquals(
+            com.alnil.adhan.model.IqamahSoundMode.VOCAL_IQAMAH,
+            UserPreferences().iqamahSoundMode
+        )
+        assertEquals(
+            com.alnil.adhan.model.IqamahSoundMode.VOCAL_IQAMAH,
+            com.alnil.adhan.model.IqamahSoundMode.fromKey("soft_chime")
+        )
+        assertEquals(
+            com.alnil.adhan.model.IqamahSoundMode.VOCAL_IQAMAH,
+            com.alnil.adhan.model.IqamahSoundMode.fromKey("chime")
+        )
+        assertEquals(
+            com.alnil.adhan.model.IqamahSoundMode.VOCAL_IQAMAH,
+            com.alnil.adhan.model.IqamahSoundMode.fromKey(null)
+        )
+        assertEquals(
+            com.alnil.adhan.model.IqamahSoundMode.TAKBIR_CLIP,
+            com.alnil.adhan.model.IqamahSoundMode.fromKey("takbir_clip")
+        )
+    }
 }

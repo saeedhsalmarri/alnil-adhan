@@ -436,7 +436,7 @@ class AdhanViewModel(application: Application) : AndroidViewModel(application) {
             CustomAudioStorage.clearIqamahAudio(appContext)
             repository.setCustomIqamahAudio(null, null)
             if (repository.current().iqamahSoundMode == com.alnil.adhan.model.IqamahSoundMode.CUSTOM_MP3) {
-                repository.setIqamahSoundMode(com.alnil.adhan.model.IqamahSoundMode.SOFT_CHIME)
+                repository.setIqamahSoundMode(com.alnil.adhan.model.IqamahSoundMode.VOCAL_IQAMAH)
             }
         }
     }

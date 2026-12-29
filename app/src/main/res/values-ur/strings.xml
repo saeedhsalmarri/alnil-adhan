@@ -204,8 +204,8 @@
     <string name="iqamah_friday_custom_desc">جمعہ کے دن ظہر کی اذان کے بعد الگ اقامت وقفہ لاگو کریں۔</string>
     <string name="iqamah_friday_delay_label">جمعہ کا وقفہ</string>
     <string name="iqamah_sound_section_title">اقامت کی آواز اور تنبیہ موڈ</string>
-    <string name="iqamah_sound_chime_title">بلٹ اِن نرم گھنٹی</string>
-    <string name="iqamah_sound_chime_desc">نرم آف لائن نغمہ بجاتی ہے (فوری طور پر کام کرتا ہے)۔</string>
+    <string name="iqamah_sound_vocal_title">شامل کردہ حقیقی اقامت (آواز)</string>
+    <string name="iqamah_sound_vocal_desc">شامل کردہ حقیقی صوتی اقامت کی ریکارڈنگ آف لائن چلاتی ہے (ڈیفالٹ)۔</string>
     <string name="iqamah_sound_takbir_title">مختصر تکبیر کلپ</string>
     <string name="iqamah_sound_takbir_desc">میشاری العفاسی کا شامل کردہ ابتدائی تکبیر کلپ چلاتی ہے۔</string>
     <string name="iqamah_sound_custom_title">اپنی درآمد شدہ MP3</string>

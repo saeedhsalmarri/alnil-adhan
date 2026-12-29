@@ -204,8 +204,8 @@
     <string name="iqamah_friday_custom_desc">Verwendet freitags eine eigene Iqamah-Verzögerung nach Dhuhr.</string>
     <string name="iqamah_friday_delay_label">Freitags-Verzögerung</string>
     <string name="iqamah_sound_section_title">Iqamah-Ton &amp; Hinweismodus</string>
-    <string name="iqamah_sound_chime_title">Sanfter integrierter Klang</string>
-    <string name="iqamah_sound_chime_desc">Spielt einen ruhigen Offline-Glockenton (sofort einsatzbereit).</string>
+    <string name="iqamah_sound_vocal_title">Integrierte Iqamah-Rezitation</string>
+    <string name="iqamah_sound_vocal_desc">Spielt die integrierte echte Iqamah-Aufnahme offline ab (Standard).</string>
     <string name="iqamah_sound_takbir_title">Kurzer Takbir-Clip</string>
     <string name="iqamah_sound_takbir_desc">Spielt den integrierten Takbir-Clip von Mishary Alafasy ab.</string>
     <string name="iqamah_sound_custom_title">Eigene importierte MP3</string>

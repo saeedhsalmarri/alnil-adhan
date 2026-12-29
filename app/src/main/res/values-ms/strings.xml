@@ -204,8 +204,8 @@
     <string name="iqamah_friday_custom_desc">Gunakan tempoh menunggu iqamah berasingan selepas azan Zohor pada hari Jumaat.</string>
     <string name="iqamah_friday_delay_label">Tempoh Hari Jumaat</string>
     <string name="iqamah_sound_section_title">Bunyi &amp; Mod Peringatan Iqamah</string>
-    <string name="iqamah_sound_chime_title">Nada Lembut Terbina</string>
-    <string name="iqamah_sound_chime_desc">Memainkan nada loceng lembut luar talian (sedia digunakan serta-merta).</string>
+    <string name="iqamah_sound_vocal_title">Iqamah Suara Terbina</string>
+    <string name="iqamah_sound_vocal_desc">Memainkan rakaman suara iqamah sebenar terbina di luar talian (lalai).</string>
     <string name="iqamah_sound_takbir_title">Klip Takbir Ringkas</string>
     <string name="iqamah_sound_takbir_desc">Memainkan klip takbir pembukaan Mishary Alafasy terbina.</string>
     <string name="iqamah_sound_custom_title">MP3 Tersuai Diimport</string>

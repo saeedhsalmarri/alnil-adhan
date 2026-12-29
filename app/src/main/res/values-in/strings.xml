@@ -204,8 +204,8 @@
     <string name="iqamah_friday_custom_desc">Terapkan jeda iqamah tersendiri setelah adzan Zuhur pada hari Jumat.</string>
     <string name="iqamah_friday_delay_label">Jeda Hari Jumat</string>
     <string name="iqamah_sound_section_title">Suara &amp; Mode Pengingat Iqamah</string>
-    <string name="iqamah_sound_chime_title">Nada Lembut Bawaan</string>
-    <string name="iqamah_sound_chime_desc">Memutar nada lonceng lembut luring (langsung siap digunakan).</string>
+    <string name="iqamah_sound_vocal_title">Iqamah Suara Bawaan</string>
+    <string name="iqamah_sound_vocal_desc">Memutar rekaman suara iqamah asli bawaan secara luring (default).</string>
     <string name="iqamah_sound_takbir_title">Klip Takbir Singkat</string>
     <string name="iqamah_sound_takbir_desc">Memutar klip takbir pembuka Mishary Alafasy bawaan.</string>
     <string name="iqamah_sound_custom_title">MP3 Kustom yang Diimpor</string>

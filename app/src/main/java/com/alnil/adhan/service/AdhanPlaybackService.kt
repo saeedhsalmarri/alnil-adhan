@@ -46,7 +46,7 @@ data class AdhanPlaybackState(
  *
  * Uses PARTIAL_WAKE_LOCK, supports Alarm vs Media audio channels, plays bundled
  * res/raw/adhan_afasy.mp3 (Dhuhr/Asr/Maghrib/Isha), res/raw/adhan_fajr_afasy.mp3 (Fajr),
- * res/raw/takbir_afasy.mp3 (Takbir 2x), res/raw/iqamah_chime.wav (soft Iqamah chime),
+ * res/raw/takbir_afasy.mp3 (Takbir 2x), res/raw/iqamah_real.mp3 (built-in vocal Iqamah),
  * or user-imported custom MP3 files with automatic fallback to bundled raw audio.
  */
 class AdhanPlaybackService : Service() {
@@ -261,11 +261,11 @@ class AdhanPlaybackService : Service() {
         }
         val bundledRawResId = when (prefs.iqamahSoundMode) {
             IqamahSoundMode.TAKBIR_CLIP -> {
-                if (isTakbirClipAvailable(this)) R.raw.takbir_afasy else R.raw.iqamah_chime
+                if (isTakbirClipAvailable(this)) R.raw.takbir_afasy else R.raw.iqamah_real
             }
-            IqamahSoundMode.SOFT_CHIME,
+            IqamahSoundMode.VOCAL_IQAMAH,
             IqamahSoundMode.CUSTOM_MP3,
-            IqamahSoundMode.VIBRATE_ONLY -> R.raw.iqamah_chime
+            IqamahSoundMode.VIBRATE_ONLY -> R.raw.iqamah_real
         }
 
         val player = createPreparedMediaPlayer(

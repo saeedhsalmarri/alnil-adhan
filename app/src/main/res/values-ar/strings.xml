@@ -204,8 +204,8 @@
     <string name="iqamah_friday_custom_desc">تحديد مدة انتظار مستقلة لإقامة يوم الجمعة بعد أذان الظهر.</string>
     <string name="iqamah_friday_delay_label">مدة إقامة الجمعة</string>
     <string name="iqamah_sound_section_title">صوت ووضع تنبيه الإقامة</string>
-    <string name="iqamah_sound_chime_title">نغمة هادئة مدمجة</string>
-    <string name="iqamah_sound_chime_desc">نغمة تنبيه هادئة مدمجة تعمل فوراً بدون إنترنت.</string>
+    <string name="iqamah_sound_vocal_title">إقامة الصلاة المدمجة (صوت حقيقي)</string>
+    <string name="iqamah_sound_vocal_desc">يشغّل تسجيل إقامة الصلاة الصوتي الحقيقي المدمج بدون إنترنت (الافتراضي).</string>
     <string name="iqamah_sound_takbir_title">مقطع تكبير قصير</string>
     <string name="iqamah_sound_takbir_desc">يشغّل مقطع التكبير المدمج بصوت مشاري العفاسي.</string>
     <string name="iqamah_sound_custom_title">ملف إقامة MP3 مخصص</string>

@@ -204,8 +204,8 @@
     <string name="iqamah_friday_custom_desc">Использовать отдельную задержку икамата после азана Зухра в пятницу.</string>
     <string name="iqamah_friday_delay_label">Пятничная задержка</string>
     <string name="iqamah_sound_section_title">Звук и режим сигнала икамата</string>
-    <string name="iqamah_sound_chime_title">Встроенный мягкий сигнал</string>
-    <string name="iqamah_sound_chime_desc">Спокойный офлайн-сигнал (работает сразу без настройки).</string>
+    <string name="iqamah_sound_vocal_title">Встроенный голосовой икамат</string>
+    <string name="iqamah_sound_vocal_desc">Воспроизводит встроенную реальную голосовую запись икамата офлайн (по умолчанию).</string>
     <string name="iqamah_sound_takbir_title">Короткий такбир</string>
     <string name="iqamah_sound_takbir_desc">Воспроизводит встроенный фрагмент такбира Мишари Аль-Афаси.</string>
     <string name="iqamah_sound_custom_title">Свой MP3-файл</string>

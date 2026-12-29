@@ -204,8 +204,8 @@
     <string name="iqamah_friday_custom_desc">Apply a separate Iqamah delay after Dhuhr Adhan on Fridays.</string>
     <string name="iqamah_friday_delay_label">Friday Delay</string>
     <string name="iqamah_sound_section_title">Iqamah Sound &amp; Alert Mode</string>
-    <string name="iqamah_sound_chime_title">Built-in Soft Chime</string>
-    <string name="iqamah_sound_chime_desc">Plays a gentle offline harmonic chime (works immediately).</string>
+    <string name="iqamah_sound_vocal_title">Built-in Vocal Iqamah</string>
+    <string name="iqamah_sound_vocal_desc">Plays the bundled real vocal Iqamah recording offline (default).</string>
     <string name="iqamah_sound_takbir_title">Short Takbir Clip</string>
     <string name="iqamah_sound_takbir_desc">Plays the bundled Mishary Alafasy opening Takbir clip.</string>
     <string name="iqamah_sound_custom_title">Custom Imported MP3</string>

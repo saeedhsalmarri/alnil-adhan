@@ -60,14 +60,16 @@ enum class PlaybackMode(val key: String) {
 }
 
 enum class IqamahSoundMode(val key: String) {
-    SOFT_CHIME("soft_chime"),
+    VOCAL_IQAMAH("vocal_iqamah"),
     TAKBIR_CLIP("takbir_clip"),
     CUSTOM_MP3("custom_mp3"),
     VIBRATE_ONLY("vibrate_only");
 
     companion object {
-        fun fromKey(key: String?): IqamahSoundMode =
-            entries.firstOrNull { it.key == key } ?: SOFT_CHIME
+        fun fromKey(key: String?): IqamahSoundMode = when (key) {
+            "soft_chime", "chime", "melody" -> VOCAL_IQAMAH
+            else -> entries.firstOrNull { it.key == key } ?: VOCAL_IQAMAH
+        }
     }
 }
 

@@ -204,8 +204,8 @@
     <string name="iqamah_friday_custom_desc">শুক্রবার জোহরের আজানের পর আলাদা ইকামাত বিরতি প্রয়োগ করুন।</string>
     <string name="iqamah_friday_delay_label">শুক্রবারের বিরতি</string>
     <string name="iqamah_sound_section_title">ইকামাতের শব্দ ও সতর্কতা মোড</string>
-    <string name="iqamah_sound_chime_title">বিল্ট-ইন কোমল সুর</string>
-    <string name="iqamah_sound_chime_desc">একটি কোমল অফলাইন ঘণ্টা সুর বাজায় (তাৎক্ষণিকভাবে কাজ করে)।</string>
+    <string name="iqamah_sound_vocal_title">বিল্ট-ইন কণ্ঠ ইকামাত</string>
+    <string name="iqamah_sound_vocal_desc">অন্তর্ভুক্ত আসল কণ্ঠের ইকামাত রেকর্ডিং অফলাইনে বাজায় (ডিফল্ট)।</string>
     <string name="iqamah_sound_takbir_title">সংক্ষিপ্ত তাকবীর ক্লিপ</string>
     <string name="iqamah_sound_takbir_desc">মিশারী আল-আফাসীর অন্তর্ভুক্ত শুরুর তাকবীর ক্লিপ বাজায়।</string>
     <string name="iqamah_sound_custom_title">কাস্টম ইম্পোর্ট করা MP3</string>
