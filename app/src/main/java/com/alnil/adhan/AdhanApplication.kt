@@ -24,6 +24,7 @@ class AdhanApplication : Application() {
             val prefs = preferencesRepository.current()
             AdhanNotificationHelper.ensureChannels(this@AdhanApplication, prefs.appLanguage)
             PrayerAlarmScheduler.scheduleDailyPrayers(this@AdhanApplication, prefs)
+            com.alnil.adhan.widget.AlNilWidgetUpdater.refreshAllWidgets(this@AdhanApplication, prefs)
         }
     }
 }

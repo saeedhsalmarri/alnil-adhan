@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="64dp"
+    android:viewportWidth="180"
+    android:viewportHeight="64">
+    <!-- Capsule dark OLED background -->
+    <path
+        android:fillColor="#0D1110"
+        android:strokeColor="#2A3A33"
+        android:strokeWidth="1.5"
+        android:pathData="M32,4 L148,4 A28,28 0 0,1 148,60 L32,60 A28,28 0 0,1 32,4 Z" />
+    <!-- Emerald circular emblem -->
+    <path
+        android:fillColor="#10382B"
+        android:strokeColor="#C5A059"
+        android:strokeWidth="1"
+        android:pathData="M34,17 A15,15 0 1,0 34.01,17 Z" />
+    <!-- Gold crescent dot -->
+    <path
+        android:fillColor="#C5A059"
+        android:pathData="M34,24 A8,8 0 1,0 34.01,24 Z" />
+    <!-- Title bar placeholder -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M58,20 h46 a3,3 0 0,1 0,6 h-46 a3,3 0 0,1 0,-6 z" />
+    <!-- Gold time bar -->
+    <path
+        android:fillColor="#C5A059"
+        android:pathData="M114,20 h34 a3,3 0 0,1 0,6 h-34 a3,3 0 0,1 0,-6 z" />
+    <!-- Emerald countdown bar -->
+    <path
+        android:fillColor="#66DCB4"
+        android:pathData="M58,36 h62 a3.5,3.5 0 0,1 0,7 h-62 a3.5,3.5 0 0,1 0,-7 z" />
+</vector>

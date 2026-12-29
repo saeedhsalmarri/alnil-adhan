@@ -161,4 +161,18 @@
     <string name="msg_audio_imported">تم استيراد ملف الصوت MP3 وحفظه محلياً.</string>
     <string name="msg_audio_import_failed">تعذر استيراد ملف الصوت المحدد.</string>
     <string name="msg_test_adhan_scheduled">تمت جدولة تجربة الأذان بعد 10 ثوانٍ. أغلق الشاشة الآن للاختبار.</string>
+
+    <!-- Home Screen Widgets -->
+    <string name="widget_pill_label">شريط الصلاة القادمة</string>
+    <string name="widget_pill_description">بطاقة مضغوطة تعرض الصلاة القادمة وموعدها والعد التنازلي المباشر.</string>
+    <string name="widget_square_label">بطاقة الصلوات اليومية</string>
+    <string name="widget_square_description">بطاقة مربعة تعرض العد التنازلي للصلاة القادمة ومواقيت الصلوات الخمس اليوم.</string>
+    <string name="widget_wide_label">لوحة الأذان الشاملة</string>
+    <string name="widget_wide_description">لوحة عريضة بالعد التنازلي والتاريخ والصلوات الخمس وزر تبديل الأذان الكامل / التكبير مرتين.</string>
+    <string name="widget_preview_city">الشارقة، الإمارات</string>
+    <string name="widget_mode_full_short">أذان كامل</string>
+    <string name="widget_mode_takbir_short">تكبير ×2</string>
+    <string name="widget_toast_mode_full">وضع الأذان: الأذان كامل</string>
+    <string name="widget_toast_mode_takbir">وضع الأذان: تكبير مرتين</string>
+    <string name="widget_toggle_mode_cd">تبديل وضع الأذان الكامل أو التكبير مرتين</string>
 </resources>

@@ -67,10 +67,16 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
             try {
                 val prefs = PreferencesRepository(appContext).current()
                 // Add 5s buffer so the just-fired prayer is not re-scheduled for the same instant
+                val nextNow = Instant.now().plusSeconds(5)
                 PrayerAlarmScheduler.scheduleDailyPrayers(
                     context = appContext,
                     preferences = prefs,
-                    now = Instant.now().plusSeconds(5)
+                    now = nextNow
+                )
+                com.alnil.adhan.widget.AlNilWidgetUpdater.refreshAllWidgets(
+                    context = appContext,
+                    preferences = prefs,
+                    now = nextNow
                 )
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to reschedule daily prayers after alarm", e)

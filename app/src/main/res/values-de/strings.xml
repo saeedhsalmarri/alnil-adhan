@@ -161,4 +161,18 @@
     <string name="msg_audio_imported">Eigene MP3 importiert und offline gespeichert.</string>
     <string name="msg_audio_import_failed">Ausgewählte Audiodatei konnte nicht importiert werden.</string>
     <string name="msg_test_adhan_scheduled">Adhan-Test in 10 Sekunden geplant. Sperre jetzt den Bildschirm.</string>
+
+    <!-- Home Screen Widgets -->
+    <string name="widget_pill_label">Nächstes Gebet Kapsel</string>
+    <string name="widget_pill_description">Kompakte Kapsel mit nächstem Gebet, Uhrzeit und Live-Countdown.</string>
+    <string name="widget_square_label">Tagesgebete Karte</string>
+    <string name="widget_square_description">Abgerundete Karte mit Countdown und allen 5 Tagesgebeten.</string>
+    <string name="widget_wide_label">Adhan-Dashboard</string>
+    <string name="widget_wide_description">Breites Dashboard mit Countdown, Datum, 5-Gebete-Leiste und Umschalter für Vollen Adhan / Takbir 2×.</string>
+    <string name="widget_preview_city">Schardscha, VAE</string>
+    <string name="widget_mode_full_short">Voller Adhan</string>
+    <string name="widget_mode_takbir_short">Takbir 2×</string>
+    <string name="widget_toast_mode_full">Adhan-Modus: Voller Adhan</string>
+    <string name="widget_toast_mode_takbir">Adhan-Modus: Nur Takbir 2×</string>
+    <string name="widget_toggle_mode_cd">Zwischen Vollem Adhan und Takbir 2× wechseln</string>
 </resources>

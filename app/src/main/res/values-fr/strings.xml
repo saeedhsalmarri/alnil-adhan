@@ -161,4 +161,18 @@
     <string name="msg_audio_imported">Fichier MP3 importé et enregistré hors ligne.</string>
     <string name="msg_audio_import_failed">Impossible d\'importer le fichier audio sélectionné.</string>
     <string name="msg_test_adhan_scheduled">Test d\'Adhan prévu dans 10 secondes. Verrouillez l\'écran pour tester.</string>
+
+    <!-- Home Screen Widgets -->
+    <string name="widget_pill_label">Pilule Prochaine Prière</string>
+    <string name="widget_pill_description">Widget compact affichant la prochaine prière, son heure et le compte à rebours.</string>
+    <string name="widget_square_label">Carte Prières du Jour</string>
+    <string name="widget_square_description">Carte carrée avec le compte à rebours et la liste des 5 prières du jour.</string>
+    <string name="widget_wide_label">Tableau de bord Adhan</string>
+    <string name="widget_wide_description">Grand widget avec compte à rebours, dates, 5 prières et bascule Adhan complet / Takbir 2×.</string>
+    <string name="widget_preview_city">Charjah, ÉAU</string>
+    <string name="widget_mode_full_short">Adhan complet</string>
+    <string name="widget_mode_takbir_short">Takbir 2×</string>
+    <string name="widget_toast_mode_full">Mode Adhan : Adhan complet</string>
+    <string name="widget_toast_mode_takbir">Mode Adhan : Takbir 2× uniquement</string>
+    <string name="widget_toggle_mode_cd">Basculer entre Adhan complet et Takbir 2×</string>
 </resources>

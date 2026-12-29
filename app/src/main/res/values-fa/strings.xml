@@ -161,4 +161,18 @@
     <string name="msg_audio_imported">فایل MP3 دلخواه وارد و به‌صورت آفلاین ذخیره شد.</string>
     <string name="msg_audio_import_failed">وارد کردن فایل صوتی انتخاب‌شده ممکن نشد.</string>
     <string name="msg_test_adhan_scheduled">آزمایش اذان برای ۱۰ ثانیه دیگر تنظیم شد. برای بررسی صفحه را قفل کنید.</string>
+
+    <!-- Home Screen Widgets -->
+    <string name="widget_pill_label">کپسول نماز بعدی</string>
+    <string name="widget_pill_description">ویجت فشرده با نمایش نماز بعدی، زمان آن و شمارش معکوس زنده.</string>
+    <string name="widget_square_label">کارت نمازهای روزانه</string>
+    <string name="widget_square_description">کارت مربعی با شمارش معکوس نماز بعدی و اوقات ۵ نماز امروز.</string>
+    <string name="widget_wide_label">داشبورد اذان</string>
+    <string name="widget_wide_description">داشبورد عریض با شمارش معکوس، تاریخ، نوار ۵ نماز و دکمه تغییر اذان کامل / تکبیر ۲×.</string>
+    <string name="widget_preview_city">شارجه، امارات</string>
+    <string name="widget_mode_full_short">اذان کامل</string>
+    <string name="widget_mode_takbir_short">تکبیر ×2</string>
+    <string name="widget_toast_mode_full">حالت اذان: اذان کامل</string>
+    <string name="widget_toast_mode_takbir">حالت اذان: فقط تکبیر ۲ بار</string>
+    <string name="widget_toggle_mode_cd">تغییر حالت اذان کامل یا تکبیر ۲×</string>
 </resources>

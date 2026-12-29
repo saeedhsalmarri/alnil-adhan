@@ -161,4 +161,18 @@
     <string name="msg_audio_imported">Custom MP3 imported and saved offline.</string>
     <string name="msg_audio_import_failed">Could not import the selected audio file.</string>
     <string name="msg_test_adhan_scheduled">Test Adhan scheduled in 10 seconds. Lock your screen to test.</string>
+
+    <!-- Home Screen Widgets -->
+    <string name="widget_pill_label">Next Prayer Pill</string>
+    <string name="widget_pill_description">Compact pill showing the next prayer, its time, and live countdown.</string>
+    <string name="widget_square_label">Daily Prayers Card</string>
+    <string name="widget_square_description">Rounded card with next prayer countdown and today\'s 5 daily prayers.</string>
+    <string name="widget_wide_label">Adhan Dashboard</string>
+    <string name="widget_wide_description">Wide dashboard with countdown, dates, 5-prayer strip, and Full Adhan / Takbir 2x toggle.</string>
+    <string name="widget_preview_city">Sharjah, UAE</string>
+    <string name="widget_mode_full_short">Full Adhan</string>
+    <string name="widget_mode_takbir_short">Takbir 2×</string>
+    <string name="widget_toast_mode_full">Adhan mode: Full Adhan</string>
+    <string name="widget_toast_mode_takbir">Adhan mode: Takbir 2x only</string>
+    <string name="widget_toggle_mode_cd">Toggle Full Adhan or Takbir 2x mode</string>
 </resources>

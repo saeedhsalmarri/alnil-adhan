@@ -23,6 +23,7 @@ import com.alnil.adhan.service.AdhanPlaybackService
 import com.alnil.adhan.service.AdhanPlaybackState
 import com.alnil.adhan.util.AppPermissionStatus
 import com.alnil.adhan.util.PermissionUtils
+import com.alnil.adhan.widget.AlNilWidgetUpdater
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -142,11 +143,15 @@ class AdhanViewModel(application: Application) : AndroidViewModel(application) {
             } else {
                 AppLanguage.fromLocaleTag(osLocales[0]?.toLanguageTag())
             }
-            if (prefs.appLanguage != expectedLanguage) {
+            val updatedPrefs = if (prefs.appLanguage != expectedLanguage) {
                 repository.setAppLanguage(expectedLanguage)
                 com.alnil.adhan.service.AdhanNotificationHelper.ensureChannels(appContext, expectedLanguage)
+                prefs.copy(appLanguage = expectedLanguage)
+            } else {
+                prefs
             }
-            PrayerAlarmScheduler.scheduleDailyPrayers(appContext, prefs)
+            PrayerAlarmScheduler.scheduleDailyPrayers(appContext, updatedPrefs)
+            AlNilWidgetUpdater.refreshAllWidgets(appContext, updatedPrefs)
         }
     }
 
@@ -156,6 +161,7 @@ class AdhanViewModel(application: Application) : AndroidViewModel(application) {
             repository.setOnboardingCompleted(true)
             val prefs = repository.current()
             PrayerAlarmScheduler.scheduleDailyPrayers(appContext, prefs)
+            AlNilWidgetUpdater.refreshAllWidgets(appContext, prefs)
         }
     }
 
@@ -245,6 +251,7 @@ class AdhanViewModel(application: Application) : AndroidViewModel(application) {
     fun setPlaybackMode(mode: com.alnil.adhan.model.PlaybackMode) {
         viewModelScope.launch {
             repository.setPlaybackMode(mode)
+            AlNilWidgetUpdater.refreshAllWidgets(appContext)
         }
     }
 
@@ -302,6 +309,7 @@ class AdhanViewModel(application: Application) : AndroidViewModel(application) {
             repository.setAppLanguage(language)
             com.alnil.adhan.util.LocaleContextHelper.applyAppLanguage(appContext, language)
             com.alnil.adhan.service.AdhanNotificationHelper.ensureChannels(appContext, language)
+            AlNilWidgetUpdater.refreshAllWidgets(appContext)
         }
     }
 
@@ -338,5 +346,6 @@ class AdhanViewModel(application: Application) : AndroidViewModel(application) {
     private suspend fun rescheduleAlarms() {
         val prefs = repository.current()
         PrayerAlarmScheduler.scheduleDailyPrayers(appContext, prefs)
+        AlNilWidgetUpdater.refreshAllWidgets(appContext, prefs)
     }
 }

@@ -161,4 +161,18 @@
     <string name="msg_audio_imported">File MP3 kustom berhasil diimpor dan disimpan luring.</string>
     <string name="msg_audio_import_failed">Tidak dapat mengimpor file audio yang dipilih.</string>
     <string name="msg_test_adhan_scheduled">Uji adzan dijadwalkan dalam 10 detik. Kunci layar untuk menguji.</string>
+
+    <!-- Home Screen Widgets -->
+    <string name="widget_pill_label">Kapsul Salat Berikutnya</string>
+    <string name="widget_pill_description">Widget ringkas yang menampilkan waktu salat berikutnya dan hitung mundur.</string>
+    <string name="widget_square_label">Kartu Jadwal Salat</string>
+    <string name="widget_square_description">Kartu persegi dengan hitung mundur dan daftar 5 waktu salat hari ini.</string>
+    <string name="widget_wide_label">Dasbor Adzan</string>
+    <string name="widget_wide_description">Dasbor lebar dengan hitung mundur, tanggal, 5 waktu salat, dan tombol Adzan Penuh / Takbir 2×.</string>
+    <string name="widget_preview_city">Sharjah, UEA</string>
+    <string name="widget_mode_full_short">Adzan Penuh</string>
+    <string name="widget_mode_takbir_short">Takbir 2×</string>
+    <string name="widget_toast_mode_full">Mode Adzan: Adzan Penuh</string>
+    <string name="widget_toast_mode_takbir">Mode Adzan: Hanya Takbir 2×</string>
+    <string name="widget_toggle_mode_cd">Ubah mode Adzan Penuh atau Takbir 2×</string>
 </resources>

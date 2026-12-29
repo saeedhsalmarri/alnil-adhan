@@ -161,4 +161,18 @@
     <string name="msg_audio_imported">Archivo MP3 importado y guardado sin conexión.</string>
     <string name="msg_audio_import_failed">No se pudo importar el archivo de audio seleccionado.</string>
     <string name="msg_test_adhan_scheduled">Prueba de Adhan programada en 10 segundos. Bloquea la pantalla para probar.</string>
+
+    <!-- Home Screen Widgets -->
+    <string name="widget_pill_label">Cápsula Próxima Oración</string>
+    <string name="widget_pill_description">Widget compacto con la próxima oración, su hora y cuenta regresiva en vivo.</string>
+    <string name="widget_square_label">Tarjeta Oraciones Diarias</string>
+    <string name="widget_square_description">Tarjeta cuadrada con cuenta regresiva y las 5 oraciones diarias de hoy.</string>
+    <string name="widget_wide_label">Panel de Adhan</string>
+    <string name="widget_wide_description">Panel amplio con cuenta regresiva, fechas, franja de 5 oraciones y cambio entre Adhan completo y Takbir 2×.</string>
+    <string name="widget_preview_city">Sarja, EAU</string>
+    <string name="widget_mode_full_short">Adhan completo</string>
+    <string name="widget_mode_takbir_short">Takbir 2×</string>
+    <string name="widget_toast_mode_full">Modo Adhan: Adhan completo</string>
+    <string name="widget_toast_mode_takbir">Modo Adhan: Solo Takbir 2×</string>
+    <string name="widget_toggle_mode_cd">Cambiar entre Adhan completo y Takbir 2×</string>
 </resources>

@@ -161,4 +161,18 @@
     <string name="msg_audio_imported">Fail MP3 tersuai berjaya diimport dan disimpan di luar talian.</string>
     <string name="msg_audio_import_failed">Tidak dapat mengimport fail audio yang dipilih.</string>
     <string name="msg_test_adhan_scheduled">Ujian azan dijadualkan dalam 10 saat. Kunci skrin untuk menguji.</string>
+
+    <!-- Home Screen Widgets -->
+    <string name="widget_pill_label">Kapsul Solat Seterusnya</string>
+    <string name="widget_pill_description">Widget ringkas yang memaparkan solat seterusnya, masanya dan kira detik langsung.</string>
+    <string name="widget_square_label">Kad Solat Harian</string>
+    <string name="widget_square_description">Kad segi empat bulat dengan kira detik dan senarai 5 waktu solat hari ini.</string>
+    <string name="widget_wide_label">Papan Pemuka Azan</string>
+    <string name="widget_wide_description">Papan pemuka lebar dengan kira detik, tarikh, 5 waktu solat dan suis Azan Penuh / Takbir 2×.</string>
+    <string name="widget_preview_city">Sharjah, UAE</string>
+    <string name="widget_mode_full_short">Azan Penuh</string>
+    <string name="widget_mode_takbir_short">Takbir 2×</string>
+    <string name="widget_toast_mode_full">Mod Azan: Azan Penuh</string>
+    <string name="widget_toast_mode_takbir">Mod Azan: Takbir 2× sahaja</string>
+    <string name="widget_toggle_mode_cd">Tukar mod Azan Penuh atau Takbir 2×</string>
 </resources>

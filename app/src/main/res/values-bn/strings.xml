@@ -161,4 +161,18 @@
     <string name="msg_audio_imported">কাস্টম MP3 ইম্পোর্ট ও অফলাইনে সংরক্ষণ করা হয়েছে।</string>
     <string name="msg_audio_import_failed">নির্বাচিত অডিও ফাইল ইম্পোর্ট করা যায়নি।</string>
     <string name="msg_test_adhan_scheduled">১০ সেকেন্ড পরে আজান পরীক্ষা নির্ধারিত হয়েছে। পরীক্ষার জন্য স্ক্রিন লক করুন।</string>
+
+    <!-- Home Screen Widgets -->
+    <string name="widget_pill_label">পরবর্তী নামাজ পিল</string>
+    <string name="widget_pill_description">পরবর্তী নামাজ, সময় এবং লাইভ কাউন্টডাউনসহ কমপ্যাক্ট উইজেট।</string>
+    <string name="widget_square_label">দৈনিক নামাজ কার্ড</string>
+    <string name="widget_square_description">কাউন্টডাউন ও আজকের ৫ ওয়াক্ত নামাজের সময়সূচীসহ কার্ড।</string>
+    <string name="widget_wide_label">আজান ড্যাশবোর্ড</string>
+    <string name="widget_wide_description">কাউন্টডাউন, তারিখ, ৫ ওয়াক্তের বার ও পূর্ণ আজান / তাকবীর ২× বাটনসহ ড্যাশবোর্ড।</string>
+    <string name="widget_preview_city">শারজাহ, সংযুক্ত আরব আমিরাত</string>
+    <string name="widget_mode_full_short">পূর্ণ আজান</string>
+    <string name="widget_mode_takbir_short">তাকবীর ২×</string>
+    <string name="widget_toast_mode_full">আজান মোড: পূর্ণ আজান</string>
+    <string name="widget_toast_mode_takbir">আজান মোড: শুধু তাকবীর ২ বার</string>
+    <string name="widget_toggle_mode_cd">পূর্ণ আজান বা তাকবীর ২× মোড পরিবর্তন করুন</string>
 </resources>

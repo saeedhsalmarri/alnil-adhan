@@ -161,4 +161,18 @@
     <string name="msg_audio_imported">Özel MP3 içe aktarıldı ve çevrimdışı kaydedildi.</string>
     <string name="msg_audio_import_failed">Seçilen ses dosyası içe aktarılamadı.</string>
     <string name="msg_test_adhan_scheduled">Test ezanı 10 saniye sonraya ayarlandı. Test için ekranı kilitleyin.</string>
+
+    <!-- Home Screen Widgets -->
+    <string name="widget_pill_label">Sonraki Vakit Hapı</string>
+    <string name="widget_pill_description">Sonraki namazı, vaktini ve canlı geri sayımı gösteren kompakt kart.</string>
+    <string name="widget_square_label">Günlük Vakitler Kartı</string>
+    <string name="widget_square_description">Geri sayım ve bugünün 5 namaz vaktini gösteren yuvarlak kare kart.</string>
+    <string name="widget_wide_label">Ezan Paneli</string>
+    <string name="widget_wide_description">Geri sayım, tarihler, 5 vakit şeridi ve Tam Ezan / Tekbir 2× düğmeli geniş panel.</string>
+    <string name="widget_preview_city">Şarika, BAE</string>
+    <string name="widget_mode_full_short">Tam Ezan</string>
+    <string name="widget_mode_takbir_short">Tekbir 2×</string>
+    <string name="widget_toast_mode_full">Ezan modu: Tam Ezan</string>
+    <string name="widget_toast_mode_takbir">Ezan modu: Yalnızca Tekbir 2×</string>
+    <string name="widget_toggle_mode_cd">Tam Ezan ve Tekbir 2× modunu değiştir</string>
 </resources>

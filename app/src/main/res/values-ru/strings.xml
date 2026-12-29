@@ -161,4 +161,18 @@
     <string name="msg_audio_imported">Свой MP3 импортирован и сохранён офлайн.</string>
     <string name="msg_audio_import_failed">Не удалось импортировать выбранный аудиофайл.</string>
     <string name="msg_test_adhan_scheduled">Тестовый азан запланирован через 10 секунд. Заблокируйте экран для проверки.</string>
+
+    <!-- Home Screen Widgets -->
+    <string name="widget_pill_label">Капсула: след. намаз</string>
+    <string name="widget_pill_description">Компактная капсула со следующим намазом, временем и обратным отсчётом.</string>
+    <string name="widget_square_label">Карточка намазов</string>
+    <string name="widget_square_description">Квадратная карточка с обратным отсчётом и расписанием 5 намазов на сегодня.</string>
+    <string name="widget_wide_label">Панель Азана</string>
+    <string name="widget_wide_description">Широкая панель с таймером, датами, 5 намазами и кнопкой Полный азан / Такбир 2×.</string>
+    <string name="widget_preview_city">Шарджа, ОАЭ</string>
+    <string name="widget_mode_full_short">Полный азан</string>
+    <string name="widget_mode_takbir_short">Такбир 2×</string>
+    <string name="widget_toast_mode_full">Режим азана: Полный азан</string>
+    <string name="widget_toast_mode_takbir">Режим азана: Только Такбир 2×</string>
+    <string name="widget_toggle_mode_cd">Переключить режим: Полный азан или Такбир 2×</string>
 </resources>

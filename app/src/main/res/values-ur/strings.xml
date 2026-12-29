@@ -161,4 +161,18 @@
     <string name="msg_audio_imported">اپنی MP3 فائل درآمد اور آف لائن محفوظ کر لی گئی۔</string>
     <string name="msg_audio_import_failed">منتخب آڈیو فائل درآمد نہیں ہو سکی۔</string>
     <string name="msg_test_adhan_scheduled">تجرباتی اذان 10 سیکنڈ بعد کے لیے مقرر ہے۔ جانچنے کے لیے اسکرین لاک کریں۔</string>
+
+    <!-- Home Screen Widgets -->
+    <string name="widget_pill_label">اگلی نماز کیپسول</string>
+    <string name="widget_pill_description">مختصر ویجیٹ جو اگلی نماز، اس کا وقت اور براہِ راست الٹی گنتی دکھاتا ہے۔</string>
+    <string name="widget_square_label">روزانہ نماز کارڈ</string>
+    <string name="widget_square_description">گول کارڈ جس میں اگلی نماز کی الٹی گنتی اور آج کی 5 نمازوں کے اوقات ہیں۔</string>
+    <string name="widget_wide_label">اذان ڈیش بورڈ</string>
+    <string name="widget_wide_description">وسیع ڈیش بورڈ جس میں الٹی گنتی، تاریخ، 5 نمازوں کی پٹی اور مکمل اذان / تکبیر 2× بٹن ہے۔</string>
+    <string name="widget_preview_city">شارجہ، امارات</string>
+    <string name="widget_mode_full_short">مکمل اذان</string>
+    <string name="widget_mode_takbir_short">تکبیر ×2</string>
+    <string name="widget_toast_mode_full">اذان موڈ: مکمل اذان</string>
+    <string name="widget_toast_mode_takbir">اذان موڈ: صرف تکبیر 2 مرتبہ</string>
+    <string name="widget_toggle_mode_cd">مکمل اذان یا تکبیر 2× موڈ تبدیل کریں</string>
 </resources>
